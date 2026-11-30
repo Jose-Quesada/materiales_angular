@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 564" width="860" height="564" role="img" aria-labelledby="title desc" style="font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;">
+  <title id="title">Hoja de ruta en 4 fases de la Sección 05: Expandir Bases</title>
+  <desc id="desc">Diagrama de cuatro fases codificadas por color: Fase 1 Navegación y UI Declarativa, Fase 2 Comunicación Atómica entre Componentes, Fase 3 Estado Centralizado y Persistencia, y Fase 4 Estado Derivado y Producción.</desc>
+
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb" />
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed" />
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669" />
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706" />
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+    </marker>
+  </defs>
+
+  <!-- Fondo general -->
+  <rect x="0" y="0" width="860" height="564" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+
+  <!-- FASE 1: Navegación y UI Declarativa -->
+  <rect x="20" y="20" width="820" height="108" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+  <rect x="34" y="10" width="290" height="22" rx="6" fill="#2563eb" />
+  <text x="46" y="25" font-size="11.5" font-weight="700" fill="#ffffff">Fase 1 · Navegación y UI Declarativa</text>
+
+  <rect x="38" y="42" width="360" height="72" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5" />
+  <text x="218" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">1. Navbar y Enrutamiento</text>
+  <text x="218" y="83" text-anchor="middle" font-size="11.5" fill="#475569">Menú de navegación global con ruta activa</text>
+  <text x="218" y="101" text-anchor="middle" font-size="11" font-family="Consolas, monospace" fill="#2563eb">routerLink · routerLinkActive · exact: true</text>
+
+  <line x1="400" y1="78" x2="452" y2="78" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arrow-blue)" />
+
+  <rect x="460" y="42" width="362" height="72" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5" />
+  <text x="641" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">2. Control Flow Nativo</text>
+  <text x="641" y="83" text-anchor="middle" font-size="11.5" fill="#475569">Iteración con seguimiento único y condicionales</text>
+  <text x="641" y="101" text-anchor="middle" font-size="11" font-family="Consolas, monospace" fill="#2563eb">@for (track) · @empty · @if / @else · [class.]</text>
+
+  <!-- Flecha Fase 1 -> Fase 2 -->
+  <line x1="430" y1="128" x2="430" y2="152" stroke="#475569" stroke-width="2.4" marker-end="url(#arrow-slate)" />
+
+  <!-- FASE 2: Comunicación Atómica entre Componentes -->
+  <rect x="20" y="158" width="820" height="108" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2" />
+  <rect x="34" y="148" width="355" height="22" rx="6" fill="#7c3aed" />
+  <text x="46" y="163" font-size="11.5" font-weight="700" fill="#ffffff">Fase 2 · Comunicación Atómica entre Componentes</text>
+
+  <rect x="38" y="180" width="360" height="72" rx="8" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.5" />
+  <text x="218" y="202" text-anchor="middle" font-size="13" font-weight="700" fill="#4c1d95">3. Signal Inputs y Outputs</text>
+  <text x="218" y="221" text-anchor="middle" font-size="11.5" fill="#475569">Flujo unidireccional de datos Padre ↔ Hijo</text>
+  <text x="218" y="239" text-anchor="middle" font-size="11" font-family="Consolas, monospace" fill="#7c3aed">input.required&lt;T&gt;()  ·  output&lt;T&gt;()</text>
+
+  <line x1="400" y1="216" x2="452" y2="216" stroke="#7c3aed" stroke-width="2.4" marker-end="url(#arrow-purple)" />
+
+  <rect x="460" y="180" width="362" height="72" rx="8" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.5" />
+  <text x="641" y="202" text-anchor="middle" font-size="13" font-weight="700" fill="#4c1d95">4. Patrón Smart / Dumb</text>
+  <text x="641" y="221" text-anchor="middle" font-size="11.5" fill="#475569">Separación estricta entre lógica y presentación</text>
+  <text x="641" y="239" text-anchor="middle" font-size="11" font-family="Consolas, monospace" fill="#7c3aed">DragonballSuperPage → Add / List</text>
+
+  <!-- Flecha Fase 2 -> Fase 3 -->
+  <line x1="430" y1="266" x2="430" y2="290" stroke="#475569" stroke-width="2.4" marker-end="url(#arrow-slate)" />
+
+  <!-- FASE 3: Estado Centralizado y Persistencia -->
+  <rect x="20" y="296" width="820" height="108" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+  <rect x="34" y="286" width="325" height="22" rx="6" fill="#059669" />
+  <text x="46" y="301" font-size="11.5" font-weight="700" fill="#ffffff">Fase 3 · Estado Centralizado y Persistencia</text>
+
+  <rect x="38" y="318" width="360" height="72" rx="8" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.5" />
+  <text x="218" y="340" text-anchor="middle" font-size="13" font-weight="700" fill="#065f46">5. DragonballService (Singleton)</text>
+  <text x="218" y="359" text-anchor="middle" font-size="11.5" fill="#475569">Inyección limpia y estado compartido reactivo</text>
+  <text x="218" y="377" text-anchor="middle" font-size="11" font-family="Consolas, monospace" fill="#047857">@Service() · inject() · signal()</text>
+
+  <line x1="400" y1="354" x2="452" y2="354" stroke="#059669" stroke-width="2.4" marker-end="url(#arrow-emerald)" />
+
+  <rect x="460" y="318" width="362" height="72" rx="8" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.5" />
+  <text x="641" y="340" text-anchor="middle" font-size="13" font-weight="700" fill="#065f46">6. Persistencia y LocalStorage</text>
+  <text x="641" y="359" text-anchor="middle" font-size="11.5" fill="#475569">Lectura defensiva y sincronización automática</text>
+  <text x="641" y="377" text-anchor="middle" font-size="11" font-family="Consolas, monospace" fill="#047857">effect(() =&gt; localStorage.setItem(...))</text>
+
+  <!-- Flecha Fase 3 -> Fase 4 -->
+  <line x1="430" y1="404" x2="430" y2="428" stroke="#475569" stroke-width="2.4" marker-end="url(#arrow-slate)" />
+
+  <!-- FASE 4: Estado Derivado y Producción -->
+  <rect x="20" y="434" width="820" height="108" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
+  <rect x="34" y="424" width="295" height="22" rx="6" fill="#d97706" />
+  <text x="46" y="439" font-size="11.5" font-weight="700" fill="#ffffff">Fase 4 · Estado Derivado y Producción</text>
+
+  <rect x="38" y="456" width="360" height="72" rx="8" fill="#ffffff" stroke="#fcd34d" stroke-width="1.5" />
+  <text x="218" y="478" text-anchor="middle" font-size="13" font-weight="700" fill="#92400e">7. Primitiva linkedSignal</text>
+  <text x="218" y="497" text-anchor="middle" font-size="11.5" fill="#475569">Ficha interactiva con CharacterDetail mutable</text>
+  <text x="218" y="515" text-anchor="middle" font-size="11" font-family="Consolas, monospace" fill="#b45309">linkedSignal(() =&gt; selected()...)</text>
+
+  <line x1="400" y1="492" x2="452" y2="492" stroke="#d97706" stroke-width="2.4" marker-end="url(#arrow-amber)" />
+
+  <rect x="460" y="456" width="362" height="72" rx="8" fill="#ffffff" stroke="#fcd34d" stroke-width="1.5" />
+  <text x="641" y="478" text-anchor="middle" font-size="13" font-weight="700" fill="#92400e">8. HashLocationStrategy</text>
+  <text x="641" y="497" text-anchor="middle" font-size="11.5" fill="#475569">Despliegues en hosting estático sin errores 404</text>
+  <text x="641" y="515" text-anchor="middle" font-size="11" font-family="Consolas, monospace" fill="#b45309">LocationStrategy → HashLocationStrategy</text>
+</svg>

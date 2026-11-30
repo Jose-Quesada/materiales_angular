@@ -22,25 +22,44 @@ En esta sección conectamos **CountryApp** con datos reales procedentes de la **
 
 ``` mermaid
 flowchart TD
-    subgraph CapaAPI ["1. API Externa (REST Countries v5 + Bearer API Key)"]
-        API["<b>Endpoints REST v5</b><br/><code>/capitals?q=</code> | <code>/name?q=</code> | <code>/codes.alpha_2/{code}</code>"]
+    subgraph CapaAPI ["1. API Externa · REST Countries v5 (Bearer API Key)"]
+        direction LR
+        E1["<b>Por Capital</b><br/><code>/capitals?q=</code>"]
+        E2["<b>Por Nombre</b><br/><code>/name?q=</code>"]
+        E3["<b>Por Código Alpha</b><br/><code>/codes.alpha_2/{code}</code>"]
     end
 
     subgraph CapaServicio ["2. Servicio @Service() y Capa Anticorrupción"]
-        HTTP["<b>HttpClient + HttpHeaders</b><br/><code>Authorization: Bearer</code> &rarr; <code>data.objects</code>"] --> Service["<b>CountryService (@Service())</b><br/>Normalización, <code>catchError</code> y <code>throwError</code>"]
-        Service --> Mapper["<b>CountryMapper</b><br/><code>RESTCountry</code> &rarr; <code>Country</code> (español)"]
+        direction LR
+        HTTP["<b>HttpClient + Headers</b><br/><code>Authorization: Bearer</code><br/><code>resp.data.objects</code>"] --> Service["<b>CountryService</b><br/><code>@Service()</code><br/><code>catchError</code> / <code>throwError</code>"] --> Mapper["<b>CountryMapper</b><br/><code>RESTCountry</code> → <code>Country</code><br/><i>Traducción al español</i>"]
     end
 
-    subgraph CapaReactiva ["3. Evolución Reactiva Asíncrona"]
-        Mapper --> RxRes["<b>rxResource()</b><br/><code>.value()</code>, <code>.isLoading()</code>, <code>.error()</code>, <code>.hasValue()</code>"]
+    subgraph CapaReactiva ["3. Reactividad Asíncrona Declarativa"]
+        direction LR
+        RxRes["<b>rxResource()</b><br/><code>.value()</code> · <code>.isLoading()</code> · <code>.error()</code> · <code>.hasValue()</code>"]
     end
 
     subgraph CapaPresentacion ["4. Vistas y Detalle"]
-        RxRes --> List["<b>CountryList</b><br/>Estados de error, vacío, carga y <code>DecimalPipe</code>"]
-        RxRes --> Detail["<b>CountryPage</b><br/><code>CountryInformation</code> + <code>NotFound</code>"]
+        direction LR
+        List["<b>CountryList</b><br/>Estados de carga, error, vacío<br/>y <code>DecimalPipe</code>"]
+        Detail["<b>CountryPage</b><br/><code>CountryInformation</code> + <code>NotFound</code><br/>+ navegación con <code>Location</code>"]
     end
 
     CapaAPI ==> CapaServicio ==> CapaReactiva ==> CapaPresentacion
+
+    style CapaAPI fill:#fff8e1,stroke:#f57c00,stroke-width:1.5px
+    style CapaServicio fill:#e3f2fd,stroke:#1976d2,stroke-width:1.5px
+    style CapaReactiva fill:#f3e5f5,stroke:#7b1fa2,stroke-width:1.5px
+    style CapaPresentacion fill:#e8f5e9,stroke:#388e3c,stroke-width:1.5px
+    style E1 fill:#ffffff,stroke:#fb8c00
+    style E2 fill:#ffffff,stroke:#fb8c00
+    style E3 fill:#ffffff,stroke:#fb8c00
+    style HTTP fill:#ffffff,stroke:#1976d2
+    style Service fill:#ffffff,stroke:#1976d2
+    style Mapper fill:#ffffff,stroke:#1976d2
+    style RxRes fill:#ffffff,stroke:#7b1fa2
+    style List fill:#ffffff,stroke:#388e3c
+    style Detail fill:#ffffff,stroke:#388e3c
 ```
 
 ---

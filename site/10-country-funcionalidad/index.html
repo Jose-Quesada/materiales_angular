@@ -2400,25 +2400,44 @@
 <li><strong>Código Fuente de Referencia (original v3.1):</strong> <a href="https://github.com/DevTalles-corp/angular-country-app/tree/fin-seccion-10">GitHub - DevTalles CountryApp (fin-seccion-10)</a> <em>(adaptado en esta guía a REST Countries v5)</em>.</li>
 </ul>
 <pre class="mermaid"><code>flowchart TD
-    subgraph CapaAPI ["1. API Externa (REST Countries v5 + Bearer API Key)"]
-        API["&lt;b&gt;Endpoints REST v5&lt;/b&gt;&lt;br/&gt;&lt;code&gt;/capitals?q=&lt;/code&gt; | &lt;code&gt;/name?q=&lt;/code&gt; | &lt;code&gt;/codes.alpha_2/{code}&lt;/code&gt;"]
+    subgraph CapaAPI ["1. API Externa · REST Countries v5 (Bearer API Key)"]
+        direction LR
+        E1["&lt;b&gt;Por Capital&lt;/b&gt;&lt;br/&gt;&lt;code&gt;/capitals?q=&lt;/code&gt;"]
+        E2["&lt;b&gt;Por Nombre&lt;/b&gt;&lt;br/&gt;&lt;code&gt;/name?q=&lt;/code&gt;"]
+        E3["&lt;b&gt;Por Código Alpha&lt;/b&gt;&lt;br/&gt;&lt;code&gt;/codes.alpha_2/{code}&lt;/code&gt;"]
     end
 
     subgraph CapaServicio ["2. Servicio @Service() y Capa Anticorrupción"]
-        HTTP["&lt;b&gt;HttpClient + HttpHeaders&lt;/b&gt;&lt;br/&gt;&lt;code&gt;Authorization: Bearer&lt;/code&gt; &amp;rarr; &lt;code&gt;data.objects&lt;/code&gt;"] --&gt; Service["&lt;b&gt;CountryService (@Service())&lt;/b&gt;&lt;br/&gt;Normalización, &lt;code&gt;catchError&lt;/code&gt; y &lt;code&gt;throwError&lt;/code&gt;"]
-        Service --&gt; Mapper["&lt;b&gt;CountryMapper&lt;/b&gt;&lt;br/&gt;&lt;code&gt;RESTCountry&lt;/code&gt; &amp;rarr; &lt;code&gt;Country&lt;/code&gt; (español)"]
+        direction LR
+        HTTP["&lt;b&gt;HttpClient + Headers&lt;/b&gt;&lt;br/&gt;&lt;code&gt;Authorization: Bearer&lt;/code&gt;&lt;br/&gt;&lt;code&gt;resp.data.objects&lt;/code&gt;"] --&gt; Service["&lt;b&gt;CountryService&lt;/b&gt;&lt;br/&gt;&lt;code&gt;@Service()&lt;/code&gt;&lt;br/&gt;&lt;code&gt;catchError&lt;/code&gt; / &lt;code&gt;throwError&lt;/code&gt;"] --&gt; Mapper["&lt;b&gt;CountryMapper&lt;/b&gt;&lt;br/&gt;&lt;code&gt;RESTCountry&lt;/code&gt; → &lt;code&gt;Country&lt;/code&gt;&lt;br/&gt;&lt;i&gt;Traducción al español&lt;/i&gt;"]
     end
 
-    subgraph CapaReactiva ["3. Evolución Reactiva Asíncrona"]
-        Mapper --&gt; RxRes["&lt;b&gt;rxResource()&lt;/b&gt;&lt;br/&gt;&lt;code&gt;.value()&lt;/code&gt;, &lt;code&gt;.isLoading()&lt;/code&gt;, &lt;code&gt;.error()&lt;/code&gt;, &lt;code&gt;.hasValue()&lt;/code&gt;"]
+    subgraph CapaReactiva ["3. Reactividad Asíncrona Declarativa"]
+        direction LR
+        RxRes["&lt;b&gt;rxResource()&lt;/b&gt;&lt;br/&gt;&lt;code&gt;.value()&lt;/code&gt; · &lt;code&gt;.isLoading()&lt;/code&gt; · &lt;code&gt;.error()&lt;/code&gt; · &lt;code&gt;.hasValue()&lt;/code&gt;"]
     end
 
     subgraph CapaPresentacion ["4. Vistas y Detalle"]
-        RxRes --&gt; List["&lt;b&gt;CountryList&lt;/b&gt;&lt;br/&gt;Estados de error, vacío, carga y &lt;code&gt;DecimalPipe&lt;/code&gt;"]
-        RxRes --&gt; Detail["&lt;b&gt;CountryPage&lt;/b&gt;&lt;br/&gt;&lt;code&gt;CountryInformation&lt;/code&gt; + &lt;code&gt;NotFound&lt;/code&gt;"]
+        direction LR
+        List["&lt;b&gt;CountryList&lt;/b&gt;&lt;br/&gt;Estados de carga, error, vacío&lt;br/&gt;y &lt;code&gt;DecimalPipe&lt;/code&gt;"]
+        Detail["&lt;b&gt;CountryPage&lt;/b&gt;&lt;br/&gt;&lt;code&gt;CountryInformation&lt;/code&gt; + &lt;code&gt;NotFound&lt;/code&gt;&lt;br/&gt;+ navegación con &lt;code&gt;Location&lt;/code&gt;"]
     end
 
-    CapaAPI ==&gt; CapaServicio ==&gt; CapaReactiva ==&gt; CapaPresentacion</code></pre>
+    CapaAPI ==&gt; CapaServicio ==&gt; CapaReactiva ==&gt; CapaPresentacion
+
+    style CapaAPI fill:#fff8e1,stroke:#f57c00,stroke-width:1.5px
+    style CapaServicio fill:#e3f2fd,stroke:#1976d2,stroke-width:1.5px
+    style CapaReactiva fill:#f3e5f5,stroke:#7b1fa2,stroke-width:1.5px
+    style CapaPresentacion fill:#e8f5e9,stroke:#388e3c,stroke-width:1.5px
+    style E1 fill:#ffffff,stroke:#fb8c00
+    style E2 fill:#ffffff,stroke:#fb8c00
+    style E3 fill:#ffffff,stroke:#fb8c00
+    style HTTP fill:#ffffff,stroke:#1976d2
+    style Service fill:#ffffff,stroke:#1976d2
+    style Mapper fill:#ffffff,stroke:#1976d2
+    style RxRes fill:#ffffff,stroke:#7b1fa2
+    style List fill:#ffffff,stroke:#388e3c
+    style Detail fill:#ffffff,stroke:#388e3c</code></pre>
 <hr />
 <h2 id="1-rest-countries-api-v5-httpclient-en-angular-22-e-interfaces">1. REST Countries API v5, <code>HttpClient</code> en Angular 22 e Interfaces<a class="headerlink" href="#1-rest-countries-api-v5-httpclient-en-angular-22-e-interfaces" title="Permanent link">&para;</a></h2>
 <div class="admonition warning">

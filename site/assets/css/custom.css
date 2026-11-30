@@ -54,6 +54,15 @@
   margin-top: 1.6rem;
 }
 
+.md-typeset h5 {
+  text-transform: none;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--md-default-fg-color, #1e293b);
+  margin-top: 1.2rem;
+}
+
 /* 3. Badges temáticos para conceptos clave */
 .badges {
   display: flex;
@@ -626,3 +635,94 @@
   border-color: #475569;
   color: #94a3b8;
 }
+
+/* ==========================================================================
+   División por Fases con código de color (sincronizado con diagramas SVG)
+   ========================================================================== */
+.phase-nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+  gap: 0.6rem;
+  margin: 0.9rem 0 1.6rem 0;
+}
+
+.md-typeset .phase-pill {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 0.6rem;
+  border: 1.5px solid transparent;
+  text-decoration: none;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.md-typeset .phase-pill:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+}
+
+.phase-pill__tag {
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.phase-pill__title {
+  font-size: 0.84rem;
+  font-weight: 650;
+  color: var(--md-default-fg-color, #0f172a);
+}
+
+.phase-pill--1 {
+  background: rgba(37, 99, 235, 0.07);
+  border-color: rgba(37, 99, 235, 0.35);
+}
+.phase-pill--1 .phase-pill__tag { color: #2563eb; }
+
+.phase-pill--2 {
+  background: rgba(124, 58, 237, 0.07);
+  border-color: rgba(124, 58, 237, 0.35);
+}
+.phase-pill--2 .phase-pill__tag { color: #7c3aed; }
+
+.phase-pill--3 {
+  background: rgba(5, 150, 105, 0.07);
+  border-color: rgba(5, 150, 105, 0.35);
+}
+.phase-pill--3 .phase-pill__tag { color: #059669; }
+
+.phase-pill--4 {
+  background: rgba(217, 119, 6, 0.07);
+  border-color: rgba(217, 119, 6, 0.35);
+}
+.phase-pill--4 .phase-pill__tag { color: #d97706; }
+
+/* Separador de inicio de fase */
+.phase-banner {
+  margin-top: 2.6rem;
+  margin-bottom: -1.4rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  display: inline-block;
+  color: #ffffff;
+}
+
+.phase-banner--1 { background: #2563eb; }
+.phase-banner--2 { background: #7c3aed; }
+.phase-banner--3 { background: #059669; }
+.phase-banner--4 { background: #d97706; }
+
+[data-md-color-scheme="slate"] .phase-pill--1 { background: rgba(59, 130, 246, 0.14); }
+[data-md-color-scheme="slate"] .phase-pill--1 .phase-pill__tag { color: #93c5fd; }
+[data-md-color-scheme="slate"] .phase-pill--2 { background: rgba(139, 92, 246, 0.14); }
+[data-md-color-scheme="slate"] .phase-pill--2 .phase-pill__tag { color: #c4b5fd; }
+[data-md-color-scheme="slate"] .phase-pill--3 { background: rgba(16, 185, 129, 0.14); }
+[data-md-color-scheme="slate"] .phase-pill--3 .phase-pill__tag { color: #6ee7b7; }
+[data-md-color-scheme="slate"] .phase-pill--4 { background: rgba(245, 158, 11, 0.14); }
+[data-md-color-scheme="slate"] .phase-pill--4 .phase-pill__tag { color: #fcd34d; }

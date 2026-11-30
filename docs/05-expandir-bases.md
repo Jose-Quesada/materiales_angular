@@ -29,26 +29,26 @@ En esta sección profundizamos en la arquitectura moderna de **Angular 19+**. Ap
     ng serve
     ```
 
-``` mermaid
-flowchart TD
-    subgraph Fase1 ["Fase 1 · Navegación y UI Declarativa"]
-        A["<b>1. Navbar y Enrutamiento</b><br/>Menú de navegación global con RouterLink y RouterLinkActive"] --> B["<b>2. Control Flow Nativo</b><br/>Sintaxis moderna @for (con track) y @if / @else condicional"]
-    end
+![Hoja de ruta en 4 fases de la Sección 05: Expandir Bases](assets/bases-05-roadmap-pipeline.svg)
 
-    subgraph Fase2 ["Fase 2 · Comunicación Atómica entre Componentes"]
-        C["<b>3. Signal Inputs y Outputs</b><br/>Flujo unidireccional con input.required() y output() reactivos"] --> D["<b>4. Patrón Smart / Dumb</b><br/>Separación estricta entre componentes de página y UI presentacional"]
-    end
-
-    subgraph Fase3 ["Fase 3 · Estado Centralizado y Persistencia"]
-        E["<b>5. DragonballService (Singleton)</b><br/>Inyección limpia y estado reactivo gestionado mediante Signals"] --> F["<b>6. Persistencia y LocalStorage</b><br/>Sincronización automática de estado vía effect()"]
-    end
-
-    subgraph Fase4 ["Fase 4 · Estado Derivado y Producción"]
-        G["<b>7. Primitiva linkedSignal</b><br/>Ficha interactiva con CharacterDetail y estado mutable"] --> H["<b>8. HashLocationStrategy</b><br/>Despliegues en servidores estáticos sin errores 404"]
-    end
-
-    Fase1 ==> Fase2 ==> Fase3 ==> Fase4
-```
+<div class="phase-nav">
+  <a class="phase-pill phase-pill--1" href="#fase-1-navegacion-y-ui-declarativa">
+    <span class="phase-pill__tag">Fase 1</span>
+    <span class="phase-pill__title">Navegación y UI Declarativa</span>
+  </a>
+  <a class="phase-pill phase-pill--2" href="#fase-2-comunicacion-atomica-entre-componentes">
+    <span class="phase-pill__tag">Fase 2</span>
+    <span class="phase-pill__title">Comunicación entre Componentes</span>
+  </a>
+  <a class="phase-pill phase-pill--3" href="#fase-3-estado-centralizado-y-persistencia">
+    <span class="phase-pill__tag">Fase 3</span>
+    <span class="phase-pill__title">Servicios y Persistencia</span>
+  </a>
+  <a class="phase-pill phase-pill--4" href="#fase-4-estado-derivado-y-produccion">
+    <span class="phase-pill__tag">Fase 4</span>
+    <span class="phase-pill__title">linkedSignal y Producción</span>
+  </a>
+</div>
 
 ### 🗺️ Mapa Visual: Comunicación Padre ↔ Hijos y Servicio Singleton
 
@@ -72,12 +72,16 @@ A medida que una aplicación crece, mantener toda la vista y la lógica en una s
 
 ---
 
-## Componente de Navegación y Enrutamiento Activo
+<div class="phase-banner phase-banner--1">Fase 1 de 4</div>
+
+## Fase 1 · Navegación y UI Declarativa
+
+### Componente de Navegación y Enrutamiento Activo
 
 !!! info "📖 Para saber más: Manual de Referencia"
     Para dominar la configuración de enrutadores, directivas de navegación (`routerLink`, `routerLinkActive`) y rutas hijas, consulta el **[Manual de Referencia: 11. Angular Router y Navegación](manual/11-router.md)**.
 
-### 1. Estado Inicial de Rutas y Manejo de Rutas Desconocidas (Wildcard `**`)
+#### 1. Estado Inicial de Rutas y Manejo de Rutas Desconocidas (Wildcard `**`)
 
 Al iniciar esta sección, nuestra aplicación cuenta con dos rutas registradas en el archivo de enrutamiento principal (`src/app/app.routes.ts`): la ruta raíz `''` vinculada a `CounterPage` y la ruta `'hero'` vinculada a `HeroPage`.
 
@@ -117,7 +121,7 @@ Una vez asegurado el manejo de rutas desconocidas, el siguiente paso arquitectó
 
 ---
 
-### 2. Creación e Integración de `Navbar` en el Layout Global
+#### 2. Creación e Integración de `Navbar` en el Layout Global
 
 Para estructurar la navegación de la aplicación de forma limpia, centralizamos el menú en un componente compartido reutilizable dentro del directorio `src/app/components/shared/navbar/`.
 
@@ -165,7 +169,7 @@ Para que este menú esté presente de forma continua en todas las pantallas sin 
 
 ---
 
-### 3. De `href` a `RouterLink`: Navegación Declarativa SPA
+#### 3. De `href` a `RouterLink`: Navegación Declarativa SPA
 
 Al diseñar un menú en HTML tradicional, el primer impulso suele ser utilizar etiquetas de enlace estándar con el atributo `href`:
 
@@ -176,7 +180,7 @@ Al diseñar un menú en HTML tradicional, el primer impulso suele ser utilizar e
 </nav>
 ```
 
-#### El Problema Visible de `href` en una SPA:
+##### El Problema Visible de `href` en una SPA:
 
 Si pruebas esta plantilla en el navegador y haces clic en "Hero":
 
@@ -184,7 +188,7 @@ Si pruebas esta plantilla en el navegador y haces clic en "Hero":
 2. **Toda la página web parpadea en blanco y se descarga de nuevo desde el servidor.**
 3. **Pérdida irreversible de estado reactivo:** Si el usuario había incrementado el contador a 15 en `CounterPage`, al recargar la página **el contador vuelve a 10** (su valor inicial). Toda la memoria de JavaScript y las **Signals** se reinician por completo.
 
-#### La Solución Angular: Directiva `RouterLink`
+##### La Solución Angular: Directiva `RouterLink`
 Sustituimos el atributo `href` por la directiva especializada **`RouterLink`**. Esta directiva intercepta el evento de clic, ejecuta internamente un `event.preventDefault()`, actualiza la URL en el historial del navegador con `history.pushState()` y reemplaza únicamente el componente activo dentro del `<router-outlet />` en microsegundos, **manteniendo intacta la memoria de la aplicación**.
 
 Angular admite dos sintaxis para `routerLink`:
@@ -208,11 +212,11 @@ Angular admite dos sintaxis para `routerLink`:
 
 ---
 
-### 4. Resaltado Visual con `RouterLinkActive` y el Dilema de la Ruta Raíz
+#### 4. Resaltado Visual con `RouterLinkActive` y el Dilema de la Ruta Raíz
 
 Para proporcionar una experiencia de usuario clara, el menú debe indicar visualmente en qué página se encuentra el usuario en cada momento.
 
-#### A. Definición de Estilos Locales
+##### A. Definición de Estilos Locales
 Agregamos los estilos visuales en la parte superior de `navbar.html`:
 
 ```html title="src/app/components/shared/navbar/navbar.html"
@@ -237,7 +241,7 @@ Agregamos los estilos visuales en la parte superior de `navbar.html`:
 </style>
 ```
 
-#### B. Aplicación de `RouterLinkActive`
+##### B. Aplicación de `RouterLinkActive`
 La directiva **`RouterLinkActive`** monitoriza la URL activa del navegador y, cuando coincide con la ruta del enlace, le aplica automáticamente la clase CSS indicada (en este caso, `active`):
 
 ```html
@@ -252,20 +256,20 @@ La directiva **`RouterLinkActive`** monitoriza la URL activa del navegador y, cu
 
 *(Ambas sintaxis son plenamente válidas: `routerLinkActive="active"` pasa el nombre de la clase como string literal, mientras que `[routerLinkActive]="'active'"` lo evalúa como expresión JavaScript).*
 
-#### C. El Problema en Directo: El "Efecto Raíz Permanente"
+##### C. El Problema en Directo: El "Efecto Raíz Permanente"
 
 Al guardar los cambios y probar la aplicación en el navegador, surge un comportamiento anómalo:
 
 * Si estás en la página del Contador (`/`), el enlace "Contador" se muestra en rojo. Hasta aquí, correcto.
 * Sin embargo, cuando haces clic en "Hero" (`/hero`), **¡ambos enlaces aparecen marcados en rojo simultáneamente!**
 
-##### ¿Por qué ocurre esto?
+###### ¿Por qué ocurre esto?
 
 Por defecto, `routerLinkActive` evalúa las rutas mediante una coincidencia por **prefijo** (*prefix match*): considera que un enlace está activo si la URL del navegador **comienza** por la ruta del enlace.
 
 Como la URL `/hero` comienza por el carácter `/`, Angular asume que la ruta raíz (`/`) también sigue activa.
 
-#### D. La Solución: `[routerLinkActiveOptions]="{ exact: true }"`
+##### D. La Solución: `[routerLinkActiveOptions]="{ exact: true }"`
 Para solucionar este comportamiento y exigir que la coincidencia sea estricta, añadimos la directiva de configuración `[routerLinkActiveOptions]="{ exact: true }"` al enlace de la raíz:
 
 === "src/app/components/shared/navbar/navbar.html"
@@ -310,7 +314,7 @@ Ahora, al alternar entre "Contador" y "Hero", la clase `active` se transfiere li
 
 ---
 
-## 🎯 Tarea Práctica 1: Preparación de la Página Dragonball y Enrutamiento
+### 🎯 Tarea Práctica 1: Preparación de la Página Dragonball y Enrutamiento
 
 !!! info "📖 Para saber más: Manual de Referencia"
     Para dominar la configuración de rutas, componentes enrutados y directivas de navegación en Angular, consulta el **[Manual de Referencia: 11. Angular Router y Navegación](manual/11-router.md)**.
@@ -319,7 +323,7 @@ Una vez configurado nuestro menú de navegación global con `Navbar`, es momento
 
 ---
 
-### 📋 Enunciado del Reto para el Alumno
+#### 📋 Enunciado del Reto para el Alumno
 
 Antes de consultar la solución guiada, realiza de forma autónoma los siguientes pasos en tu proyecto:
 
@@ -338,7 +342,7 @@ Antes de consultar la solución guiada, realiza de forma autónoma los siguiente
 
 ---
 
-### ⏸️ Reto Práctico: ¡Inténtalo tú mismo!
+#### ⏸️ Reto Práctico: ¡Inténtalo tú mismo!
 
 !!! exercise "Pausa de Trabajo Autónomo"
     Configura la página, la ruta y el enlace en el menú de navegación de forma autónoma en tu editor antes de revisar la solución detallada.
@@ -347,9 +351,9 @@ Antes de consultar la solución guiada, realiza de forma autónoma los siguiente
 
 ---
 
-### 🛠️ Solución Paso a Paso y Explicación Técnica
+#### 🛠️ Solución Paso a Paso y Explicación Técnica
 
-#### Paso 1: Crear el controlador del componente
+##### Paso 1: Crear el controlador del componente
 
 Creamos el archivo `src/app/pages/dragonball/dragonball-page.ts`. Al tratarse de una versión moderna de Angular (v19+), los componentes son standalone por defecto y no requieren la propiedad obsoleta `standalone: true`:
 
@@ -362,7 +366,7 @@ import { Component } from '@angular/core';
 export class DragonballPage {}
 ```
 
-#### Paso 2: Crear la plantilla HTML
+##### Paso 2: Crear la plantilla HTML
 
 Creamos `src/app/pages/dragonball/dragonball-page.html` con el encabezado semántico:
 
@@ -371,7 +375,7 @@ Creamos `src/app/pages/dragonball/dragonball-page.html` con el encabezado semán
 <hr />
 ```
 
-#### Paso 3: Configurar la ruta en el enrutador principal
+##### Paso 3: Configurar la ruta en el enrutador principal
 
 Editamos `src/app/app.routes.ts` e incorporamos la ruta al array `routes`:
 
@@ -392,7 +396,7 @@ export const routes: Routes = [
 ];
 ```
 
-#### Paso 4: Enlazar la página en el menú de navegación
+##### Paso 4: Enlazar la página en el menú de navegación
 
 Actualizamos `src/app/components/shared/navbar/navbar.html` añadiendo el enlace de Dragonball con su directiva de estado activo:
 
@@ -408,7 +412,7 @@ Actualizamos `src/app/components/shared/navbar/navbar.html` añadiendo el enlace
 
 ---
 
-### 🔍 Análisis de la Solución y Conceptos Clave
+#### 🔍 Análisis de la Solución y Conceptos Clave
 
 1. **SPA (Single Page Application) vs Navegación Tradicional:**  
    Al utilizar `routerLink` en lugar de `href`, Angular intercepta el evento de clic del usuario, evita la petición GET al servidor web y manipula directamente la API de historial del navegador (`pushState`). Esto preserva el estado en memoria de la aplicación y produce una experiencia de navegación instantánea.
@@ -421,7 +425,7 @@ Actualizamos `src/app/components/shared/navbar/navbar.html` añadiendo el enlace
 
 ---
 
-### ⚠️ Errores Típicos del Alumno en esta Tarea
+#### ⚠️ Errores Típicos del Alumno en esta Tarea
 
 | Error Común | Síntoma en el Navegador | Causa y Solución |
 | :--- | :--- | :--- |
@@ -432,7 +436,7 @@ Actualizamos `src/app/components/shared/navbar/navbar.html` añadiendo el enlace
 
 ---
 
-### 🧑‍🏫 Guía Didáctica para el Docente en el Aula
+#### 🧑‍🏫 Guía Didáctica para el Docente en el Aula
 
 !!! tip "Estrategia para Guiar esta Práctica en Clase"
     1. **Demostración de contraste:** Pida a un alumno que reemplace un `routerLink` por `href` e introduzca algún valor en el contador de la página anterior antes de pulsar el enlace. Al ver cómo el contador se reinicia a cero debido a la recarga de página, los estudiantes entenderán de inmediato el valor de una SPA y el papel de `routerLink`.
@@ -440,19 +444,19 @@ Actualizamos `src/app/components/shared/navbar/navbar.html` añadiendo el enlace
 
 ---
 
-## El Nuevo Control Flow: `@for`, `@if` y Estilos Dinámicos
+### El Nuevo Control Flow: `@for`, `@if` y Estilos Dinámicos
 
 !!! info "📖 Para saber más: Manual de Referencia"
     Domina a fondo el nuevo sistema de renderizado condicional, bucles reactivos y gestión de listas vacías en el **[Manual de Referencia: 04. Plantillas y Control Flow (Control Flow Nativo)](manual/04-plantillas.md#control-flow-nativo-if-for-switch)**. Si deseas profundizar en la comparativa histórica con las directivas estructurales clásicas (`*ngIf`, `*ngFor`), consulta también el **[Manual de Referencia: 08. Directivas](manual/08-directivas.md#parte-1-control-flow-moderno-if-for-switch)**.
 
 En versiones anteriores, Angular requería importar `CommonModule` y usar directivas como `*ngFor` y `*ngIf`. Angular 17+ introdujo una **sintaxis declarativa integrada en el compilador**, inspirada en la sintaxis de lenguajes modernos.
 
-### Modelo de Datos: `src/app/interfaces/character.interface.ts`
+#### Modelo de Datos: `src/app/interfaces/character.interface.ts`
 
 !!! info "📖 Para saber más: Interfaces y Tipado Estricto"
     Si deseas profundizar en la teoría de interfaces, propiedades opcionales y la comparativa entre `interface`, `type` y `class`, consulta la guía **[03. Bases de TypeScript: Objetos, Arrays e Interfaces](03-bases-typescript.md#objetos-arrays-e-interfaces)** y su sección **[La Tríada de Tipado: interface vs type vs class](03-bases-typescript.md#la-triada-de-tipado-interface-vs-type-vs-class)**.
 
-#### ¿Qué es una `interface` en TypeScript y por qué la usamos?
+##### ¿Qué es una `interface` en TypeScript y por qué la usamos?
 
 En JavaScript tradicional, los objetos son dinámicos y carecen de restricciones: es fácil cometer errores de tipeo al acceder a una propiedad o intentar leer un campo inexistente, lo que genera fallos en ejecución (`undefined is not an object`).
 
@@ -462,7 +466,7 @@ En TypeScript y Angular, una **`interface`** es un **contrato de diseño** o mol
 2. **Autocompletado e IntelliSense:** Al declarar señales o arrays tipados con la interfaz (por ejemplo, `characters = signal<Character[]>([...])`), el editor de código proporciona autocompletado asistido de todas las propiedades del objeto.
 3. **Cero Impacto en Producción (*Zero-Cost Abstraction*):** Las interfaces existen **exclusivamente en tiempo de desarrollo y compilación**. Al transcompilar a JavaScript para el navegador, las interfaces desaparecen por completo, por lo que **no añaden ni un solo byte de peso al bundle final**.
 
-#### Creación del archivo de interfaz:
+##### Creación del archivo de interfaz:
 Creamos la carpeta `src/app/interfaces/` y definimos el contrato de los personajes:
 
 ```typescript title="src/app/interfaces/character.interface.ts"
@@ -473,7 +477,7 @@ export interface Character {
 }
 ```
 
-### Implementación Inicial de la Vista y Estructura
+#### Implementación Inicial de la Vista y Estructura
 
 Antes de modularizar en componentes especializados, construimos la funcionalidad completa en una sola página contenedora (`DragonballPage`). Esta arquitectura nos permite dominar dos fundamentos clave de Angular moderno:
 
@@ -482,7 +486,7 @@ Antes de modularizar en componentes especializados, construimos la funcionalidad
 
 ---
 
-#### 1. Controlador Inicial: Datos y Señales Locales
+##### 1. Controlador Inicial: Datos y Señales Locales
 
 En `src/app/pages/dragonball/dragonball-page.ts`:
 
@@ -515,7 +519,7 @@ En `src/app/pages/dragonball/dragonball-page.ts`:
 
 ---
 
-#### 2. Maquetación Base HTML (Estructura Estática con Bootstrap)
+##### 2. Maquetación Base HTML (Estructura Estática con Bootstrap)
 
 Antes de incorporar la lógica de Angular, definimos la estructura visual limpia en `src/app/pages/dragonball/dragonball-page.html`. Utilizando las clases de rejilla de Bootstrap (`row` y `col-12 col-sm-6`), dividimos la pantalla en dos columnas para que el alumno comprenda primero la maquetación visual antes de añadir la reactividad:
 
@@ -555,7 +559,7 @@ Antes de incorporar la lógica de Angular, definimos la estructura visual limpia
 
 ---
 
-#### 3. Dinamizar la Plantilla: Control Flow y Reactividad con Signals
+##### 3. Dinamizar la Plantilla: Control Flow y Reactividad con Signals
 
 Una vez verificado el aspecto visual en el navegador, sustituimos los elementos cableados (*hardcoded*) por las características reactivas y directivas de Angular:
 
@@ -628,7 +632,7 @@ Una vez verificado el aspecto visual en el navegador, sustituimos los elementos 
 
 ---
 
-#### 4. Conceptos Clave Explicados: Formulario Reactivo y Estilos Dinámicos
+##### 4. Conceptos Clave Explicados: Formulario Reactivo y Estilos Dinámicos
 
 En Angular clásico se utilizaban directivas como `[(ngModel)]` (que requiere importar `FormsModule`). En Angular moderno con **Signals**, podemos crear formularios ligeros y reactivos utilizando únicamente enlaces nativos de plantilla:
 
@@ -658,7 +662,7 @@ En Angular clásico se utilizaban directivas como `[(ngModel)]` (que requiere im
    * **Mecanismo:** Angular evalúa la expresión booleana a la derecha. Si es `true`, inyecta la clase CSS en el nodo del DOM; si es `false`, la retira de inmediato.
    * **Preservación de clases estáticas:** Las clases fijas declaradas en el atributo estándar (`class="badge"`) se conservan intactas; el binding solo conmuta las clases condicionales específicas.
 
-##### Comparativa Técnica: `[class.nombre]` vs Directiva `[ngClass]`
+###### Comparativa Técnica: `[class.nombre]` vs Directiva `[ngClass]`
 
 | Criterio | Enlace Nativo `[class.nombreClase]="condicion"` | Directiva `[ngClass]="{ ... }"` |
 | :--- | :--- | :--- |
@@ -672,7 +676,7 @@ En Angular clásico se utilizaban directivas como `[(ngModel)]` (que requiere im
 
 ---
 
-## 🎯 Tarea Práctica 2: Procesamiento del Formulario y Actualización Inmutable de Estado
+### 🎯 Tarea Práctica 2: Procesamiento del Formulario y Actualización Inmutable de Estado
 
 !!! info "📖 Para saber más: Manual de Referencia"
     Para comprender a fondo la inmutabilidad en JavaScript/TypeScript, el ciclo de detección de cambios de Angular y el método `.update()` en Signals, consulta el **[Manual de Referencia: 05. Signals y Reactividad](manual/05-signals.md)**.
@@ -681,7 +685,7 @@ Ahora que ya tenemos el formulario maquetado y los campos de entrada sincronizad
 
 ---
 
-### 📋 Enunciado del Reto para el Alumno
+#### 📋 Enunciado del Reto para el Alumno
 
 Antes de consultar la solución guiada, realiza de forma autónoma los siguientes pasos en tu proyecto:
 
@@ -703,7 +707,7 @@ Antes de consultar la solución guiada, realiza de forma autónoma los siguiente
 
 ---
 
-### ⏸️ Reto Práctico: ¡Inténtalo tú mismo!
+#### ⏸️ Reto Práctico: ¡Inténtalo tú mismo!
 
 !!! exercise "Pausa de Trabajo Autónomo"
     Implementa la lógica del formulario y la actualización inmutable en tu editor antes de verificar la solución.
@@ -712,9 +716,9 @@ Antes de consultar la solución guiada, realiza de forma autónoma los siguiente
 
 ---
 
-### 🛠️ Solución Paso a Paso y Explicación Técnica
+#### 🛠️ Solución Paso a Paso y Explicación Técnica
 
-#### Paso 1: Actualizar el controlador TypeScript
+##### Paso 1: Actualizar el controlador TypeScript
 
 En `src/app/pages/dragonball/dragonball-page.ts`, implementamos las señales y los métodos con validación y actualización inmutable:
 
@@ -765,7 +769,7 @@ export class DragonballPage {
 }
 ```
 
-#### Paso 2: Conectar la plantilla HTML
+##### Paso 2: Conectar la plantilla HTML
 
 En `src/app/pages/dragonball/dragonball-page.html`, enlazamos el evento `(click)` del botón "Agregar" con el método `addCharacter()` recién implementado en el controlador:
 
@@ -830,7 +834,7 @@ En `src/app/pages/dragonball/dragonball-page.html`, enlazamos el evento `(click)
 
 ---
 
-### 🔍 Análisis de la Solución y Conceptos Clave
+#### 🔍 Análisis de la Solución y Conceptos Clave
 
 1. **¿Por qué `this.characters.update()` y no `this.characters().push()`?**  
    Angular Signals utiliza una función de comparación de igualdad por defecto (`defaultEquals`), la cual evalúa si `referenciaAnterior === nuevaReferencia`.  
@@ -845,7 +849,7 @@ En `src/app/pages/dragonball/dragonball-page.html`, enlazamos el evento `(click)
 
 ---
 
-### ⚠️ Errores Típicos del Alumno en esta Tarea
+#### ⚠️ Errores Típicos del Alumno en esta Tarea
 
 | Error Común | Síntoma en el Navegador | Causa y Solución |
 | :--- | :--- | :--- |
@@ -856,13 +860,13 @@ En `src/app/pages/dragonball/dragonball-page.html`, enlazamos el evento `(click)
 
 ---
 
-### 🧑‍🏫 Guía Didáctica para el Docente en el Aula
+#### 🧑‍🏫 Guía Didáctica para el Docente en el Aula
 
 !!! tip "Estrategia para Guiar esta Práctica en Clase"
     1. **El experimento del `.push()`:** Pida a los estudiantes que escriban intencionadamente `this.characters().push(newCharacter)` y pulsen el botón. Al comprobar que el DOM no reacciona, aproveche para explicar en la pizarra cómo funciona la comparación por referencia (`===`) en JavaScript y por qué la inmutabilidad es la piedra angular del rendimiento reactivo moderno.
     2. **Inspección de tipos:** Haga que los alumnos pasen el cursor sobre `txtName.value` y `txtPower.value` en su editor para que comprueben que ambos son `string`, reforzando la necesidad de la conversión numérica con el operador `+`.
 
-### Claves del Nuevo Control Flow:
+#### Claves del Nuevo Control Flow:
 
 1. **Obligatoriedad de `track`:** En `@for (item of items; track item.id)`, el parámetro `track` es obligatorio por compilador. Permite a Angular reutilizar los nodos del DOM existentes cuando la lista cambia, disparando el rendimiento al evitar repintar elementos innecesarios.
 2. **Variables de contexto integradas:** `$index`, `$first`, `$last`, `$even`, `$odd` están disponibles directamente con la palabra clave `let idx = $index`.
@@ -871,7 +875,11 @@ En `src/app/pages/dragonball/dragonball-page.html`, enlazamos el evento `(click)
 
 ---
 
-## Comunicación entre Componentes con Signal Inputs y Outputs
+<div class="phase-banner phase-banner--2">Fase 2 de 4</div>
+
+## Fase 2 · Comunicación Atómica entre Componentes
+
+### Comunicación entre Componentes con Signal Inputs y Outputs
 
 !!! info "📖 Para saber más: Manual de Referencia"
     Profundiza en los patrones Smart/Dumb, la API moderna `input()`, `output()` y la reactividad bidireccional con `model()` en el **[Manual de Referencia: 07. Comunicación entre Componentes](manual/07-anidar-componentes.md)**.
@@ -911,22 +919,22 @@ flowchart TD
 
 ---
 
-### 1. Datos de Padre a Hijo: Signal Inputs (`input()` e `input.required()`)
+#### 1. Datos de Padre a Hijo: Signal Inputs (`input()` e `input.required()`)
 
-#### ¿Qué es un Signal Input?
+##### ¿Qué es un Signal Input?
 
 Un **Signal Input** es el mecanismo moderno de Angular (introducido en v17.1+ y estándar en Angular 19+) que permite a un componente hijo **declarar propiedades de entrada** para recibir datos desde su componente padre.
 
 A diferencia de una propiedad de clase corriente, `input()` devuelve automáticamente una **Signal de solo lectura (`InputSignal<T>`)**. Esto significa que, cada vez que el padre actualiza el valor enviado, Angular reactualiza la vista del hijo de forma granular y automática.
 
-#### Dos formas de declarar un Input
+##### Dos formas de declarar un Input
 
 | Variante | Sintaxis en el Hijo | ¿Cuándo usarla? |
 | :--- | :--- | :--- |
 | **Obligatorio** | `characters = input.required<Character[]>();` | Cuando el componente **no puede funcionar** sin ese dato. Si el padre olvida enviarlo en el HTML, **TypeScript/Angular lanza un error de compilación**. |
 | **Opcional** | `listName = input<string>('Listado de Personajes');` | Cuando el dato es configurable pero dispone de un **valor por defecto** si el padre decide no proporcionarlo. |
 
-#### Tres reglas clave al trabajar con `input()`
+##### Tres reglas clave al trabajar con `input()`
 
 1. **Se leen como una Signal (con paréntesis `()`):**  
    Tanto en el HTML (`{{ listName() }}`, `@for (c of characters(); ...)`) como en TypeScript (`this.characters()`), debes invocarlos con `()` para leer su valor actual.
@@ -941,7 +949,7 @@ A diferencia de una propiedad de clase corriente, `input()` devuelve automática
 
 ---
 
-#### Aplicación Práctica: El Componente Hijo `CharacterList`
+##### Aplicación Práctica: El Componente Hijo `CharacterList`
 
 Creamos el componente presentacional `CharacterList` declarando un input obligatorio (`characters`) y uno opcional con valor por defecto (`listName`):
 
@@ -989,7 +997,7 @@ Creamos el componente presentacional `CharacterList` declarando un input obligat
     </ul>
     ```
 
-##### ¿Cómo lo consume el componente padre?
+###### ¿Cómo lo consume el componente padre?
 
 Para usar `<dragonball-character-list />` dentro de la página padre (`DragonballSuperPage`), recuerda siempre **dos pasos**:
 
@@ -1007,15 +1015,15 @@ Para usar `<dragonball-character-list />` dentro de la página padre (`Dragonbal
 
 ---
 
-### 2. Eventos de Hijo a Padre: Signal Outputs (`output()`)
+#### 2. Eventos de Hijo a Padre: Signal Outputs (`output()`)
 
-#### ¿Por qué necesitamos `output()`?
+##### ¿Por qué necesitamos `output()`?
 
 Como los datos fluyen únicamente hacia abajo y el componente hijo no conoce ni debe mutar el estado del padre, ¿cómo avisa el formulario `CharacterAdd` a `DragonballSuperPage` de que el usuario ha creado un nuevo personaje?
 
 Mediante la función **`output<T>()`** de `@angular/core`. Un `output` permite que un componente hijo **emita eventos personalizados hacia su padre**, adjuntando opcionalmente una carga útil (*payload*) fuertemente tipada.
 
-#### Ciclo completo de un `output()` en 3 pasos
+##### Ciclo completo de un `output()` en 3 pasos
 
 1. **Declarar el emisor en el componente hijo:**  
    Importamos `output` desde `@angular/core` e indicamos entre `< >` el tipo de dato que viajará en el evento:
@@ -1054,7 +1062,7 @@ Con estos dos mecanismos dominados, ya tienes todo lo necesario para construir t
 
 ---
 
-## 🎯 Tarea Práctica 3: Modularización Atómica con Componentes Dumb y `output()`
+### 🎯 Tarea Práctica 3: Modularización Atómica con Componentes Dumb y `output()`
 
 !!! info "📖 Para saber más: Manual de Referencia"
     Aprende más sobre el patrón Smart/Dumb (Container/Presentational), la nueva función `output()` y la comunicación entre componentes en el **[Manual de Referencia: 07. Comunicación entre Componentes](manual/07-anidar-componentes.md)**.
@@ -1063,7 +1071,7 @@ En este reto aplicaremos el principio de **Separación de Responsabilidades (SoC
 
 ---
 
-### 📋 Enunciado del Reto para el Alumno
+#### 📋 Enunciado del Reto para el Alumno
 
 Antes de consultar la solución guiada, realiza de forma autónoma los siguientes pasos en tu proyecto:
 
@@ -1091,7 +1099,7 @@ Antes de consultar la solución guiada, realiza de forma autónoma los siguiente
 
 ---
 
-### ⏸️ Reto Práctico: ¡Inténtalo tú mismo!
+#### ⏸️ Reto Práctico: ¡Inténtalo tú mismo!
 
 !!! exercise "Pausa de Trabajo Autónomo"
     Extrae el componente de adición, declara su `output()` y conéctalo con el componente padre en tu editor antes de verificar la solución.
@@ -1100,9 +1108,9 @@ Antes de consultar la solución guiada, realiza de forma autónoma los siguiente
 
 ---
 
-### 🛠️ Solución Paso a Paso y Explicación Técnica
+#### 🛠️ Solución Paso a Paso y Explicación Técnica
 
-#### Paso 1: Crear el Componente Hijo `CharacterAdd`
+##### Paso 1: Crear el Componente Hijo `CharacterAdd`
 
 Creamos `src/app/components/dragonball/character-add/character-add.ts`. Declaramos la salida mediante la función `output<Character>()`:
 
@@ -1146,7 +1154,7 @@ export class CharacterAdd {
 }
 ```
 
-#### Paso 2: Crear la Plantilla del Hijo `character-add.html`
+##### Paso 2: Crear la Plantilla del Hijo `character-add.html`
 
 Creamos `src/app/components/dragonball/character-add/character-add.html`:
 
@@ -1176,7 +1184,7 @@ Creamos `src/app/components/dragonball/character-add/character-add.html`:
 </button>
 ```
 
-#### Paso 3: Conectar el Hijo en el Componente Padre
+##### Paso 3: Conectar el Hijo en el Componente Padre
 
 En el controlador del componente padre (por ejemplo, `DragonballSuperPage` o la página contenedora), importamos el nuevo componente hijo y escuchamos su evento:
 
@@ -1202,7 +1210,7 @@ export class DragonballSuperPage {
 }
 ```
 
-#### Paso 4: Enlazar la Notificación en la Plantilla del Padre
+##### Paso 4: Enlazar la Notificación en la Plantilla del Padre
 
 En la plantilla HTML del padre, consumimos el componente hijo y capturamos el evento mediante la variable especial `$event`:
 
@@ -1227,7 +1235,7 @@ En la plantilla HTML del padre, consumimos el componente hijo y capturamos el ev
 
 ---
 
-### 🔍 Análisis de la Solución y Conceptos Clave
+#### 🔍 Análisis de la Solución y Conceptos Clave
 
 1. **Patrón Smart & Dumb (Contenedor vs Presentacional):**  
    * **Componente Dumb (`CharacterAdd`):** No conoce la colección completa de personajes, no tiene acceso a servicios ni sabe dónde se almacenará la información. Su única misión es recopilar datos del usuario, validarlos y emitir un evento con la carga útil (*payload*).
@@ -1241,7 +1249,7 @@ En la plantilla HTML del padre, consumimos el componente hijo y capturamos el ev
 
 ---
 
-### ⚠️ Errores Típicos del Alumno en esta Tarea
+#### ⚠️ Errores Típicos del Alumno en esta Tarea
 
 | Error Común | Síntoma en el Navegador | Causa y Solución |
 | :--- | :--- | :--- |
@@ -1252,7 +1260,7 @@ En la plantilla HTML del padre, consumimos el componente hijo y capturamos el ev
 
 ---
 
-### 🧑‍🏫 Guía Didáctica para el Docente en el Aula
+#### 🧑‍🏫 Guía Didáctica para el Docente en el Aula
 
 !!! tip "Estrategia para Guiar esta Práctica en Clase"
     1. **La regla de oro del flujo de datos:** Dibuje en la pizarra el diagrama fundamental de Angular: *"Propiedades bajan con `[input]`, Eventos suben con `(output)`"*. Refuerce que un componente hijo nunca debe alterar directamente las propiedades de su padre.
@@ -1260,7 +1268,11 @@ En la plantilla HTML del padre, consumimos el componente hijo y capturamos el ev
 
 ---
 
-## Capa de Servicios, `effect()` y Persistencia
+<div class="phase-banner phase-banner--3">Fase 3 de 4</div>
+
+## Fase 3 · Estado Centralizado y Persistencia
+
+### Capa de Servicios, `effect()` y Persistencia
 
 !!! info "📖 Para saber más: Manual de Referencia"
     Consulta el sistema de inyección de dependencias, la función `inject()` y la gestión de estado reactivo en el **[Manual de Referencia: 09. Servicios e Inyección de Dependencias](manual/09-servicios.md)**.
@@ -1276,12 +1288,12 @@ Para resolver esta limitación desacoplando la lógica de negocio de la capa de 
 
 ---
 
-### Fase 1: Extracción del Estado a un Servicio Centralizado (`DragonballService`)
+#### Paso A: Extracción del Estado a un Servicio Centralizado (`DragonballService`)
 
-#### 1. ¿Qué es un Servicio en Angular?
+##### 1. ¿Qué es un Servicio en Angular?
 Un **Servicio** es una clase TypeScript que encapsula datos y operaciones de negocio para ser compartidos por cualquier componente de la aplicación. Al decorarlo con `@Injectable({ providedIn: 'root' })`, Angular lo gestiona como un **Singleton**: crea una única instancia viva a nivel global que se comparte en toda la aplicación.
 
-#### 2. Paso 1: Mover la señal y la lógica al Servicio
+##### 2. Paso 1: Mover la señal y la lógica al Servicio
 Creamos el archivo `src/app/services/dragonball.ts`. Trasladamos la señal `characters` y el método `addCharacter()` que antes estaban en `DragonballSuperPage`:
 
 ```typescript title="src/app/services/dragonball.ts"
@@ -1319,7 +1331,7 @@ export class DragonballService {
     ```
     *(Ambas formas conviven y son 100% compatibles en Angular 22, pero `@Service()` es el nuevo estándar recomendado por su concisión).*
 
-#### 3. Paso 2: Inyectar y Consumir el Servicio en el Componente Padre
+##### 3. Paso 2: Inyectar y Consumir el Servicio en el Componente Padre
 
 Ahora que el estado no le pertenece a la página, refactorizamos `DragonballSuperPage`:
 
@@ -1371,9 +1383,9 @@ Ahora que el estado no le pertenece a la página, refactorizamos `DragonballSupe
 
 ---
 
-### Fase 2: Persistencia con `localStorage` y Sincronización con `effect()`
+#### Paso B: Persistencia con `localStorage` y Sincronización con `effect()`
 
-#### El Problema de la Volatilidad de la Memoria RAM
+##### El Problema de la Volatilidad de la Memoria RAM
 Pide a los alumnos que agreguen un nuevo personaje (por ejemplo, *"Krillin"*, poder `1500`) y pulsen la tecla **`F5`** para recargar la página.
 
 *¿Qué sucede?* **El nuevo personaje desaparece y la lista regresa a los dos personajes iniciales (Goku y Vegeta).**  
@@ -1381,7 +1393,7 @@ Esto ocurre porque las señales del servicio residen exclusivamente en la memori
 
 Para solucionar este comportamiento y conservar los datos entre sesiones, utilizaremos la API nativa de **`localStorage`** del navegador combinada con la reactividad automática de **`effect()`**.
 
-#### 1. ¿Cómo funciona la API `localStorage`?
+##### 1. ¿Cómo funciona la API `localStorage`?
 
 `localStorage` es un mecanismo de almacenamiento persistente en el navegador web que conserva la información incluso después de reiniciar el equipo:
 
@@ -1390,7 +1402,7 @@ Para solucionar este comportamiento y conservar los datos entre sesiones, utiliz
     * Para **guardar** un array: debemos serializarlo a string con `JSON.stringify(this.characters())`.
     * Para **recuperar** un array: debemos parsear el string con `JSON.parse(datosString)`.
 
-#### 2. Escritura Reactiva Automática con `effect()`
+##### 2. Escritura Reactiva Automática con `effect()`
 
 En lugar de tener que recordar invocar `localStorage.setItem()` manualmente dentro de cada método que modifique personajes, aprovechamos la primitiva reactiva **`effect()`** de Angular:
 
@@ -1412,7 +1424,7 @@ saveToLocalStorage = effect(() => {
 | **Cuándo se evalúa** | **Perezosa (*Lazy*):** Solo se calcula si alguien lee su valor o la plantilla lo renderiza. | **Proactiva (*Eager*):** Se programa y ejecuta automáticamente ante cualquier mutación. |
 | **Ejemplos típicos** | Calcular el total con IVA, filtrar un array, concatenar un nombre completo. | Escribir en `localStorage`, enviar métricas a Google Analytics, manipular APIs de Canvas o DOM nativo. |
 
-#### 3. Lectura Defensiva Inicial: `loadFromLocalStorage()`
+##### 3. Lectura Defensiva Inicial: `loadFromLocalStorage()`
 
 Para que los personajes guardados se restauren al volver a entrar a la aplicación, necesitamos hidratar la señal `characters` en el momento en que el servicio se crea.
 
@@ -1428,18 +1440,18 @@ const loadFromLocalStorage = (): Character[] => {
 };
 ```
 
-##### ¿Por qué está FUERA de la clase `DragonballService`?
+###### ¿Por qué está FUERA de la clase `DragonballService`?
 
 1. **Función Pura sin `this`:** No necesita acceder a la instancia del servicio; solo lee de `localStorage` y devuelve un array limpio.
 2. **Encapsulamiento privado de módulo:** Al ser una constante no exportada, queda oculta dentro del archivo `dragonball.ts`, impidiendo que ningún componente exterior la invoque o corrompa por error.
 3. **Disponibilidad síncrona inmediata:** Permite inicializar la propiedad `characters = signal<Character[]>(loadFromLocalStorage());` de forma síncrona antes de que se ejecute el constructor de la clase.
 
-##### Operador Ternario Defensivo con Fallback
+###### Operador Ternario Defensivo con Fallback
 
 * **Si existen datos previos en el navegador (`characters` no es `null`):** Los deserializa con `JSON.parse()`.
 * **Si es la primera visita del usuario o el almacenamiento está vacío (`null`):** Entrega el array inicial por defecto (*seed data* con Goku y Vegeta) para evitar que la aplicación arranque vacía o rota.
 
-#### 4. Circuito Completo de Persistencia
+##### 4. Circuito Completo de Persistencia
 Ambos mecanismos colaboran de forma simbiótica en el ciclo de vida de la aplicación:
 
 ```mermaid
@@ -1461,7 +1473,7 @@ flowchart TD
     style Vida fill:#e8f5e9,stroke:#388e3c,stroke-width:1.5px
 ```
 
-#### 5. Código Final del Servicio con Persistencia
+##### 5. Código Final del Servicio con Persistencia
 Con todos los componentes integrados, el archivo `src/app/services/dragonball.ts` definitivo queda así:
 
 ```typescript title="src/app/services/dragonball.ts"
@@ -1499,7 +1511,11 @@ export class DragonballService {
 
 ---
 
-## Estado Derivado y Mutable: La Primitiva `linkedSignal` (Angular 19 - 22)
+<div class="phase-banner phase-banner--4">Fase 4 de 4</div>
+
+## Fase 4 · Estado Derivado y Producción
+
+### Estado Derivado y Mutable: La Primitiva `linkedSignal` (Angular 19 - 22)
 
 En los temas iniciales de esta sección aparecía listado el concepto **`linkedSignal`**. Aunque en la lección de persistencia resolvimos la carga inicial de datos mediante `signal(loadFromLocalStorage())`, en aplicaciones Angular modernas surge con frecuencia un dilema arquitectónico cuando un componente hijo necesita **derivar un estado a partir de un `input()`, pero además permitir que el usuario lo modifique localmente** (por ejemplo, en un formulario de edición rápida o un panel de detalle interactivo).
 
@@ -1507,7 +1523,7 @@ Para dar respuesta a esta necesidad y comprender en profundidad por qué Angular
 
 ---
 
-### 1. Justificación Didáctica: ¿Por qué creamos `CharacterDetail`?
+#### 1. Justificación Didáctica: ¿Por qué creamos `CharacterDetail`?
 
 Hasta este momento, nuestra pantalla de DragonBall Super cuenta con dos componentes principales:
 
@@ -1560,7 +1576,7 @@ flowchart TD
     style DetailComp fill:#ffffff,stroke:#6c757d
 ```
 
-#### El Conflicto Técnico con las Primitivas Tradicionales
+##### El Conflicto Técnico con las Primitivas Tradicionales
 
 El componente de detalle recibe el personaje como entrada:
 ```typescript
@@ -1587,7 +1603,7 @@ Necesitamos una variable para gestionar su poder actual (`currentPower`), que em
 3. **¿Podemos usar un `effect()` para sincronizarlos?**
    En versiones anteriores de Angular (16-18) se recurría a efectos con `allowSignalWrites: true` para escuchar cambios en el input y sobreescribir la señal manual. Esto se consideraba un antipatrón propenso a bucles infinitos, parpadeos (*glitches*) y código innecesariamente engorroso.
 
-#### La Solución Maestra: `linkedSignal()`
+##### La Solución Maestra: `linkedSignal()`
 
 Angular 19 resolvió este problema de raíz creando **`linkedSignal()`**:
 
@@ -1609,7 +1625,7 @@ flowchart LR
 
 ---
 
-### 2. Paso 1: Crear el Componente `CharacterDetail`
+#### 2. Paso 1: Crear el Componente `CharacterDetail`
 
 Creamos el archivo `src/app/components/dragonball/character-detail/character-detail.ts`. Diseñamos una tarjeta con Bootstrap que muestra el estado derivado y los controles para interactuar con él:
 
@@ -1689,11 +1705,11 @@ export class CharacterDetail {
 
 ---
 
-### 3. Paso 2: Permitir la Selección desde `CharacterList`
+#### 3. Paso 2: Permitir la Selección desde `CharacterList`
 
 Para que el usuario pueda seleccionar qué guerrero consultar en detalle, modificamos **ambos archivos** de `CharacterList` (el TypeScript y su plantilla HTML) para emitir un evento mediante **`output<Character>()`** al pulsar el botón **"Detalles"**:
 
-#### A. Controlador TypeScript (`character-list.ts`)
+##### A. Controlador TypeScript (`character-list.ts`)
 
 ```typescript title="src/app/components/dragonball/character-list/character-list.ts" hl_lines="1 13"
 import { Component, input, output } from '@angular/core';
@@ -1713,7 +1729,7 @@ export class CharacterList {
 }
 ```
 
-#### B. Plantilla HTML (`character-list.html`)
+##### B. Plantilla HTML (`character-list.html`)
 
 ```html title="src/app/components/dragonball/character-list/character-list.html" hl_lines="18-24"
 <h3>{{ listName() }}</h3>
@@ -1759,14 +1775,14 @@ export class CharacterList {
 
 ---
 
-### 4. Paso 3: Integrar y Visualizar en la Página Orquestadora
+#### 4. Paso 3: Integrar y Visualizar en la Página Orquestadora
 
 Por último, integramos `CharacterDetail` en nuestra página padre (`DragonballSuperPage`), editando **tanto su archivo TypeScript como su HTML** para guardar el personaje seleccionado y mostrar su ficha en pantalla.
 
 !!! tip "📌 Nota sobre la página activa (`DragonballPage` vs `DragonballSuperPage`)"
     Si estás trabajando directamente en la página `DragonballPage` (`dragonball-page.ts` / `dragonball-page.html`) en lugar de `DragonballSuperPage`, aplica **exactamente estos mismos cambios** en la página activa donde estás renderizando `<dragonball-character-list>`.
 
-#### A. Controlador TypeScript de la Página (`dragonball-super-page.ts`)
+##### A. Controlador TypeScript de la Página (`dragonball-super-page.ts`)
 
 Asegúrate de:
 
@@ -1796,7 +1812,7 @@ export class DragonballSuperPage {
 }
 ```
 
-#### B. Plantilla HTML de la Página (`dragonball-super-page.html`)
+##### B. Plantilla HTML de la Página (`dragonball-super-page.html`)
 
 Realiza dos acciones en tu archivo HTML:
 
@@ -1859,7 +1875,7 @@ Realiza dos acciones en tu archivo HTML:
 
 ---
 
-### 5. Verificación Visual en el Navegador (El "Momento Eureka")
+#### 5. Verificación Visual en el Navegador (El "Momento Eureka")
 
 Guarda todos los archivos y abre la aplicación en el navegador (`http://localhost:4200/dragonball-super` o tu ruta activa):
 
@@ -1872,13 +1888,13 @@ Guarda todos los archivos y abre la aplicación en el navegador (`http://localho
 
 ---
 
-### 6. Experimento Avanzado (Opcional): Ver cómo cambia el *mismo* personaje desde el Padre
+#### 6. Experimento Avanzado (Opcional): Ver cómo cambia el *mismo* personaje desde el Padre
 
 ¿Y si quieres probar explícitamente en clase qué sucede si el **mismo personaje** que estás viendo sufre un cambio de poder desde el componente padre mientras su ficha sigue abierta?
 
 Podemos añadir un botón de prueba en la página padre para mutar su señal `selectedCharacter` directamente:
 
-#### A. Añade el método de prueba en el TypeScript de la página padre:
+##### A. Añade el método de prueba en el TypeScript de la página padre:
 
 ```typescript
 // Método didáctico para simular que el componente padre actualiza el poder del personaje actual
@@ -1894,7 +1910,7 @@ boostSelectedFromParent(): void {
 }
 ```
 
-#### B. Añade el botón justo encima de `<dragonball-character-detail>` en el HTML del padre:
+##### B. Añade el botón justo encima de `<dragonball-character-detail>` en el HTML del padre:
 
 ```html
 @if (selectedCharacter(); as character) {
@@ -1911,7 +1927,7 @@ boostSelectedFromParent(): void {
 }
 ```
 
-#### C. Qué observarás en el navegador:
+##### C. Qué observarás en el navegador:
 
 1. Pulsa **"Detalles"** en cualquier personaje (por ejemplo, uno con poder base `1234`).
 2. Muta el valor local dentro del hijo pulsando dos veces **"⚡ Entrenar (+100)"** (el *Poder Actual* sube a `1434`, mientras que el *Poder Base Original* sigue en `1234`).
@@ -1921,7 +1937,7 @@ boostSelectedFromParent(): void {
 !!! note "💡 Nota de Arquitectura sobre el Experimento"
     Este botón modifica únicamente la señal `selectedCharacter` del padre como laboratorio visual para demostrar el enlace `input() ➔ linkedSignal()`. Por eso, la lista de la derecha conserva su valor original salvo que también actualices el array dentro de `DragonballService`. Además, fíjate en que si usáramos una señal normal `signal()` en lugar de `linkedSignal()`, al pulsar el botón amarillo el *Poder Base Original* cambiaría a `1734`, pero el *Poder Actual* se quedaría congelado y desincronizado en `1434`.
 
-#### Cuadro Comparativo Definitivo
+##### Cuadro Comparativo Definitivo
 
 | Característica | `signal()` | `computed()` | `linkedSignal()` |
 | :--- | :---: | :---: | :---: |
@@ -1932,7 +1948,7 @@ boostSelectedFromParent(): void {
 
 ---
 
-## Despliegues a Producción y `HashLocationStrategy`
+### Despliegues a Producción y `HashLocationStrategy`
 
 Hasta ahora hemos ejecutado nuestra aplicación usando `ng serve` en modo desarrollo (`http://localhost:4200`), donde Angular compila el código en memoria RAM al instante y lo sirve con herramientas de depuración incluidas. Sin embargo, los servidores web en producción (como Netlify, Vercel, GitHub Pages, Apache o Nginx) **no entienden archivos `.ts` ni ejecutan `ng serve`**: únicamente sirven archivos estáticos optimizados (`HTML`, `CSS` y `JavaScript` compilado).
 
@@ -1945,7 +1961,7 @@ flowchart LR
 
 ---
 
-### Paso 1: Generar el Build de Producción (`ng build`)
+#### Paso 1: Generar el Build de Producción (`ng build`)
 
 Antes de subir nada a ningún servidor, debemos pedirle a Angular CLI que compile, optimice, minifique y empaquete nuestra aplicación para producción.
 
@@ -1981,7 +1997,7 @@ ng build
     * Nota: El nombre `bases` corresponde al nombre de tu proyecto definido en `angular.json`.
     * **Regla de Oro:** El archivo `index.html` **debe quedar en la raíz del servidor**. Si subes la carpeta padre `dist/bases/`, el hosting mostrará un error 404 porque `index.html` estaría un nivel por debajo dentro de `browser/`.
 
-#### Prueba Local del Build antes de subirlo (Opcional pero Recomendado)
+##### Prueba Local del Build antes de subirlo (Opcional pero Recomendado)
 
 Si quieres comprobar cómo se comporta la aplicación compilada tal cual la verá el servidor en producción antes de subirla a Internet:
 
@@ -1992,9 +2008,9 @@ npx http-server -o dist/bases/browser
 
 ---
 
-### Paso 2: Resolver el Error `404 Not Found` al Recargar (`F5`)
+#### Paso 2: Resolver el Error `404 Not Found` al Recargar (`F5`)
 
-#### El Problema Real en Producción
+##### El Problema Real en Producción
 Cuando pruebas tu web publicada, entras a `https://mi-web.netlify.app/`, navegas a `/dragonball-super` haciendo clic en el menú y todo funciona bien (porque Angular intercepta el clic internamente).  
 **Pero si en ese momento pulsas ++f5++ (recargar navegador) o compartes esa URL directamente:**
 
@@ -2003,7 +2019,7 @@ Cuando pruebas tu web publicada, entras a `https://mi-web.netlify.app/`, navegas
 
 Para evitar este error fatal, disponemos de **dos soluciones arquitectónicas**:
 
-#### Solución A: `HashLocationStrategy` (Universal — Funciona en cualquier hosting)
+##### Solución A: `HashLocationStrategy` (Universal — Funciona en cualquier hosting)
 
 Consiste en añadir un `#` (almohadilla) tras el dominio raíz en todas las rutas (`misitio.com/#/dragonball-super`). Todo lo que va detrás del `#` es gestionado exclusivamente por el navegador; el servidor web recibe únicamente la petición de la raíz `/` y devuelve siempre el `index.html` correcto, incluso al pulsar ++f5++.
 
@@ -2031,7 +2047,7 @@ export const appConfig: ApplicationConfig = {
 
 > 🔄 **Importante tras cambiar `app.config.ts`:** Cada vez que modifiques cualquier archivo de tu aplicación (como activar `HashLocationStrategy`), debes **volver a ejecutar `ng build`** en tu terminal antes de subir los archivos de nuevo, para que los cambios pasen a la carpeta `dist/.../browser/`.
 
-#### Solución B: Reglas de Redirección del Servidor (URLs limpias sin `#`)
+##### Solución B: Reglas de Redirección del Servidor (URLs limpias sin `#`)
 
 Si prefieres mantener URLs limpias como `misitio.com/dragonball-super`, debes indicar al hosting que redirija cualquier ruta desconocida hacia `index.html`:
 
@@ -2054,11 +2070,11 @@ Si prefieres mantener URLs limpias como `misitio.com/dragonball-super`, debes in
 
 ---
 
-### Paso 3: Guía Paso a Paso por Plataforma de Despliegue
+#### Paso 3: Guía Paso a Paso por Plataforma de Despliegue
 
 Elige la plataforma gratuita que prefieras para publicar tu proyecto:
 
-#### Opción 1: Netlify (Despliegue Manual *Drag & Drop* — La más rápida para clase)
+##### Opción 1: Netlify (Despliegue Manual *Drag & Drop* — La más rápida para clase)
 
 Ideal si quieres desplegar en 30 segundos sin necesidad de configurar repositorios remotos:
 
@@ -2070,7 +2086,7 @@ Ideal si quieres desplegar en 30 segundos sin necesidad de configurar repositori
 6. *(Opcional)* Para personalizar la URL: ve a **Site configuration → General → Site details → Change site name** y elige tu propio subdominio.
 7. **Para actualizar tu web más adelante:** Tras editar tu código, ejecuta de nuevo `ng build`, entra en la pestaña **Deploys** de tu sitio en Netlify y vuelve a arrastrar la carpeta `browser` actualizada.
 
-#### Opción 2: Vercel (Despliegue Automático desde GitHub o CLI)
+##### Opción 2: Vercel (Despliegue Automático desde GitHub o CLI)
 
 Ideal para flujos profesionales conectados a Git (*CI/CD*):
 
@@ -2089,7 +2105,7 @@ Ideal para flujos profesionales conectados a Git (*CI/CD*):
 2. Cuando pregunte el directorio donde reside el código compilado, indica `dist/<tu-proyecto>/browser`.
 3. Para publicar la URL final de producción: `npx vercel --prod`.
 
-#### Opción 3: GitHub Pages (Hosting gratuito directo desde tu repositorio)
+##### Opción 3: GitHub Pages (Hosting gratuito directo desde tu repositorio)
 
 Ten en cuenta que GitHub Pages suele publicar el proyecto dentro de una subruta con el nombre de tu repositorio (`https://tu-usuario.github.io/nombre-repo/`), por lo que requiere indicar el parámetro `--base-href`:
 
