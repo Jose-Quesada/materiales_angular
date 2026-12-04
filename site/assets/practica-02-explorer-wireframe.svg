@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 660" width="900" height="660" role="img" aria-labelledby="title desc" style="font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;">
+  <title id="title">Wireframe visual de Práctica 02: Explorer Dashboard SPA con API REST, Scroll Infinito y Masonry</title>
+  <desc id="desc">Diagrama de arquitectura visual de la Práctica 02 mostrando el DashboardLayout con menú lateral fijo e historial reactivo, el router-outlet con las vistas Explore (Masonry + viewChild + Scroll Infinito), Search e History (:query), y los servicios ExplorerService y ScrollStateService.</desc>
+
+  <defs>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5" />
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669" />
+    </marker>
+  </defs>
+
+  <!-- Fondo general -->
+  <rect x="0" y="0" width="900" height="660" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+
+  <!-- Barra de navegador -->
+  <rect x="0" y="0" width="900" height="36" rx="14" fill="#e2e8f0" />
+  <rect x="0" y="22" width="900" height="14" fill="#e2e8f0" />
+  <circle cx="22" cy="18" r="5.5" fill="#f87171" />
+  <circle cx="40" cy="18" r="5.5" fill="#fbbf24" />
+  <circle cx="58" cy="18" r="5.5" fill="#4ade80" />
+  <rect x="90" y="7" width="480" height="22" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+  <text x="104" y="22" font-size="11" fill="#475569">localhost:4200/dashboard/<tspan font-weight="700" fill="#2563eb">explore</tspan>  ·  /search  ·  /history/:query</text>
+
+  <!-- 1. DashboardLayout (Contenedor padre con children lazy-loaded) -->
+  <rect x="18" y="48" width="864" height="456" rx="10" fill="#ffffff" stroke="#475569" stroke-width="2" stroke-dasharray="6,4" />
+  <rect x="30" y="38" width="420" height="22" rx="5" fill="#334155" />
+  <text x="42" y="53" font-size="11.5" font-weight="700" fill="#ffffff">DashboardPage (Layout SPA · Rutas Hijas Lazy-Loaded)</text>
+
+  <!-- 2. Sidebar fija: SideMenu -->
+  <rect x="34" y="70" width="236" height="418" rx="10" fill="#0f172a" stroke="#1e293b" stroke-width="2" />
+  <text x="48" y="90" font-size="11" font-weight="700" fill="#38bdf8">&lt;app-side-menu /&gt;</text>
+
+  <!-- SideMenuHeader -->
+  <rect x="46" y="100" width="212" height="54" rx="7" fill="#1e293b" stroke="#475569" stroke-width="1.2" />
+  <text x="58" y="120" font-size="11" font-weight="700" fill="#f8fafc">&lt;app-side-menu-header /&gt;</text>
+  <text x="58" y="138" font-size="9.5" fill="#94a3b8">Lee título y versión de environments</text>
+
+  <!-- SideMenuOptions -->
+  <rect x="46" y="164" width="212" height="312" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="1.8" />
+  <text x="58" y="184" font-size="11" font-weight="700" fill="#34d399">&lt;app-side-menu-options /&gt;</text>
+
+  <rect x="58" y="196" width="188" height="28" rx="5" fill="#2563eb" />
+  <text x="70" y="214" font-size="10.5" font-weight="700" fill="#ffffff">Explorar (/explore)</text>
+
+  <rect x="58" y="230" width="188" height="28" rx="5" fill="#0f172a" />
+  <text x="70" y="248" font-size="10.5" fill="#cbd5e1">Buscador (/search)</text>
+
+  <!-- Historial Dinámico -->
+  <rect x="58" y="270" width="188" height="194" rx="7" fill="#064e3b" stroke="#34d399" stroke-width="1.3" />
+  <text x="68" y="288" font-size="9.5" font-weight="700" fill="#6ee7b7">HISTORIAL REACTIVO</text>
+  <text x="68" y="303" font-size="9" fill="#a7f3d0">@for (key of searchHistoryKeys())</text>
+
+  <rect x="68" y="314" width="168" height="24" rx="4" fill="#0f172a" />
+  <text x="78" y="330" font-size="10" fill="#ecfdf5">rick</text>
+  <rect x="68" y="344" width="168" height="24" rx="4" fill="#0f172a" />
+  <text x="78" y="360" font-size="10" fill="#ecfdf5">morty</text>
+  <rect x="68" y="374" width="168" height="24" rx="4" fill="#0f172a" />
+  <text x="78" y="390" font-size="10" fill="#ecfdf5">summer</text>
+
+  <text x="152" y="422" text-anchor="middle" font-size="9" fill="#6ee7b7">[routerLink]="['/dashboard/history', key]"</text>
+  <text x="152" y="440" text-anchor="middle" font-size="9" fill="#a7f3d0">Persistido en localStorage (effect)</text>
+
+  <!-- 3. Área Principal: RouterOutlet -->
+  <rect x="286" y="70" width="580" height="418" rx="10" fill="#f1f5f9" stroke="#0284c7" stroke-width="2" stroke-dasharray="6,4" />
+  <rect x="298" y="60" width="295" height="20" rx="5" fill="#0284c7" />
+  <text x="310" y="74" font-size="10.5" font-weight="700" fill="#ffffff">Área Principal (&lt;router-outlet /&gt; · 3 Vistas Hijas)</text>
+
+  <!-- Vista A: ExplorePage (Masonry + Infinite Scroll) -->
+  <rect x="302" y="90" width="548" height="218" rx="9" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
+  <text x="316" y="110" font-size="11.5" font-weight="700" fill="#b45309">Vista 1 · ExplorePage (/dashboard/explore) — Masonry + Scroll Infinito</text>
+  <text x="316" y="126" font-size="9.5" fill="#92400e">Contenedor #groupDiv (viewChild) · h-screen overflow-y-scroll · (scroll)="onScroll()"</text>
+
+  <!-- 3 columnas Masonry -->
+  <rect x="316" y="138" width="166" height="122" rx="6" fill="#ffffff" stroke="#fcd34d" stroke-width="1.3" />
+  <rect x="324" y="146" width="150" height="44" rx="4" fill="#dbeafe" />
+  <text x="399" y="172" text-anchor="middle" font-size="10" font-weight="600" fill="#1d4ed8">Grupo [0][0]</text>
+  <rect x="324" y="196" width="150" height="56" rx="4" fill="#e0e7ff" />
+  <text x="399" y="228" text-anchor="middle" font-size="10" font-weight="600" fill="#3730a3">Grupo [0][1]</text>
+
+  <rect x="493" y="138" width="166" height="122" rx="6" fill="#ffffff" stroke="#fcd34d" stroke-width="1.3" />
+  <rect x="501" y="146" width="150" height="58" rx="4" fill="#dcfce7" />
+  <text x="576" y="179" text-anchor="middle" font-size="10" font-weight="600" fill="#166534">Grupo [1][0]</text>
+  <rect x="501" y="210" width="150" height="42" rx="4" fill="#fef3c7" />
+  <text x="576" y="235" text-anchor="middle" font-size="10" font-weight="600" fill="#92400e">Grupo [1][1]</text>
+
+  <rect x="670" y="138" width="166" height="122" rx="6" fill="#ffffff" stroke="#fcd34d" stroke-width="1.3" />
+  <rect x="678" y="146" width="150" height="48" rx="4" fill="#fae8ff" />
+  <text x="753" y="174" text-anchor="middle" font-size="10" font-weight="600" fill="#86198f">Grupo [2][0]</text>
+  <rect x="678" y="200" width="150" height="52" rx="4" fill="#fee2e2" />
+  <text x="753" y="230" text-anchor="middle" font-size="10" font-weight="600" fill="#991b1b">Grupo [2][1]</text>
+
+  <rect x="316" y="268" width="520" height="28" rx="6" fill="#fef3c7" />
+  <text x="576" y="286" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">Umbral: scrollTop + clientHeight + 300 &gt;= scrollHeight → loadNextPage() + restaura scrollTop</text>
+
+  <!-- Vista B y C: SearchPage & HistoryPage -->
+  <rect x="302" y="320" width="266" height="154" rx="9" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8" />
+  <text x="316" y="340" font-size="11" font-weight="700" fill="#0369a1">Vista 2 · SearchPage (/search)</text>
+  <rect x="316" y="350" width="238" height="28" rx="5" fill="#ffffff" stroke="#7dd3fc" stroke-width="1.3" />
+  <text x="326" y="368" font-size="10" fill="#475569">#txtSearch · (keyup.enter)="onSearch(...)"</text>
+  <rect x="316" y="388" width="238" height="72" rx="6" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.4" />
+  <text x="435" y="410" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5b21b6">&lt;app-media-grid [items]="..." /&gt;</text>
+  <text x="435" y="428" text-anchor="middle" font-size="9.5" fill="#6b21a8">Componente Dumb reutilizable</text>
+  <text x="435" y="446" text-anchor="middle" font-size="9.5" fill="#7c3aed">&lt;app-media-card [item]="..." /&gt; × N</text>
+
+  <rect x="584" y="320" width="266" height="154" rx="9" fill="#ffffff" stroke="#7c3aed" stroke-width="1.8" />
+  <text x="598" y="340" font-size="11" font-weight="700" fill="#5b21b6">Vista 3 · HistoryPage (/history/:query)</text>
+  <rect x="598" y="350" width="238" height="28" rx="5" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.2" />
+  <text x="608" y="368" font-size="9.5" fill="#5b21b6">toSignal(route.params) → caché O(1)</text>
+  <rect x="598" y="388" width="238" height="72" rx="6" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.4" />
+  <text x="717" y="410" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5b21b6">&lt;app-media-grid [items]="..." /&gt;</text>
+  <text x="717" y="428" text-anchor="middle" font-size="9.5" fill="#6b21a8">Reutiliza la misma cuadrícula Dumb</text>
+  <text x="717" y="446" text-anchor="middle" font-size="9.5" fill="#7c3aed">@empty si la clave no existe en caché</text>
+
+  <!-- 4. Capa de Servicios Singleton -->
+  <rect x="18" y="528" width="584" height="116" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="2" />
+  <rect x="30" y="517" width="350" height="22" rx="5" fill="#4f46e5" />
+  <text x="42" y="532" font-size="11" font-weight="700" fill="#ffffff">ExplorerService (@Service() · Datos, Caché y Mapper)</text>
+
+  <rect x="34" y="548" width="268" height="82" rx="7" fill="#ffffff" stroke="#818cf8" stroke-width="1.4" />
+  <text x="46" y="567" font-size="10.5" font-weight="700" fill="#3730a3">HttpClient + CatalogMapper</text>
+  <text x="46" y="584" font-size="9.5" fill="#475569">• DTO externo → ExplorerItem[]</text>
+  <text x="46" y="600" font-size="9.5" fill="#475569">• Bloqueo concurrente (isLoading)</text>
+  <text x="46" y="616" font-size="9.5" fill="#4f46e5">• catalogGroups = computed&lt;Item[][]&gt;</text>
+
+  <rect x="316" y="548" width="270" height="82" rx="7" fill="#ffffff" stroke="#818cf8" stroke-width="1.4" />
+  <text x="328" y="567" font-size="10.5" font-weight="700" fill="#3730a3">Caché de Búsquedas + Persistencia</text>
+  <text x="328" y="584" font-size="9.5" fill="#475569">• Record&lt;string, ExplorerItem[]&gt;</text>
+  <text x="328" y="600" font-size="9.5" fill="#475569">• searchHistoryKeys = computed(...)</text>
+  <text x="328" y="616" font-size="9.5" fill="#4f46e5">• effect() ↔ localStorage</text>
+
+  <!-- ScrollStateService -->
+  <rect x="618" y="528" width="264" height="116" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+  <rect x="630" y="517" width="224" height="22" rx="5" fill="#059669" />
+  <text x="642" y="532" font-size="11" font-weight="700" fill="#ffffff">ScrollStateService (@Service())</text>
+
+  <rect x="634" y="548" width="232" height="82" rx="7" fill="#ffffff" stroke="#34d399" stroke-width="1.4" />
+  <text x="646" y="568" font-size="10.5" font-weight="700" fill="#065f46">Preservación del Viewport</text>
+  <text x="646" y="587" font-size="9.5" fill="#475569">• exploreScrollState = signal(0)</text>
+  <text x="646" y="604" font-size="9.5" fill="#475569">• Guarda scrollTop al hacer scroll</text>
+  <text x="646" y="621" font-size="9.5" fill="#047857">• Restaura en AfterViewInit</text>
+
+  <!-- Flechas servicios -->
+  <line x1="152" y1="528" x2="152" y2="494" stroke="#4f46e5" stroke-width="2" marker-end="url(#arr-indigo)" />
+  <line x1="435" y1="490" x2="435" y2="522" stroke="#4f46e5" stroke-width="2" marker-end="url(#arr-indigo)" />
+  <line x1="750" y1="490" x2="750" y2="522" stroke="#059669" stroke-width="2" marker-end="url(#arr-emerald)" />
+</svg>

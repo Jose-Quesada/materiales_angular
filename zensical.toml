@@ -44,6 +44,7 @@ nav = [
   { "Prácticas" = [
       { "Catálogo de Prácticas" = "practicas/index.md" },
       { "01. Tracker Reactivo SPA (U04 y U05)" = "practicas/01-tracker-spa.md" },
+      { "02. Explorer Dashboard API SPA (U04 a U08)" = "practicas/02-explorer-api-spa.md" },
   ]},
 ]
 

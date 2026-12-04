@@ -1,0 +1,2470 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Guía docente, código paso a paso y manual de referencia para el aula - Angular">
+      
+      
+      
+      
+        <link rel="prev" href="../01-tracker-spa/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.0.44">
+    
+    
+      
+        <title>02. Explorer Dashboard API SPA (U04 a U08) - F3 Martos | Angular </title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.fba56155.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.dfe2e883.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/css/custom.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-label="Navegación"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#practica-02-explorer-dashboard-spa-apis-rest-mappers-cache-masonry-y-scroll-infinito" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../.." title="F3 Martos | Angular " class="md-header__button md-logo" aria-label="F3 Martos | Angular " data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer" aria-label="Navegación">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            F3 Martos | Angular 
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              02. Explorer Dashboard API SPA (U04 a U08)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="none" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Cambiar a modo oscuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo oscuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="none" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Cambiar a modo claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search" aria-label="Buscar">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Buscar">
+  <button type="button" class="md-search__button">
+    Buscar
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Pestañas" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  Inicio
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../02-conceptos-generales/" class="md-tabs__link">
+          
+  
+  Guías de Clase
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../manual/01-introduccion/" class="md-tabs__link">
+          
+  
+  Manual de Referencia
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  Prácticas
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="F3 Martos | Angular " class="md-nav__button md-logo" aria-label="F3 Martos | Angular " data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
+
+    </a>
+    F3 Martos | Angular 
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open-check" viewBox="0 0 24 24"><path d="M12 21V7M16 12l2 2 4-4"/><path d="M22 6V4a1 1 0 0 0-1-1h-5a4 4 0 0 0-4 4 4 4 0 0 0-4-4H3a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h6a3 3 0 0 1 3 3 3 3 0 0 1 3-3h6a1 1 0 0 0 1-1v-1.3"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Inicio
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Guías de Clase
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+  Guías de Clase
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-conceptos-generales/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-cpu" viewBox="0 0 24 24"><path d="M12 20v2M12 2v2M17 20v2M17 2v2M2 12h2M2 17h2M2 7h2M20 12h2M20 17h2M20 7h2M7 20v2M7 2v2"/><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="8" height="8" x="8" y="8" rx="1"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  02. Conceptos Generales: TS y Angular
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-bases-typescript/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-file-code" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5M10 12.5 8 15l2 2.5M14 12.5l2 2.5-2 2.5"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  03. Bases de TypeScript. Conceptos mínimos
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-angular-bases/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  04. Bases de Angular
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05-expandir-bases/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-blocks" viewBox="0 0 24 24"><path d="M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2"/><rect width="8" height="8" x="14" y="2" rx="1"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  05. Expandir Bases: Componentes y Servicios
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06-gifs-componentes/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-layout-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  06. GifsApp: Pensando en Componentes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../07-gifs-servicio-http/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-cloud-download" viewBox="0 0 24 24"><path d="M12 13v8l-4-4M12 21l4-4"/><path d="M4.393 15.269A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.436 8.284"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  07. GifsApp: Servicios, HTTP y Mappers
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../08-gifs-intermedio-avanzado/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sparkles" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594zM20 2v4M22 4h-4"/><circle cx="4" cy="20" r="2"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  08. GifsApp: Scroll Infinito y Masonry
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09-country-spa/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  09. CountryApp: Rutas, Layout y DaisyUI
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../10-country-funcionalidad/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  10. CountryApp: Servicios, Resources y Pipes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11-country-intermedio-avanzado/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sliders" viewBox="0 0 24 24"><path d="M10 8h4M12 21v-9M12 8V3M17 16h4M19 12V3M19 21v-5M3 14h4M5 10V3M5 21v-7"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  11. CountryApp: Debounce, Caché y QueryParams
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Manual de Referencia
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+  Manual de Referencia
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/01-introduccion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  01. Introducción al Framework
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/02-crear-proyecto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  02. Creación del Proyecto
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/03-componentes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  03. Componentes Standalone
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/04-plantillas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  04. Plantillas y Control Flow
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/05-signals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  05. Signals y Reactividad
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/06-pipes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  06. Pipes Nativos y Custom
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/07-anidar-componentes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  07. Comunicación entre Componentes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/08-directivas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  08. Directivas
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/09-servicios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  09. Servicios e Inyección de Dependencias
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/10-http/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  10. Cliente HTTP, APIs e Interceptores
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/11-router/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  11. Angular Router y Navegación
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/12-formularios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  12. Formularios Reactivos
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/13-proyeccion-contenido/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  13. Proyección de Contenido
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/14-queries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  14. Queries del DOM (viewChild)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/15-ssr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  15. Server-Side Rendering (SSR)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/16-integracion-librerias/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  16. Integración de Librerías y UI
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/17-proyecto-final/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  17. Proyecto Integrador Final
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manual/18-testing-vitest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  18. Pruebas Unitarias y de Integración con Vitest
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-folder-kanban" viewBox="0 0 24 24"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2M8 10v4M12 10v2M16 10v6"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Prácticas
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+  Prácticas
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-tracker-spa/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-trophy" viewBox="0 0 24 24"><path d="M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978M18 9h1.5a1 1 0 0 0 0-5H18M4 22h16"/><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1zM6 9H4.5a1 1 0 0 1 0-5H6"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  01. Tracker Reactivo SPA (U04 y U05)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  02. Explorer Dashboard API SPA (U04 a U08)
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  02. Explorer Dashboard API SPA (U04 a U08)
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#enfoque-pedagogico-modelo-hibrido-y-catalogo-de-apis-verificadas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🎯 Enfoque Pedagógico: Modelo Híbrido y Catálogo de APIs Verificadas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contrato-de-datos-universal-exploreritem" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        📦 Contrato de Datos Universal (<code>ExplorerItem</code>)
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📦 Contrato de Datos Universal (ExplorerItem)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#equivalencia-de-mapeo-sugerida" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Equivalencia de Mapeo Sugerida
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#wireframe-visual-y-arquitectura-de-carpetas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🖼️ Wireframe Visual y Arquitectura de Carpetas
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🖼️ Wireframe Visual y Arquitectura de Carpetas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#estructura-de-carpetas-recomendada" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Estructura de Carpetas Recomendada
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#especificaciones-tecnicas-por-fases-unidades-04-a-08" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🛠️ Especificaciones Técnicas por Fases (Unidades 04 a 08)
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🛠️ Especificaciones Técnicas por Fases (Unidades 04 a 08)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fase-1-proyecto-base-tailwind-css-environments-y-rutas-hijas-lazy-loaded-u04-u06" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Fase 1: Proyecto Base, Tailwind CSS, <code>environments</code> y Rutas Hijas <em>Lazy-Loaded</em> (U04 + U06)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fase-2-layout-dashboard-menu-lateral-modular-y-componentes-presentacionales-dumb-u05-u06" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Fase 2: Layout Dashboard, Menú Lateral Modular y Componentes Presentacionales <em>Dumb</em> (U05 + U06)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fase-3-capa-de-datos-http-quicktype-y-patron-mapper-u07" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Fase 3: Capa de Datos HTTP, QuickType y Patrón Mapper (U07)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fase-4-buscador-cache-en-memoria-historial-reactivo-ruta-dinamica-y-localstorage-u05-u07" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Fase 4: Buscador, Caché en Memoria, Historial Reactivo, Ruta Dinámica y <code>localStorage</code> (U05 + U07)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fase-5-layout-masonry-viewchild-scroll-infinito-con-bloqueo-y-preservacion-del-scroll-u08" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Fase 5: Layout Masonry, <code>viewChild()</code>, Scroll Infinito con Bloqueo y Preservación del Scroll (U08)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fase-6-retos-bonus-pro-opcionales-para-optar-a-matricula-10" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Fase 6: Retos Bonus Pro <em>(Opcionales — Para optar a Matrícula / 10+)</em>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#checklist-de-validacion-y-depuracion-8-pruebas-obligatorias" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧪 Checklist de Validación y Depuración (8 Pruebas Obligatorias)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rubrica-de-calificacion-escala-0-a-10" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        📊 Rúbrica de Calificación (Escala 0 a 10)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#enfoque-pedagogico-modelo-hibrido-y-catalogo-de-apis-verificadas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🎯 Enfoque Pedagógico: Modelo Híbrido y Catálogo de APIs Verificadas
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contrato-de-datos-universal-exploreritem" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        📦 Contrato de Datos Universal (<code>ExplorerItem</code>)
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📦 Contrato de Datos Universal (ExplorerItem)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#equivalencia-de-mapeo-sugerida" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Equivalencia de Mapeo Sugerida
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#wireframe-visual-y-arquitectura-de-carpetas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🖼️ Wireframe Visual y Arquitectura de Carpetas
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🖼️ Wireframe Visual y Arquitectura de Carpetas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#estructura-de-carpetas-recomendada" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Estructura de Carpetas Recomendada
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#especificaciones-tecnicas-por-fases-unidades-04-a-08" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🛠️ Especificaciones Técnicas por Fases (Unidades 04 a 08)
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🛠️ Especificaciones Técnicas por Fases (Unidades 04 a 08)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fase-1-proyecto-base-tailwind-css-environments-y-rutas-hijas-lazy-loaded-u04-u06" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Fase 1: Proyecto Base, Tailwind CSS, <code>environments</code> y Rutas Hijas <em>Lazy-Loaded</em> (U04 + U06)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fase-2-layout-dashboard-menu-lateral-modular-y-componentes-presentacionales-dumb-u05-u06" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Fase 2: Layout Dashboard, Menú Lateral Modular y Componentes Presentacionales <em>Dumb</em> (U05 + U06)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fase-3-capa-de-datos-http-quicktype-y-patron-mapper-u07" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Fase 3: Capa de Datos HTTP, QuickType y Patrón Mapper (U07)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fase-4-buscador-cache-en-memoria-historial-reactivo-ruta-dinamica-y-localstorage-u05-u07" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Fase 4: Buscador, Caché en Memoria, Historial Reactivo, Ruta Dinámica y <code>localStorage</code> (U05 + U07)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fase-5-layout-masonry-viewchild-scroll-infinito-con-bloqueo-y-preservacion-del-scroll-u08" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Fase 5: Layout Masonry, <code>viewChild()</code>, Scroll Infinito con Bloqueo y Preservación del Scroll (U08)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fase-6-retos-bonus-pro-opcionales-para-optar-a-matricula-10" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Fase 6: Retos Bonus Pro <em>(Opcionales — Para optar a Matrícula / 10+)</em>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#checklist-de-validacion-y-depuracion-8-pruebas-obligatorias" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🧪 Checklist de Validación y Depuración (8 Pruebas Obligatorias)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rubrica-de-calificacion-escala-0-a-10" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        📊 Rúbrica de Calificación (Escala 0 a 10)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navegación" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  
+  <span class="md-ellipsis">
+    Inicio
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    Prácticas
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+<h1 id="practica-02-explorer-dashboard-spa-apis-rest-mappers-cache-masonry-y-scroll-infinito">🚀 Práctica 02: Explorer Dashboard SPA — APIs REST, Mappers, Caché, Masonry y Scroll Infinito<a class="headerlink" href="#practica-02-explorer-dashboard-spa-apis-rest-mappers-cache-masonry-y-scroll-infinito" title="Permanent link">&para;</a></h1>
+<div class="admonition info">
+<p class="admonition-title">📋 Ficha Técnica de la Práctica</p>
+<ul>
+<li><strong>Unidades de Referencia:</strong> Sección 04 (Bases), Sección 05 (Expandir Bases), Sección 06 (GifsApp: Componentes y Rutas), Sección 07 (Servicios, HTTP y Mappers) y Sección 08 (Scroll Infinito, Masonry, <code>viewChild</code> y Depuración).</li>
+<li><strong>Modalidad:</strong> Trabajo autónomo individual para portfolio profesional.</li>
+<li><strong>Requisito Obligatorio:</strong> Conexión real a una <strong>API REST pública externa</strong> mediante <code>HttpClient</code> con paginación y búsqueda por texto.</li>
+<li><strong>Stack Tecnológico (Angular 22+):</strong> Standalone Components zoneless, Lazy Loading (<code>loadComponent</code> + <code>export default</code>), Tailwind CSS v4, <code>@Service()</code>, <code>HttpClient</code>, RxJS (<code>map</code>, <code>tap</code>), Signals (<code>signal</code>, <code>computed</code>, <code>effect</code>), <code>toSignal()</code>, <code>viewChild()</code>, <code>input.required()</code>, <code>output()</code>, Control Flow nativo (<code>@for</code>, <code>@empty</code>, <code>@if</code>), <code>localStorage</code>.</li>
+<li><strong>Manuales de Referencia:</strong> <a href="../../manual/04-plantillas/">04. Plantillas</a>, <a href="../../manual/05-signals/">05. Signals</a>, <a href="../../manual/07-anidar-componentes/">07. Comunicación</a>, <a href="../../manual/09-servicios/">09. Servicios</a>, <a href="../../manual/10-http/">10. Cliente HTTP y RxJS</a>, <a href="../../manual/11-router/">11. Angular Router</a> y <a href="../../manual/14-queries/">14. Queries del DOM (<code>viewChild</code>)</a>.</li>
+</ul>
+</div>
+<p>Esta segunda práctica integradora reúne todos los pilares de arquitectura frontend trabajados desde la Unidad 04 hasta la Unidad 08. Construirás una <strong>SPA tipo Dashboard conectada a una API REST real</strong> capaz de explorar un catálogo paginado mediante <strong>Scroll Infinito y rejilla Masonry</strong>, buscar elementos en tiempo real, cachear resultados en memoria y en <code>localStorage</code>, navegar mediante <strong>rutas dinámicas</strong> desde un historial lateral reactivo y <strong>preservar la posición del scroll</strong> entre pantallas.</p>
+<hr />
+<h2 id="enfoque-pedagogico-modelo-hibrido-y-catalogo-de-apis-verificadas">🎯 Enfoque Pedagógico: Modelo Híbrido y Catálogo de APIs Verificadas<a class="headerlink" href="#enfoque-pedagogico-modelo-hibrido-y-catalogo-de-apis-verificadas" title="Permanent link">&para;</a></h2>
+<p>Al igual que en la Práctica 01, combinamos un <strong>contrato técnico obligatorio</strong> con <strong>libertad temática guiada</strong>:</p>
+<ol>
+<li><strong>El Contrato Arquitectónico es Innegociable:</strong> Layout Dashboard con rutas hijas <em>lazy-loaded</em>, descomposición Smart / Dumb, Patrón Mapper (<em>Anti-Corruption Layer</em>), caché de búsquedas, historial dinámico con <code>toSignal()</code>, layout Masonry con <code>computed()</code>, Scroll Infinito con <code>viewChild()</code> y bloqueo de concurrencia, y preservación del scroll.</li>
+<li><strong>Elección de API Pública (100 % gratuitas, sin API Key y con CORS habilitado para <code>localhost:4200</code>):</strong> Puedes elegir cualquiera de estas tres APIs verificadas o proponer otra API REST pública equivalente:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Opción</th>
+<th style="text-align: left;">API Pública</th>
+<th style="text-align: left;">Endpoint Paginado (Scroll Infinito)</th>
+<th style="text-align: left;">Endpoint de Búsqueda (Buscador + Historial)</th>
+<th style="text-align: left;">Particularidad Didáctica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Opción A <em>(Recomendada)</em></strong><br/><strong>Rick &amp; Morty Explorer</strong></td>
+<td style="text-align: left;"><a href="https://rickandmortyapi.com/documentation/#rest">Rick and Morty API</a></td>
+<td style="text-align: left;"><code>GET https://rickandmortyapi.com/api/character?page=1</code></td>
+<td style="text-align: left;"><code>GET https://rickandmortyapi.com/api/character?name=rick</code></td>
+<td style="text-align: left;">826 personajes (42 páginas). Respuesta uniforme <code>{ info, results }</code>. El campo <code>status</code> (<code>Alive</code>, <code>Dead</code>, <code>unknown</code>) es ideal para estilos dinámicos <code>[class.]</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Opción B</strong><br/><strong>Art Gallery Explorer</strong></td>
+<td style="text-align: left;"><a href="https://api.artic.edu/docs/">Art Institute of Chicago API</a></td>
+<td style="text-align: left;"><code>GET https://api.artic.edu/api/v1/artworks?page=1&amp;limit=12&amp;fields=id,title,artist_display,date_display,image_id</code></td>
+<td style="text-align: left;"><code>GET https://api.artic.edu/api/v1/artworks/search?q=monet&amp;limit=12&amp;fields=id,title,artist_display,date_display,image_id</code></td>
+<td style="text-align: left;">Cuadros con proporciones variadas ideales para lucir el <strong>Layout Masonry</strong>. URL de imagen: <code>https://www.artic.edu/iiif/2/{image_id}/full/600,/0/default.jpg</code> (filtrar los registros con <code>image_id !== null</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Opción C</strong><br/><strong>Dragon Ball Explorer</strong></td>
+<td style="text-align: left;"><a href="https://web.dragonball-api.com/documentation">Dragon Ball API</a></td>
+<td style="text-align: left;"><code>GET https://dragonball-api.com/api/characters?page=1&amp;limit=12</code></td>
+<td style="text-align: left;"><code>GET https://dragonball-api.com/api/characters?name=Goku</code></td>
+<td style="text-align: left;">Reto extra en el servicio/mapper: el listado paginado devuelve <code>{ items: [...] }</code>, mientras que la búsqueda devuelve un array plano <code>[...]</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Opción D</strong><br/><strong>API Libre</strong></td>
+<td style="text-align: left;">Cualquier API REST pública</td>
+<td style="text-align: left;">Endpoint con <code>page</code> u <code>offset</code></td>
+<td style="text-align: left;">Endpoint de filtro por texto</td>
+<td style="text-align: left;">Debe devolver imágenes, admitir paginación/búsqueda y funcionar desde <code>http://localhost:4200</code> sin errores de CORS.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="contrato-de-datos-universal-exploreritem">📦 Contrato de Datos Universal (<code>ExplorerItem</code>)<a class="headerlink" href="#contrato-de-datos-universal-exploreritem" title="Permanent link">&para;</a></h2>
+<p>Independientemente de la API elegida, <strong>ningún componente visual puede depender del JSON externo de la API</strong>. Toda respuesta debe pasar obligatoriamente por una clase <strong>Mapper</strong> que la transforme a esta interfaz de dominio en <code>src/app/explorer/interfaces/explorer-item.interface.ts</code>:</p>
+<div class="language-typescript highlight"><span class="filename">src/app/explorer/interfaces/explorer-item.interface.ts</span><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">export</span><span class="w"> </span><span class="kd">interface</span><span class="w"> </span><span class="nx">ExplorerItem</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="nx">id</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span><span class="nx">title</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w">      </span><span class="c1">// Nombre del personaje u obra</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">  </span><span class="nx">subtitle</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w">   </span><span class="c1">// Especie, autor o raza</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">  </span><span class="nx">imageUrl</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w">   </span><span class="c1">// URL completa de la imagen</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">  </span><span class="nx">badgeText</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w">  </span><span class="c1">// Estado, fecha o afiliación (ej. &#39;Alive&#39;, &#39;1899&#39;, &#39;Saiyan&#39;)</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">  </span><span class="nx">isHighlighted</span><span class="o">:</span><span class="w"> </span><span class="kt">boolean</span><span class="p">;</span><span class="w"> </span><span class="c1">// Regla booleana para estilos dinámicos [class.] (ej. status === &#39;Alive&#39;)</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="p">}</span>
+</span></code></pre></div>
+<h3 id="equivalencia-de-mapeo-sugerida">Equivalencia de Mapeo Sugerida<a class="headerlink" href="#equivalencia-de-mapeo-sugerida" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Propiedad de <code>ExplorerItem</code></th>
+<th style="text-align: left;">Opción A (Rick &amp; Morty)</th>
+<th style="text-align: left;">Opción B (Art Institute of Chicago)</th>
+<th style="text-align: left;">Opción C (Dragon Ball API)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>id</code></td>
+<td style="text-align: left;"><code>String(dto.id)</code></td>
+<td style="text-align: left;"><code>String(dto.id)</code></td>
+<td style="text-align: left;"><code>String(dto.id)</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>title</code></td>
+<td style="text-align: left;"><code>dto.name</code></td>
+<td style="text-align: left;"><code>dto.title</code></td>
+<td style="text-align: left;"><code>dto.name</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>subtitle</code></td>
+<td style="text-align: left;"><code>`${dto.species} · ${dto.origin.name}`</code></td>
+<td style="text-align: left;"><code>dto.artist_display \|\| 'Autor desconocido'</code></td>
+<td style="text-align: left;"><code>`${dto.race} · ${dto.affiliation}`</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>imageUrl</code></td>
+<td style="text-align: left;"><code>dto.image</code></td>
+<td style="text-align: left;"><code>`https://www.artic.edu/iiif/2/${dto.image_id}/full/600,/0/default.jpg`</code></td>
+<td style="text-align: left;"><code>dto.image</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>badgeText</code></td>
+<td style="text-align: left;"><code>dto.status</code> (<code>Alive</code> / <code>Dead</code> / <code>unknown</code>)</td>
+<td style="text-align: left;"><code>dto.date_display \|\| 'Sin fecha'</code></td>
+<td style="text-align: left;"><code>dto.ki</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>isHighlighted</code></td>
+<td style="text-align: left;"><code>dto.status === 'Alive'</code></td>
+<td style="text-align: left;"><code>Boolean(dto.image_id)</code></td>
+<td style="text-align: left;"><code>dto.race === 'Saiyan'</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="wireframe-visual-y-arquitectura-de-carpetas">🖼️ Wireframe Visual y Arquitectura de Carpetas<a class="headerlink" href="#wireframe-visual-y-arquitectura-de-carpetas" title="Permanent link">&para;</a></h2>
+<p>Observa cómo encajan el layout de dos columnas (<code>DashboardPage</code>), el menú lateral reactivo con historial, las tres vistas hijas <em>lazy-loaded</em> dentro del <code>&lt;router-outlet /&gt;</code>, la reutilización del componente Dumb <code>&lt;app-media-grid /&gt;</code> y los dos servicios Singleton (<code>ExplorerService</code> y <code>ScrollStateService</code>):</p>
+<p><img alt="Wireframe visual de Práctica 02: Explorer Dashboard SPA con API REST, Scroll Infinito y Masonry" src="../../assets/practica-02-explorer-wireframe.svg" /></p>
+<h3 id="estructura-de-carpetas-recomendada">Estructura de Carpetas Recomendada<a class="headerlink" href="#estructura-de-carpetas-recomendada" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>src/
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>├── environments/
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>│   ├── environment.ts
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>│   └── environment.development.ts
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>└── app/
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    ├── shared/
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    │   └── services/
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    │       └── scroll-state.service.ts       # Preservación del scrollTop (U08)
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>    ├── explorer/
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>    │   ├── components/
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>    │   │   ├── side-menu/
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>    │   │   │   ├── side-menu.ts              # Contenedor lateral (U06)
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>    │   │   │   ├── side-menu-header/         # Logo, título y versión desde environments
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>    │   │   │   └── side-menu-options/        # Menú estático + historial reactivo (U07)
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>    │   │   ├── media-grid/                   # Cuadrícula reutilizable (Dumb · input.required)
+</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>    │   │   └── media-card/                   # Tarjeta individual (Dumb · input.required)
+</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>    │   ├── interfaces/
+</span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>    │   │   ├── api-response.interface.ts     # DTO externo (generado con QuickType)
+</span><span id="__span-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>    │   │   ├── explorer-item.interface.ts    # Entidad limpia de dominio
+</span><span id="__span-1-20"><a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>    │   │   └── menu-option.interface.ts      # Contrato de opciones del menú lateral
+</span><span id="__span-1-21"><a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a>    │   ├── mappers/
+</span><span id="__span-1-22"><a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a>    │   │   └── catalog.mapper.ts             # Anti-Corruption Layer (U07)
+</span><span id="__span-1-23"><a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a>    │   ├── pages/
+</span><span id="__span-1-24"><a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a>    │   │   ├── dashboard-page/               # Layout principal con &lt;router-outlet /&gt;
+</span><span id="__span-1-25"><a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a>    │   │   ├── explore-page/                 # Rejilla Masonry + viewChild + Scroll Infinito (U08)
+</span><span id="__span-1-26"><a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a>    │   │   ├── search-page/                  # Buscador + reutilización de MediaGrid (U07)
+</span><span id="__span-1-27"><a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a>    │   │   └── history-page/                 # Ruta dinámica :query con toSignal() (U07)
+</span><span id="__span-1-28"><a id="__codelineno-1-28" name="__codelineno-1-28" href="#__codelineno-1-28"></a>    │   └── services/
+</span><span id="__span-1-29"><a id="__codelineno-1-29" name="__codelineno-1-29" href="#__codelineno-1-29"></a>    │       └── explorer.service.ts           # HttpClient, paginación, bloqueo, caché y effect()
+</span><span id="__span-1-30"><a id="__codelineno-1-30" name="__codelineno-1-30" href="#__codelineno-1-30"></a>    ├── app.config.ts
+</span><span id="__span-1-31"><a id="__codelineno-1-31" name="__codelineno-1-31" href="#__codelineno-1-31"></a>    └── app.routes.ts
+</span></code></pre></div>
+<hr />
+<h2 id="especificaciones-tecnicas-por-fases-unidades-04-a-08">🛠️ Especificaciones Técnicas por Fases (Unidades 04 a 08)<a class="headerlink" href="#especificaciones-tecnicas-por-fases-unidades-04-a-08" title="Permanent link">&para;</a></h2>
+<h3 id="fase-1-proyecto-base-tailwind-css-environments-y-rutas-hijas-lazy-loaded-u04-u06">Fase 1: Proyecto Base, Tailwind CSS, <code>environments</code> y Rutas Hijas <em>Lazy-Loaded</em> (U04 + U06)<a class="headerlink" href="#fase-1-proyecto-base-tailwind-css-environments-y-rutas-hijas-lazy-loaded-u04-u06" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Creación del proyecto y estilos:</strong><ul>
+<li>Genera un proyecto Angular 22 standalone sin SSR (<code>ng new explorer-dashboard --style=css --ssr=false</code>).</li>
+<li>Instala y configura <strong>Tailwind CSS v4</strong> (y opcionalmente FontAwesome vía CDN en <code>index.html</code> o iconos SVG de Iconify).</li>
+</ul>
+</li>
+<li><strong>Variables de entorno y <em>Path Aliases</em>:</strong><ul>
+<li>Ejecuta <code>ng g environments</code> y define en ambos archivos de entorno: el nombre de la aplicación (<code>appTitle</code>), un subtítulo/versión (<code>appSubtitle</code>) y la URL base de la API elegida (<code>apiBaseUrl</code>).</li>
+<li>Configura en <code>tsconfig.json</code> el alias <strong><code>@environments/*</code></strong> apuntando a <code>src/environments/*</code> para realizar importaciones limpias sin rutas relativas largas (<code>../../../</code>).</li>
+</ul>
+</li>
+<li><strong>Configuración de rutas con <em>Lazy Loading</em> y rutas hijas (<code>app.routes.ts</code>):</strong><ul>
+<li>Ruta padre <code>'dashboard'</code> cargada con <code>loadComponent</code> (<code>export default class DashboardPage</code>) y su array <code>children</code>:<ul>
+<li><code>'explore'</code> → <code>ExplorePage</code> (catálogo paginado con Masonry y Scroll Infinito).</li>
+<li><code>'search'</code> → <code>SearchPage</code> (buscador por texto).</li>
+<li><code>'history/:query'</code> → <code>HistoryPage</code> (ruta dinámica para recuperar búsquedas del historial).</li>
+<li><code>'**'</code> dentro de <code>children</code> → redirección a <code>'explore'</code>.</li>
+</ul>
+</li>
+<li>Ruta comodín raíz <code>'**'</code> → redirección a <code>'dashboard'</code>.</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h3 id="fase-2-layout-dashboard-menu-lateral-modular-y-componentes-presentacionales-dumb-u05-u06">Fase 2: Layout Dashboard, Menú Lateral Modular y Componentes Presentacionales <em>Dumb</em> (U05 + U06)<a class="headerlink" href="#fase-2-layout-dashboard-menu-lateral-modular-y-componentes-presentacionales-dumb-u05-u06" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Layout de 2 columnas (<code>DashboardPage</code>):</strong><ul>
+<li>Maqueta un contenedor con una <strong>barra lateral fija a la izquierda</strong> (<code>&lt;app-side-menu /&gt;</code>) y un <strong>área de contenido principal a la derecha</strong> que aloje <code>&lt;router-outlet /&gt;</code>.</li>
+</ul>
+</li>
+<li><strong>Descomposición del Menú Lateral (<code>SideMenu</code>):</strong><ul>
+<li><strong><code>SideMenuHeader</code>:</strong> lee <code>appTitle</code> y <code>appSubtitle</code> desde <code>@environments/environment</code> (sin textos hardcodeados) y aplica un pipe nativo de Angular (por ejemplo, <code>UpperCasePipe</code> o <code>TitleCasePipe</code>) al título.</li>
+<li><strong><code>SideMenuOptions</code>:</strong> define un array tipado <code>menuOptions: MenuOption[]</code> (<code>icon</code>, <code>label</code>, <code>subLabel</code>, <code>route</code>) para las opciones principales (<strong>Explorar</strong> y <strong>Buscador</strong>), renderizado con <code>@for (...; track item.route)</code>, <code>routerLink</code> y <code>routerLinkActive</code> (resaltando el enlace activo).</li>
+</ul>
+</li>
+<li><strong>Componentes Presentacionales Reutilizables (<em>Dumb</em>):</strong><ul>
+<li><strong><code>MediaCard</code> (<code>app-media-card</code>):</strong> recibe <code>item = input.required&lt;ExplorerItem&gt;()</code>. Muestra la imagen (<code>object-cover</code>), el título, el subtítulo y una etiqueta con <strong><code>badgeText</code></strong>, aplicando <strong>estilos condicionales con <code>[class.nombre-clase]="item().isHighlighted"</code></strong> (por ejemplo, verde si está destacado/vivo, rojo o gris en caso contrario).</li>
+<li><strong><code>MediaGrid</code> (<code>app-media-grid</code>):</strong> recibe <code>items = input.required&lt;ExplorerItem[]&gt;()</code> y renderiza una cuadrícula responsiva con Tailwind usando <strong><code>@for (item of items(); track item.id)</code></strong> y un bloque <strong><code>@empty</code></strong> con un mensaje amigable cuando no hay resultados.</li>
+<li><strong>Regla Smart / Dumb:</strong> ni <code>MediaCard</code> ni <code>MediaGrid</code> pueden importar ni inyectar ningún servicio.</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h3 id="fase-3-capa-de-datos-http-quicktype-y-patron-mapper-u07">Fase 3: Capa de Datos HTTP, QuickType y Patrón Mapper (U07)<a class="headerlink" href="#fase-3-capa-de-datos-http-quicktype-y-patron-mapper-u07" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Tipado del DTO Externo:</strong><ul>
+<li>Prueba la API elegida en Postman o el navegador, copia un JSON real de respuesta y genera las interfaces externas en <code>api-response.interface.ts</code> (puedes usar QuickType).</li>
+</ul>
+</li>
+<li><strong>Patrón Mapper (<code>CatalogMapper</code>):</strong><ul>
+<li>Implementa <code>CatalogMapper</code> en <code>src/app/explorer/mappers/catalog.mapper.ts</code> con dos métodos estáticos puros:<ul>
+<li><code>mapApiItemToExplorerItem(dto): ExplorerItem</code></li>
+<li><code>mapApiItemsToExplorerItemArray(dtos): ExplorerItem[]</code></li>
+</ul>
+</li>
+<li><em>(Si eliges la Opción B — Art Institute of Chicago —, filtra previamente los elementos sin <code>image_id</code> para evitar imágenes rotas).</em></li>
+</ul>
+</li>
+<li><strong>Servicio Singleton (<code>ExplorerService</code>):</strong><ul>
+<li>Decora <code>ExplorerService</code> con <strong><code>@Service()</code></strong> (estándar Angular 22; también válido <code>@Injectable({ providedIn: 'root' })</code>) e inyecta <code>HttpClient</code> con <code>inject(HttpClient)</code>.</li>
+<li>Define las señales reactivas del catálogo:<ul>
+<li><code>catalogItems = signal&lt;ExplorerItem[]&gt;([])</code></li>
+<li><code>isLoading = signal(false)</code></li>
+<li><code>currentPage = signal(1)</code></li>
+<li><code>hasMorePages = signal(true)</code></li>
+</ul>
+</li>
+<li>Implementa <code>loadNextPage()</code>:<ul>
+<li><strong>Disparo inicial automático:</strong> invócalo en el <code>constructor()</code> del servicio para que al entrar en <code>/dashboard/explore</code> se cargue la página 1 una única vez (aprovechando la naturaleza Singleton del servicio para no repetir peticiones al cambiar de ruta).</li>
+<li><strong>Transformación con RxJS:</strong> usa <code>.pipe(map(...))</code> llamando a <code>CatalogMapper</code> y actualiza <code>catalogItems</code> de forma <strong>estrictamente inmutable</strong>: <code>.update((current) =&gt; [...current, ...newItems])</code>.</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h3 id="fase-4-buscador-cache-en-memoria-historial-reactivo-ruta-dinamica-y-localstorage-u05-u07">Fase 4: Buscador, Caché en Memoria, Historial Reactivo, Ruta Dinámica y <code>localStorage</code> (U05 + U07)<a class="headerlink" href="#fase-4-buscador-cache-en-memoria-historial-reactivo-ruta-dinamica-y-localstorage-u05-u07" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Caché de Búsquedas y Persistencia en <code>ExplorerService</code>:</strong><ul>
+<li>Define la señal de caché asociativa: <code>searchHistory = signal&lt;Record&lt;string, ExplorerItem[]&gt;&gt;(loadHistoryFromLocalStorage())</code>.</li>
+<li>Crea fuera de la clase la función defensiva <strong><code>loadHistoryFromLocalStorage()</code></strong> (con <code>try / catch</code>) para recuperar la clave <code>'explorer_history'</code> de <code>localStorage</code> devolviendo <code>{}</code> si no existe o falla el parseo.</li>
+<li>Declara un <strong><code>effect()</code></strong> en el servicio que guarde automáticamente <code>JSON.stringify(this.searchHistory())</code> en <code>localStorage</code> ante cualquier modificación de <code>searchHistory</code>.</li>
+<li>Expón la señal computada <strong><code>searchHistoryKeys = computed(() =&gt; Object.keys(this.searchHistory()))</code></strong>.</li>
+<li>Implementa <strong><code>searchItems(query: string): Observable&lt;ExplorerItem[]&gt;</code></strong>:<ul>
+<li>Normaliza el término (<code>query.toLowerCase().trim()</code>).</li>
+<li>Si la clave <strong>ya existe en <code>searchHistory()</code></strong>, puedes devolver los datos cacheados directamente (o en caso de <em>cache miss</em>, hacer la petición HTTP con <code>.pipe(map(...), tap((items) =&gt; ...))</code> guardando el resultado en <code>searchHistory</code> con propiedad computada inmutable <code>{ ...history, [cleanQuery]: items }</code>).</li>
+<li>Controla de forma segura el caso de «0 resultados» (por ejemplo, Rick and Morty API devuelve HTTP <code>404</code> cuando ningún personaje coincide con <code>?name=xyz</code>: asegúrate de que la app no se rompa y muestre el estado vacío).</li>
+</ul>
+</li>
+<li>Implementa <strong><code>getHistoryItems(query: string): ExplorerItem[]</code></strong> devolviendo <code>this.searchHistory()[query] ?? []</code>.</li>
+</ul>
+</li>
+<li><strong>Vista de Buscador (<code>SearchPage</code> — <code>/dashboard/search</code>):</strong><ul>
+<li>Caja de texto con referencia local <strong><code>#txtSearch</code></strong> que dispare <code>onSearch(txtSearch.value)</code> al pulsar <span class="keys"><kbd class="key-enter">Enter</kbd></span> (<code>(keyup.enter)</code>) y/o al pulsar un botón <strong>Buscar</strong>.</li>
+<li>Almacena los resultados en una señal local <code>items = signal&lt;ExplorerItem[]&gt;([])</code> y los muestra reutilizando <strong><code>&lt;app-media-grid [items]="items()" /&gt;</code></strong>.</li>
+</ul>
+</li>
+<li><strong>Menú Lateral Reactivo (<code>SideMenuOptions</code>):</strong><ul>
+<li>Inyecta <code>ExplorerService</code> en <code>SideMenuOptions</code> y añade un segundo bloque <strong><code>@for (key of explorerService.searchHistoryKeys(); track key)</code></strong> debajo del menú principal.</li>
+<li>Cada enlace debe apuntar dinámicamente a <strong><code>[routerLink]="['/dashboard/history', key]"</code></strong> con <code>routerLinkActive</code>.</li>
+</ul>
+</li>
+<li><strong>Vista de Historial Dinámico (<code>HistoryPage</code> — <code>/dashboard/history/:query</code>):</strong><ul>
+<li>Inyecta <code>ActivatedRoute</code> y convierte el parámetro <code>:query</code> en una señal reactiva mediante <strong><code>toSignal(inject(ActivatedRoute).params.pipe(map((params) =&gt; params['query'] ?? '')))</code></strong>.</li>
+<li>Calcula los resultados con <strong><code>itemsByKey = computed(() =&gt; this.explorerService.getHistoryItems(this.query()))</code></strong>.</li>
+<li>Muestra el título del término buscado (formateado con <code>TitleCasePipe</code>) y reutiliza <strong><code>&lt;app-media-grid [items]="itemsByKey()" /&gt;</code></strong>.</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h3 id="fase-5-layout-masonry-viewchild-scroll-infinito-con-bloqueo-y-preservacion-del-scroll-u08">Fase 5: Layout Masonry, <code>viewChild()</code>, Scroll Infinito con Bloqueo y Preservación del Scroll (U08)<a class="headerlink" href="#fase-5-layout-masonry-viewchild-scroll-infinito-con-bloqueo-y-preservacion-del-scroll-u08" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Matriz Computada para Layout Masonry (<code>ExplorerService</code>):</strong><ul>
+<li>Añade una señal computada <strong><code>catalogGroups = computed&lt;ExplorerItem[][]&gt;(...)</code></strong> que agrupe <code>catalogItems()</code> en sub-arrays de <strong>3 elementos</strong> (grupos de 3 tarjetas por columna).</li>
+</ul>
+</li>
+<li><strong>Rejilla Masonry y Contenedor con Scroll Propio (<code>ExplorePage</code>):</strong><ul>
+<li>Envuelve la rejilla en un contenedor <code>div</code> con <strong><code>class="h-screen overflow-y-scroll grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 pt-5 px-4"</code></strong>, referencia local <strong><code>#groupDiv</code></strong> y evento <strong><code>(scroll)="onScroll()"</code></strong>.</li>
+<li>Renderiza el doble <code>@for</code> (externo por cada <code>group</code> de <code>catalogGroups()</code>, interno por cada <code>item</code> del grupo) reutilizando <code>&lt;app-media-card [item]="item" /&gt;</code>.</li>
+<li>Muestra un indicador visual de carga (<code>@if (explorerService.isLoading())</code>) al pie mientras se descarga la siguiente página.</li>
+</ul>
+</li>
+<li><strong>Detección Matemática del Umbral de Scroll Infinito (<code>viewChild()</code>):</strong><ul>
+<li>Captura la referencia al contenedor mediante <strong><code>scrollDivRef = viewChild&lt;ElementRef&lt;HTMLDivElement&gt;&gt;('groupDiv')</code></strong>.</li>
+<li>En <code>onScroll()</code>, aplica <em>Early Return</em> si <code>!scrollDiv</code> y evalúa la fórmula:
+    <div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>isAtBottom = scrollTop + clientHeight + 300 &gt;= scrollHeight
+</span></code></pre></div></li>
+<li>Cuando <code>isAtBottom</code> sea <code>true</code>, invoca <code>this.explorerService.loadNextPage()</code>.</li>
+</ul>
+</li>
+<li><strong>Bloqueo de Concurrencia y Límite de Paginación (<code>ExplorerService.loadNextPage()</code>):</strong><ul>
+<li>Al inicio del método, aplica un <strong>doble bloqueo preventivo</strong>: si <code>this.isLoading()</code> es <code>true</code> o <code>!this.hasMorePages()</code>, retorna inmediatamente (<code>return;</code>).</li>
+<li>Activa <code>isLoading.set(true)</code>, realiza el <code>GET</code> con <code>this.currentPage()</code>, acumula los resultados de forma inmutable, incrementa <code>this.currentPage.update((p) =&gt; p + 1)</code>, comprueba si quedan más páginas (<code>hasMorePages</code>) y desactiva <code>isLoading.set(false)</code> al terminar.</li>
+</ul>
+</li>
+<li><strong>Preservación de la Posición del Scroll (<code>ScrollStateService</code> + <code>AfterViewInit</code>):</strong><ul>
+<li>Crea <code>src/app/shared/services/scroll-state.service.ts</code> con <code>@Service()</code> y la señal <code>exploreScrollState = signal(0)</code>.</li>
+<li>En <code>ExplorePage.onScroll()</code>, guarda el valor actual de <code>scrollTop</code> en <code>scrollStateService.exploreScrollState.set(scrollTop)</code>.</li>
+<li>Implementa <strong><code>AfterViewInit</code></strong> en <code>ExplorePage</code> (<code>ngAfterViewInit()</code>) para restaurar <code>scrollDiv.scrollTop = this.scrollStateService.exploreScrollState()</code> automáticamente al volver desde <code>/search</code> o <code>/history/:query</code>.</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h3 id="fase-6-retos-bonus-pro-opcionales-para-optar-a-matricula-10">Fase 6: Retos Bonus Pro <em>(Opcionales — Para optar a Matrícula / 10+)</em><a class="headerlink" href="#fase-6-retos-bonus-pro-opcionales-para-optar-a-matricula-10" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Bonus 1 — Limpiar historial:</strong> añade un botón discreto en <code>SideMenuOptions</code> para vaciar el historial de búsquedas (actualizando la señal y, por efecto reactivo, <code>localStorage</code>).</li>
+<li><strong>Bonus 2 — Selección con <code>output()</code>:</strong> añade un botón <em>«Ver detalle»</em> en <code>MediaCard</code> que emita el <code>ExplorerItem</code> seleccionado hacia el padre mediante <strong><code>output&lt;ExplorerItem&gt;()</code></strong> para abrir un modal ligero con la información ampliada del elemento.</li>
+<li><strong>Bonus 3 — Preparación para producción:</strong> configura <code>HashLocationStrategy</code> en <code>app.config.ts</code> y verifica que <code>ng build</code> genera el bundle de producción sin errores ni advertencias.</li>
+</ul>
+<hr />
+<h2 id="checklist-de-validacion-y-depuracion-8-pruebas-obligatorias">🧪 Checklist de Validación y Depuración (8 Pruebas Obligatorias)<a class="headerlink" href="#checklist-de-validacion-y-depuracion-8-pruebas-obligatorias" title="Permanent link">&para;</a></h2>
+<p>Antes de entregar tu práctica, abre las herramientas de desarrollo (<span class="keys"><kbd class="key-f12">F12</kbd></span>) y verifica estas <strong>8 pruebas</strong>:</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Prueba 1 (Lazy Loading y Rutas Hijas):</strong> En la pestaña <strong>Network</strong> de DevTools, al navegar entre <code>/dashboard/explore</code>, <code>/dashboard/search</code> y <code>/dashboard/history/...</code>, los chunks se cargan bajo demanda sin recargar la página completa y el enlace activo del menú lateral se ilumina correctamente.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Prueba 2 (Patrón Mapper):</strong> Inspecciona <code>MediaGrid</code> y <code>MediaCard</code>; ninguno debe importar <code>api-response.interface.ts</code> ni usar nombres de campos crudos de la API externa.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Prueba 3 (Scroll Infinito + Concurrencia):</strong> Baja rápidamente hasta el final de <code>/dashboard/explore</code> con la pestaña <strong>Network</strong> abierta. Debe dispararse <strong>una sola petición HTTP por página</strong> (<code>?page=2</code>, <code>?page=3</code>...), nunca varias simultáneas para la misma página ni elementos duplicados.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Prueba 4 (Preservación del Scroll):</strong> Haz scroll hacia abajo en <code>/dashboard/explore</code> (por ejemplo hasta la página 3), navega a <strong>Buscador</strong> y vuelve a <strong>Explorar</strong>. El contenedor debe restaurar automáticamente tu posición exacta de scroll sin volver arriba del todo ni repetir las peticiones de las páginas ya cargadas.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Prueba 5 (Historial Reactivo y Rutas Dinámicas):</strong> Realiza 3 búsquedas distintas en <strong>Buscador</strong>. Las 3 claves deben aparecer al instante en el menú lateral. Al hacer clic en cualquiera de ellas, la URL cambia a <code>/dashboard/history/&lt;termino&gt;</code> y los resultados se muestran al instante <strong>con 0 peticiones HTTP nuevas</strong>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Prueba 6 (Persistencia en <code>localStorage</code>):</strong> Pulsa <span class="keys"><kbd class="key-f5">F5</kbd></span> y comprueba en DevTools → <strong>Application → Local Storage</strong> que la clave <code>'explorer_history'</code> conserva tus búsquedas y el menú lateral reaparece hidratado.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Prueba 7 (Estado Vacío y Búsqueda sin Resultados):</strong> Busca un término inexistente (ej. <code>"zzzzz99999"</code>). La aplicación no debe romperse ni dejar la consola en rojo; debe mostrarse el bloque <code>@empty</code> de <code>MediaGrid</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Prueba 8 (Angular DevTools y Consola Limpia):</strong> Inspecciona el árbol de componentes con <strong>Angular DevTools</strong> verificando la jerarquía Smart / Dumb y asegúrate de que la consola (<span class="keys"><kbd class="key-f12">F12</kbd></span>) está libre de errores y advertencias.</li>
+</ul>
+<hr />
+<h2 id="rubrica-de-calificacion-escala-0-a-10">📊 Rúbrica de Calificación (Escala 0 a 10)<a class="headerlink" href="#rubrica-de-calificacion-escala-0-a-10" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Criterio Evaluado</th>
+<th style="text-align: center;">Puntuación</th>
+<th style="text-align: left;">Estándar de Calidad Esperado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Layout SPA, Rutas Hijas y Lazy Loading (U04 + U06)</strong></td>
+<td style="text-align: center;"><strong>1.5 pts</strong></td>
+<td style="text-align: left;">Dashboard 2 columnas con Tailwind CSS, <code>children</code> con <code>loadComponent</code>, <code>environments</code> + alias <code>@environments/*</code> y comodín <code>**</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Descomposición Smart / Dumb y Control Flow (U05 + U06)</strong></td>
+<td style="text-align: center;"><strong>1.5 pts</strong></td>
+<td style="text-align: left;"><code>SideMenu</code> modular, <code>MediaGrid</code> y <code>MediaCard</code> desacoplados con <code>input.required()</code>, <code>@for</code>/<code>track</code>/<code>@empty</code>, <code>@if</code> y <code>[class.]</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Consumo HTTP, DTO y Patrón Mapper (U07)</strong></td>
+<td style="text-align: center;"><strong>2.0 pts</strong></td>
+<td style="text-align: left;"><code>HttpClient</code> en <code>@Service()</code>, DTO tipado externo, <code>CatalogMapper</code> puro hacia <code>ExplorerItem</code> y manejo limpio de errores / 0 resultados.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Buscador, Caché, Historial Dinámico y <code>toSignal()</code> (U07)</strong></td>
+<td style="text-align: center;"><strong>2.0 pts</strong></td>
+<td style="text-align: left;"><code>Record&lt;string, ExplorerItem[]&gt;</code>, <code>tap()</code>, <code>searchHistoryKeys</code> computada, ruta <code>/history/:query</code> reactiva con <code>toSignal()</code> y persistencia en <code>localStorage</code> con <code>effect()</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Layout Masonry, <code>viewChild()</code> y Scroll Infinito (U08)</strong></td>
+<td style="text-align: center;"><strong>2.0 pts</strong></td>
+<td style="text-align: left;">Matriz computada <code>ExplorerItem[][]</code> en grupos de 3, <code>viewChild('groupDiv')</code>, fórmula de umbral, paginación incremental y bloqueo de concurrencia (<code>isLoading</code> + <code>hasMorePages</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Preservación de Scroll, Clean Code y Bonus (U08)</strong></td>
+<td style="text-align: center;"><strong>1.0 pt</strong></td>
+<td style="text-align: left;"><code>ScrollStateService</code> + <code>AfterViewInit</code> restaurando <code>scrollTop</code>, inmutabilidad estricta, consola limpia y realización opcional de los retos Bonus.</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Pie" >
+        
+          
+          <a href="../01-tracker-spa/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: 01. Tracker Reactivo SPA (U04 y U05)">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Anterior
+              </span>
+              <div class="md-ellipsis">
+                01. Tracker Reactivo SPA (U04 y U05)
+              </div>
+            </div>
+          </a>
+        
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["announce.dismiss","content.code.annotate","content.code.copy","content.code.select","content.footnote.tooltips","content.tabs.link","content.tooltips","navigation.expand","navigation.footer","navigation.indexes","navigation.instant","navigation.instant.prefetch","navigation.path","navigation.sections","navigation.tabs","navigation.tabs.sticky","navigation.top","navigation.tracking","search.highlight"],"search":"../../assets/javascripts/workers/search.e2d2d235.min.js","tags":null,"translations":{"clipboard.copied":"Copiado al portapapeles","clipboard.copy":"Copiar al portapapeles","search.result.more.one":"1 más en esta página","search.result.more.other":"# más en esta página","search.result.none":"No se encontraron documentos","search.result.one":"1 documento encontrado","search.result.other":"# documentos encontrados","search.result.placeholder":"Teclee para comenzar búsqueda","search.result.term.missing":"Falta","select.version":"Seleccionar versión"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.6e5f0216.min.js"></script>
+      
+        <script src="../../assets/js/toc-collapsible.js"></script>
+      
+    
+  </body>
+</html>

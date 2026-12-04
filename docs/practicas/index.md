@@ -27,7 +27,7 @@ A lo largo del curso se irán desbloqueando las siguientes prácticas globales:
 | Práctica | Unidades Evaluadas | Stack y Conceptos Principales | Estado |
 | :--- | :---: | :--- | :---: |
 | **[01. Tracker Reactivo SPA](01-tracker-spa.md)** | **04 y 05** | Standalone Components, Signals (`signal`, `computed`, `effect`, `linkedSignal`), Smart/Dumb (`input.required`, `output`), Inmutabilidad y LocalStorage. | :white_check_mark: **Disponible** |
-| **02. Buscador y Dashboard con APIs** | **06, 07 y 08** | Consumo HTTP con `HttpClient`, Mappers, Debounce en búsquedas, Scroll Infinito y Masonry Grid. | ⏳ Próximamente |
+| **[02. Explorer Dashboard API SPA](02-explorer-api-spa.md)** | **04 a 08** | Layout Dashboard + Lazy Loading, `HttpClient`, Patrón Mapper, Caché + Historial con `toSignal()`, `localStorage`, Layout Masonry, `viewChild()`, Scroll Infinito y `ScrollStateService`. | :white_check_mark: **Disponible** |
 | **03. Country Explorer Avanzado** | **09, 10 y 11** | Angular Router avanzado con parámetros, `rxResource` / `resource`, Caché de peticiones y DaisyUI. | ⏳ Próximamente |
 | **04. Proyecto Integrador Final** | **Bloque Completo** | Formularios Reactivos con validaciones complejas, Guards, SSR y Testing unitario con Vitest. | ⏳ Próximamente |
 

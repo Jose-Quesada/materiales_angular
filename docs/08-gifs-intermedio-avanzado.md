@@ -546,6 +546,15 @@ Con las DevTools abiertas (++f12++), el navegador se detendrá en la pestaña **
 
 ---
 
+## 🚀 Práctica Global Integradora (Unidades 04 a 08)
+
+Al finalizar esta sección ya cuentas con todo el stack profesional de **Angular 22** para construir una SPA real conectada a una API REST externa (con Layout Dashboard, rutas hijas *lazy-loaded*, Patrón Mapper, caché de búsquedas, historial reactivo con `toSignal()`, Layout Masonry, `viewChild()`, Scroll Infinito y `ScrollStateService`):
+
+!!! tip "🎯 Reto Autónomo de Consolidación"
+    Accede al enunciado completo, APIs públicas verificadas, wireframe visual y rúbrica en **[Práctica 02: Explorer Dashboard API SPA (U04 a U08)](practicas/02-explorer-api-spa.md)**.
+
+---
+
 ## 📖 Material de Referencia y Profundización
 
 Para profundizar en las técnicas vistas en esta sección, consulta:
