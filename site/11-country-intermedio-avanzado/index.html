@@ -1019,6 +1019,73 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Fase 2: Escritura dinámica de queryParams en la URL con Router.navigate()">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tarea-practica-sincronizar-queryparams-y-linkedsignal-en-bycountrypage" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🎯 Tarea Práctica: Sincronizar <code>queryParams</code> y <code>linkedSignal</code> en <code>ByCountryPage</code>
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🎯 Tarea Práctica: Sincronizar queryParams y linkedSignal en ByCountryPage">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#enunciado-del-reto" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        📋 Enunciado del Reto
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reto-practico-intentalo-tu-mismo" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ⏸️ Reto Práctico: ¡Inténtalo tú mismo!
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#errores-tipicos" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ⚠️ Errores Típicos
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#solucion-de-la-tarea-practica" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ✅ Solución de la Tarea Práctica
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -2057,6 +2124,73 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Fase 2: Escritura dinámica de queryParams en la URL con Router.navigate()">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tarea-practica-sincronizar-queryparams-y-linkedsignal-en-bycountrypage" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        🎯 Tarea Práctica: Sincronizar <code>queryParams</code> y <code>linkedSignal</code> en <code>ByCountryPage</code>
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🎯 Tarea Práctica: Sincronizar queryParams y linkedSignal en ByCountryPage">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#enunciado-del-reto" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        📋 Enunciado del Reto
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reto-practico-intentalo-tu-mismo" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ⏸️ Reto Práctico: ¡Inténtalo tú mismo!
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#errores-tipicos" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ⚠️ Errores Típicos
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#solucion-de-la-tarea-practica" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ✅ Solución de la Tarea Práctica
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -2647,7 +2781,7 @@
 <h3 id="fase-2-escritura-dinamica-de-queryparams-en-la-url-con-routernavigate">Fase 2: Escritura dinámica de <code>queryParams</code> en la URL con <code>Router.navigate()</code><a class="headerlink" href="#fase-2-escritura-dinamica-de-queryparams-en-la-url-con-routernavigate" title="Permanent link">&para;</a></h3>
 <p>Con la Fase 1 ya podemos abrir directamente <code>/country/by-capital?query=madrid</code> y ver los resultados. Sin embargo, si el usuario borra <code>"madrid"</code> y busca <code>"tegu"</code>, la barra de direcciones sigue mostrando <code>?query=madrid</code>.</p>
 <p>Para mantener la URL sincronizada, inyectamos <strong><code>Router</code></strong> y navegamos programáticamente dentro del <code>loader</code> de <code>rxResource</code> justo después de comprobar <code>if (!request.query) return of([]);</code>:</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="4:3"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><input id="__tabbed_4_3" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">ByCapitalPage (Completo)</label><label for="__tabbed_4_2">by-capital-page.html</label><label for="__tabbed_4_3">ByCountryPage (Tarea resuelta)</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">ByCapitalPage (Completo)</label><label for="__tabbed_4_2">by-capital-page.html</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="language-typescript highlight"><span class="filename">src/app/country/pages/by-capital-page/by-capital-page.ts</span><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">Component</span><span class="p">,</span><span class="w"> </span><span class="nx">inject</span><span class="p">,</span><span class="w"> </span><span class="nx">linkedSignal</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">&#39;@angular/core&#39;</span><span class="p">;</span>
@@ -2706,6 +2840,38 @@
 </span><span id="__span-15-13"><a id="__codelineno-15-13" name="__codelineno-15-13" href="#__codelineno-15-13"></a><span class="p">/&gt;</span>
 </span></code></pre></div>
 </div>
+</div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">¿Por qué <code>queryParams</code> va en el segundo argumento (<code>NavigationExtras</code>)?</p>
+<ul>
+<li>Si escribieras <code>this.router.navigate(['/country/by-capital', request.query])</code>, Angular buscaría una ruta configurada como <code>by-capital/:algo</code> (segmento obligatorio de ruta), provocando un error de enrutamiento.</li>
+<li>Al pasar <code>{ queryParams: { query: request.query } }</code> como segundo argumento (<em>NavigationExtras</em>), Angular construye una URL opcional (<code>/country/by-capital?query=...</code>) e incluso <strong>escapa automáticamente caracteres especiales y espacios</strong> (por ejemplo <code>"San José"</code> → <code>?query=San%20Jos%C3%A9</code>).</li>
+</ul>
+</div>
+<h4 id="tarea-practica-sincronizar-queryparams-y-linkedsignal-en-bycountrypage">🎯 Tarea Práctica: Sincronizar <code>queryParams</code> y <code>linkedSignal</code> en <code>ByCountryPage</code><a class="headerlink" href="#tarea-practica-sincronizar-queryparams-y-linkedsignal-en-bycountrypage" title="Permanent link">&para;</a></h4>
+<h5 id="enunciado-del-reto">📋 Enunciado del Reto<a class="headerlink" href="#enunciado-del-reto" title="Permanent link">&para;</a></h5>
+<p>Replica exactamente el mismo mecanismo de sincronización con la URL que acabas de construir en <code>ByCapitalPage</code> dentro de <strong><code>ByCountryPage</code></strong>:</p>
+<ol>
+<li>Inyecta <code>ActivatedRoute</code> y <code>Router</code> en <code>by-country-page.ts</code>.</li>
+<li>Lee el parámetro inicial <code>'query'</code> desde <code>activatedRoute.snapshot.queryParamMap</code> (con respaldo <code>''</code>) e inicializa <code>query</code> mediante <strong><code>linkedSignal()</code></strong>.</li>
+<li>Dentro del <code>loader</code> de <code>rxResource</code>, actualiza la URL con <code>this.router.navigate(['/country/by-country'], { queryParams: { query: request.query } })</code>.</li>
+<li>En <code>by-country-page.html</code>, pasa <strong><code>[initialValue]="query()"</code></strong> al componente <code>&lt;country-search-input /&gt;</code> para que el campo de texto también se hidrate al recargar la página.</li>
+</ol>
+<h5 id="reto-practico-intentalo-tu-mismo">⏸️ Reto Práctico: ¡Inténtalo tú mismo!<a class="headerlink" href="#reto-practico-intentalo-tu-mismo" title="Permanent link">&para;</a></h5>
+<div class="admonition exercise">
+<p class="admonition-title">Pausa de Trabajo Autónomo</p>
+<p>Detente aquí e implementa la sincronización completa en <code>ByCountryPage</code> antes de consultar la solución.</p>
+<p><strong>Criterio de éxito:</strong> Busca <code>"costa"</code> en <strong>Por país</strong>, comprueba que la URL cambia a <code>/country/by-country?query=costa</code> y pulsa <span class="keys"><kbd class="key-f5">F5</kbd></span>. Al recargar, tanto la caja de búsqueda como la tabla deben conservar <code>"costa"</code> y sus resultados.</p>
+</div>
+<h5 id="errores-tipicos">⚠️ Errores Típicos<a class="headerlink" href="#errores-tipicos" title="Permanent link">&para;</a></h5>
+<ul>
+<li><strong>Dejar <code>'/country/by-capital'</code> por copiar y pegar:</strong> en <code>router.navigate(...)</code> debes apuntar a <strong><code>['/country/by-country']</code></strong>; de lo contrario, al buscar un país te redirigirá a la pantalla de capitales.</li>
+<li><strong>Olvidar <code>[initialValue]="query()"</code> en <code>by-country-page.html</code>:</strong> la búsqueda funcionaría al recargar, pero la caja de texto aparecería vacía.</li>
+</ul>
+<h5 id="solucion-de-la-tarea-practica">✅ Solución de la Tarea Práctica<a class="headerlink" href="#solucion-de-la-tarea-practica" title="Permanent link">&para;</a></h5>
+<div class="tabbed-set tabbed-alternate" data-tabs="5:2"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio" /><input id="__tabbed_5_2" name="__tabbed_5" type="radio" /><div class="tabbed-labels"><label for="__tabbed_5_1">by-country-page.ts</label><label for="__tabbed_5_2">by-country-page.html</label></div>
+<div class="tabbed-content">
 <div class="tabbed-block">
 <div class="language-typescript highlight"><span class="filename">src/app/country/pages/by-country-page/by-country-page.ts</span><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">Component</span><span class="p">,</span><span class="w"> </span><span class="nx">inject</span><span class="p">,</span><span class="w"> </span><span class="nx">linkedSignal</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">&#39;@angular/core&#39;</span><span class="p">;</span>
 </span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">rxResource</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">&#39;@angular/core/rxjs-interop&#39;</span><span class="p">;</span>
@@ -2747,6 +2913,8 @@
 </span><span id="__span-16-38"><a id="__codelineno-16-38" name="__codelineno-16-38" href="#__codelineno-16-38"></a><span class="w">  </span><span class="p">});</span>
 </span><span id="__span-16-39"><a id="__codelineno-16-39" name="__codelineno-16-39" href="#__codelineno-16-39"></a><span class="p">}</span>
 </span></code></pre></div>
+</div>
+<div class="tabbed-block">
 <div class="language-html highlight"><span class="filename">src/app/country/pages/by-country-page/by-country-page.html</span><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="p">&lt;</span><span class="nt">country-search-input</span>
 </span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>  <span class="err">(</span><span class="na">value</span><span class="err">)=&quot;</span><span class="na">query</span><span class="err">.</span><span class="na">set</span><span class="err">($</span><span class="na">event</span><span class="err">)&quot;</span>
 </span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>  <span class="na">placeholder</span><span class="o">=</span><span class="s">&quot;Buscar por país&quot;</span>
@@ -2762,13 +2930,6 @@
 </span></code></pre></div>
 </div>
 </div>
-</div>
-<div class="admonition warning">
-<p class="admonition-title">¿Por qué <code>queryParams</code> va en el segundo argumento (<code>NavigationExtras</code>)?</p>
-<ul>
-<li>Si escribieras <code>this.router.navigate(['/country/by-capital', request.query])</code>, Angular buscaría una ruta configurada como <code>by-capital/:algo</code> (segmento obligatorio de ruta), provocando un error de enrutamiento.</li>
-<li>Al pasar <code>{ queryParams: { query: request.query } }</code> como segundo argumento (<em>NavigationExtras</em>), Angular construye una URL opcional (<code>/country/by-capital?query=...</code>) e incluso <strong>escapa automáticamente caracteres especiales y espacios</strong> (por ejemplo <code>"San José"</code> → <code>?query=San%20Jos%C3%A9</code>).</li>
-</ul>
 </div>
 <h3 id="fase-3-validacion-estricta-de-queryparams-en-byregionpage">Fase 3: Validación estricta de <code>queryParams</code> en <code>ByRegionPage</code><a class="headerlink" href="#fase-3-validacion-estricta-de-queryparams-en-byregionpage" title="Permanent link">&para;</a></h3>
 <p>En <code>ByRegionPage</code> también queremos guardar la región elegida en la URL (<code>?region=Europe</code>). Pero existe un riesgo importante: <strong>cualquier usuario puede editar manualmente la barra de direcciones</strong> y escribir <code>/country/by-region?region=Oceania123123</code> (o <code>?region=aMeriCas</code>).</p>

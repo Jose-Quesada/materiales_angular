@@ -226,7 +226,7 @@ Antes de crear las páginas, preparamos `src/app/app.html` con un contenedor **F
 ```
 
 * **`min-h-screen flex flex-col`:** convierte al `<main>` en una columna flexible que ocupa al menos el 100% del alto de la ventana.
-* **`<div class="flex-1 flex-grow"></div>`:** actúa como un resorte elástico invisible entre el contenido del `<router-outlet />` y el `<app-footer />`, empujando el footer hasta abajo del todo.
+* **`<div class="flex-1 flex-grow"></div>`:** actúa como un espaciador flexible invisible (un muelle) entre el contenido del `<router-outlet />` y el `<app-footer />`, empujando el pie de página hasta el borde inferior.
 
 ---
 
@@ -737,11 +737,33 @@ En un primer momento sustituimos todo el contenido inicial de `by-capital-page.h
 * **Referencia local `#txtSearch`:** permite leer el texto escrito directamente desde la plantilla (`txtSearch.value`) sin necesidad de crear variables intermedias aún.
 * **Doble disparador:** el usuario puede buscar pulsando ++enter++ (`(keyup.enter)`) o haciendo clic en el botón (`(click)`).
 
-### Fase 2: Tarea 1 — Extracción a `SearchInput` y `CountryList`
+### Fase 2: 🎯 Tarea Práctica 1 — Extracción a `SearchInput` y `CountryList`
 
-Como **exactamente la misma caja de búsqueda** se usará también en *Por país*, y **exactamente la misma tabla** se reutilizará en *Por capital*, *Por país* y *Por región*, extraemos ambos bloques a sus propios componentes. Este esquema muestra **qué pasa de la Fase 1 a la Fase 2** y cómo fluyen los datos con **`input()`** (hacia abajo) y **`output()`** (hacia arriba):
+Como **exactamente la misma caja de búsqueda** se usará también en *Por país*, y **exactamente la misma tabla** se reutilizará en *Por capital*, *Por país* y *Por región*, es momento de extraer ambos bloques a sus propios componentes reutilizables. Este esquema muestra **qué pasa de la Fase 1 a la Fase 2** y cómo fluyen los datos con **`input()`** (hacia abajo) y **`output()`** (hacia arriba):
 
 ![Esquema de extracción de SearchInput y CountryList con input() y output()](assets/country-fase2-extraction-diagram.svg)
+
+#### 📋 Enunciado del Reto
+
+1. Genera dos componentes nuevos bajo `src/app/country/components/`: **`SearchInput`** (selector `country-search-input`) y **`CountryList`** (selector `country-list`).
+2. En **`SearchInput`**, traslada la barra de búsqueda de `ByCapitalPage`, añade una entrada opcional `placeholder` con valor por defecto `'Buscar'` y una salida tipada `value` de tipo `string` que emita el texto al pulsar ++enter++ o hacer clic en **Buscar**.
+3. En **`CountryList`**, traslada la tabla DaisyUI vacía desde `ByCapitalPage`.
+4. En **`ByCapitalPage`**, sustituye el HTML monolítico por `<country-search-input>` (pasándole `placeholder="Buscar por capital"` y escuchando `(value)="onSearch($event)"`) y `<country-list />`.
+
+#### ⏸️ Reto Práctico: ¡Inténtalo tú mismo!
+
+!!! exercise "Pausa de Trabajo Autónomo"
+    Detente aquí e intenta realizar la extracción completa antes de consultar la solución.
+
+    **Criterio de éxito:** Al entrar en `/country/by-capital`, escribir `"Madrid"` y pulsar ++enter++ o **Buscar**, debe imprimirse `{ value: 'Madrid' }` en la consola del navegador desde `ByCapitalPage` y la tabla vacía debe seguir viéndose exactamente igual.
+
+#### ⚠️ Errores Típicos
+
+* **Olvidar importar `SearchInput` y `CountryList`** en el array `imports` de `ByCapitalPage`.
+* **Dejar el `placeholder` fijo en `search-input.html`:** debes enlazarlo con `[placeholder]="placeholder()"` para que cada página pueda personalizarlo.
+* **Duplicar el prefijo en el selector de `CountryList`:** recuerda fijar `selector: 'country-list'` (no `country-country-list`).
+
+#### ✅ Solución de la Tarea Práctica 1
 
 Generamos ambos componentes bajo `src/app/country/components/`:
 
@@ -861,7 +883,30 @@ Ahora `ByCapitalPage` importa ambos componentes atómicos y su plantilla queda r
     <country-list />
     ```
 
-### Fase 3: Tarea 2 — Páginas adicionales y ruta dinámica `by/:code`
+### Fase 3: 🎯 Tarea Práctica 2 — Páginas adicionales y ruta dinámica `by/:code`
+
+#### 📋 Enunciado del Reto
+
+Completa el resto de pantallas del dominio `country` reutilizando los componentes que acabas de crear:
+
+1. Genera las tres páginas restantes bajo `src/app/country/pages/`: **`ByCountryPage`**, **`ByRegionPage`** y **`CountryPage`**.
+2. En **`ByCountryPage`**, reutiliza `<country-search-input placeholder="Buscar por país" />` y `<country-list />`.
+3. En **`ByRegionPage`**, reutiliza `<country-list />` (en la Sección 11 añadiremos los botones de región encima).
+4. En **`src/app/country/country.routes.ts`**, registra las nuevas rutas hijas (`by-country`, `by-region` y la ruta dinámica **`by/:code`** apuntando a `CountryPage`) **antes** de la ruta comodín `'**'`.
+
+#### ⏸️ Reto Práctico: ¡Inténtalo tú mismo!
+
+!!! exercise "Pausa de Trabajo Autónomo"
+    Implementa las tres páginas y sus rutas hijas antes de revisar la solución.
+
+    **Criterio de éxito:** Los tres botones del menú superior (*Por capital*, *Por país* y *Por región*) deben cambiar de vista resaltando el botón activo; además, si escribes manualmente `/country/by/ESP` en la barra de direcciones, debe mostrarse `CountryPage` sin redirigir.
+
+#### ⚠️ Errores Típicos
+
+* **Colocar `path: '**'` antes que las nuevas rutas:** Angular Router evalúa las rutas de arriba abajo; la ruta comodín `'**'` siempre debe ir en última posición dentro de `children`.
+* **Olvidar importar `SearchInput` o `CountryList`** en `ByCountryPage` y `ByRegionPage`.
+
+#### ✅ Solución de la Tarea Práctica 2
 
 Generamos las tres páginas restantes del dominio `country`:
 

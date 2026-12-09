@@ -555,7 +555,36 @@ Para mantener la URL sincronizada, inyectamos **`Router`** y navegamos programá
     />
     ```
 
-=== "ByCountryPage (Tarea resuelta)"
+!!! warning "¿Por qué `queryParams` va en el segundo argumento (`NavigationExtras`)?"
+    * Si escribieras `this.router.navigate(['/country/by-capital', request.query])`, Angular buscaría una ruta configurada como `by-capital/:algo` (segmento obligatorio de ruta), provocando un error de enrutamiento.
+    * Al pasar `{ queryParams: { query: request.query } }` como segundo argumento (*NavigationExtras*), Angular construye una URL opcional (`/country/by-capital?query=...`) e incluso **escapa automáticamente caracteres especiales y espacios** (por ejemplo `"San José"` → `?query=San%20Jos%C3%A9`).
+
+#### 🎯 Tarea Práctica: Sincronizar `queryParams` y `linkedSignal` en `ByCountryPage`
+
+##### 📋 Enunciado del Reto
+
+Replica exactamente el mismo mecanismo de sincronización con la URL que acabas de construir en `ByCapitalPage` dentro de **`ByCountryPage`**:
+
+1. Inyecta `ActivatedRoute` y `Router` en `by-country-page.ts`.
+2. Lee el parámetro inicial `'query'` desde `activatedRoute.snapshot.queryParamMap` (con respaldo `''`) e inicializa `query` mediante **`linkedSignal()`**.
+3. Dentro del `loader` de `rxResource`, actualiza la URL con `this.router.navigate(['/country/by-country'], { queryParams: { query: request.query } })`.
+4. En `by-country-page.html`, pasa **`[initialValue]="query()"`** al componente `<country-search-input />` para que el campo de texto también se hidrate al recargar la página.
+
+##### ⏸️ Reto Práctico: ¡Inténtalo tú mismo!
+
+!!! exercise "Pausa de Trabajo Autónomo"
+    Detente aquí e implementa la sincronización completa en `ByCountryPage` antes de consultar la solución.
+
+    **Criterio de éxito:** Busca `"costa"` en **Por país**, comprueba que la URL cambia a `/country/by-country?query=costa` y pulsa ++f5++. Al recargar, tanto la caja de búsqueda como la tabla deben conservar `"costa"` y sus resultados.
+
+##### ⚠️ Errores Típicos
+
+* **Dejar `'/country/by-capital'` por copiar y pegar:** en `router.navigate(...)` debes apuntar a **`['/country/by-country']`**; de lo contrario, al buscar un país te redirigirá a la pantalla de capitales.
+* **Olvidar `[initialValue]="query()"` en `by-country-page.html`:** la búsqueda funcionaría al recargar, pero la caja de texto aparecería vacía.
+
+##### ✅ Solución de la Tarea Práctica
+
+=== "by-country-page.ts"
     ```typescript title="src/app/country/pages/by-country-page/by-country-page.ts" hl_lines="18-19 21 23 30-34"
     import { Component, inject, linkedSignal } from '@angular/core';
     import { rxResource } from '@angular/core/rxjs-interop';
@@ -598,6 +627,7 @@ Para mantener la URL sincronizada, inyectamos **`Router`** y navegamos programá
     }
     ```
 
+=== "by-country-page.html"
     ```html title="src/app/country/pages/by-country-page/by-country-page.html" hl_lines="4"
     <country-search-input
       (value)="query.set($event)"
@@ -612,10 +642,6 @@ Para mantener la URL sincronizada, inyectamos **`Router`** y navegamos programá
       [isLoading]="countryResource.isLoading()"
     />
     ```
-
-!!! warning "¿Por qué `queryParams` va en el segundo argumento (`NavigationExtras`)?"
-    * Si escribieras `this.router.navigate(['/country/by-capital', request.query])`, Angular buscaría una ruta configurada como `by-capital/:algo` (segmento obligatorio de ruta), provocando un error de enrutamiento.
-    * Al pasar `{ queryParams: { query: request.query } }` como segundo argumento (*NavigationExtras*), Angular construye una URL opcional (`/country/by-capital?query=...`) e incluso **escapa automáticamente caracteres especiales y espacios** (por ejemplo `"San José"` → `?query=San%20Jos%C3%A9`).
 
 ### Fase 3: Validación estricta de `queryParams` en `ByRegionPage`
 
