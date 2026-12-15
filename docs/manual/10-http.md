@@ -1209,31 +1209,21 @@ En Angular moderno conviven **dos grandes paradigmas** para realizar peticiones 
 1. **La Forma Clásica Imperativa (`HttpClient` + `.subscribe()`):** El desarrollador controla manualmente cuándo lanzar la petición, crea señales independientes para los datos (`signal<T>`), la carga (`signal(false)`) y el error (`signal(null)`), y actualiza cada una dentro de los callbacks `next` y `error` de `.subscribe()`.
 2. **La Familia Declarativa `Resource API` (`resource()`, `rxResource()` y `httpResource()`):** Estables en **Angular 22**, encapsulan una operación asíncrona de lectura dentro de un único objeto reactivo (**`ResourceRef<T>`**) conectado al grafo de Signals. Angular se encarga automáticamente de disparar la carga inicial, re-ejecutar la petición cuando cambian las señales de entrada, cancelar peticiones obsoletas en vuelo y exponer señales listas para usar (`value()`, `isLoading()`, `error()`, `status()`).
 
-```mermaid
-flowchart LR
-    subgraph Clasico ["1. Forma Clásica (.subscribe)"]
-        direction TB
-        C1["Llamar método manualmente<br/>(constructor / ngOnInit / click)"] --> C2["http.get().subscribe(...)"]
-        C2 --> C3["Actualizar a mano 3 señales:<br/>datos.set() / cargando.set() / error.set()"]
-    end
+![Comparativa entre Forma Clásica (.subscribe) y Enfoque Declarativo (Resource API)](../assets/images/http-clasico-vs-resource.svg)
 
-    subgraph Moderno ["2. Enfoque Declarativo (resource / rxResource)"]
-        direction TB
-        M1["Señal de entrada<br/>(request: () => id())"] -->|Cambio detectado| M2["Cancela petición anterior<br/>y ejecuta loader automáticamente"]
-        M2 --> M3["ResourceRef expone de serie:<br/>value() · isLoading() · error() · reload()"]
-    end
-```
-
-#### Anatomía de un Resource (`request`, `loader` y `ResourceRef`)
+#### Anatomía de un Resource (`params`, `loader` / `stream` y `ResourceRef`)
 
 Tanto `resource()` como `rxResource()` comparten la misma estructura declarativa de dos piezas:
 
-* **`request` (Dependencias reactivas):** Función que lee una o varias `Signal`s (por ejemplo, `request: () => ({ id: this.productoId() })`).
-    * Cada vez que cualquiera de esas señales cambia de valor, el Resource **aborta automáticamente la petición anterior que estuviera en curso** y vuelve a ejecutar el `loader` con el nuevo valor.
-    * Si `request` devuelve `undefined`, el Resource entra en estado `Idle` (reposo) y **no ejecuta ninguna petición** (muy útil para no buscar hasta que el usuario escriba al menos 2 caracteres).
-* **`loader` (Cargador asíncrono):** Función que recibe `{ request, abortSignal, previous }` y obtiene los datos del servidor.
-    * En **`resource()`**, el `loader` debe devolver una **`Promise<T>`** (por ejemplo, usando `fetch` con `async/await`).
-    * En **`rxResource()`**, el `loader` debe devolver un **`Observable<T>`** (por ejemplo, llamando a un método de un servicio que usa `HttpClient.get()`).
+* **`params` (Dependencias reactivas):** Función que lee una o varias `Signal`s (por ejemplo, `params: () => ({ id: this.productoId() })`).
+    * Cada vez que cualquiera de esas señales cambia de valor, el Resource **aborta automáticamente la petición anterior que estuviera en curso** y vuelve a ejecutar la carga con el nuevo valor.
+    * Si `params` devuelve `undefined`, el Resource entra en estado `Idle` (reposo) y **no ejecuta ninguna petición** (muy útil para no buscar hasta que el usuario escriba al menos 2 caracteres).
+* **`loader` / `stream` (Cargador asíncrono):** Función que recibe `{ params, abortSignal, previous }` y obtiene los datos del servidor.
+    * En **`resource()`**, la propiedad se llama **`loader`** y debe devolver una **`Promise<T>`** (por ejemplo, usando `fetch` con `async/await`).
+    * En **`rxResource()`**, la propiedad se llama **`stream`** y debe devolver un **`Observable<T>`** (por ejemplo, llamando a un método de un servicio que usa `HttpClient.get()`).
+
+!!! note "📌 Versiones anteriores (Angular 19 experimental)"
+    En las primeras versiones experimentales de Angular 19, la función de entrada se llamaba **`request`** y en `rxResource()` también se usaba **`loader`** en lugar de **`stream`**. Desde Angular 20 hasta Angular 22 el estándar es **`params`** (y **`stream`** en `rxResource()`).
 
 **Señales y métodos que devuelve cualquier Resource (`ResourceRef<T>`):**
 
@@ -1369,11 +1359,11 @@ export class ProductosResourceComponent {
   // resource() usa un loader async/await que devuelve una Promise
   productosResource = resource({
     // 1. Dependencia reactiva: cuando 'categoria()' cambie, se relanza el loader
-    request: () => ({ cat: this.categoria() }),
+    params: () => ({ cat: this.categoria() }),
 
     // 2. Loader basado en Promesa + abortSignal nativo para cancelación
-    loader: async ({ request, abortSignal }) => {
-      const resp = await fetch(`/api/productos?cat=${request.cat}`, {
+    loader: async ({ params, abortSignal }) => {
+      const resp = await fetch(`/api/productos?cat=${params.cat}`, {
         signal: abortSignal // Si 'categoria' cambia mientras está en curso, aborta el fetch
       });
 
@@ -1389,7 +1379,7 @@ export class ProductosResourceComponent {
 
 * **✅ Ventajas de `resource()`:**
     * **Cero RxJS:** Muy cómodo si consumes SDKs externos basados en Promesas (Firebase, Supabase, AWS Amplify, IndexedDB) o la API nativa `fetch()`.
-    * **Cancelación nativa con `AbortSignal`:** Angular inyecta automáticamente un `abortSignal` en el `loader` y lo activa si `request` cambia antes de que termine la promesa.
+    * **Cancelación nativa con `AbortSignal`:** Angular inyecta automáticamente un `abortSignal` en el `loader` y lo activa si `params` cambia antes de que termine la promesa.
     * **Estado todo-en-uno:** Elimina las señales manuales `cargando` y `error`.
 * **❌ Inconvenientes de `resource()`:**
     * **Si usas `fetch()`, NO pasa por los Interceptores de Angular (`HttpInterceptorFn`):** Pierdes la inyección automática de tokens JWT, el manejo global de errores y los tests con `HttpTestingController` de `HttpClient`.
@@ -1435,12 +1425,12 @@ export class ProductosRxResourceComponent {
 
   categoria = signal('electronica');
 
-  // rxResource() recibe un Observable en su loader y gestiona subscribe/unsubscribe por ti
+  // rxResource() recibe un Observable en su stream y gestiona subscribe/unsubscribe por ti
   productosResource = rxResource({
-    request: () => ({ cat: this.categoria() }),
-    loader: ({ request }) =>
+    params: () => ({ cat: this.categoria() }),
+    stream: ({ params }) =>
       this.http.get<ProductoDTO[]>(`/api/productos`, {
-        params: { cat: request.cat }
+        params: { cat: params.cat }
       }).pipe(
         retry(1), // Podemos usar toda la potencia de operadores RxJS y Mappers
         map(dtos => ProductoMapper.toDomainArray(dtos))
@@ -1454,7 +1444,7 @@ export class ProductosRxResourceComponent {
     * **Efecto `switchMap` automático:** Si la señal `categoria()` cambia 5 veces seguidas rápidamente, `rxResource()` se desuscribe automáticamente de las 4 peticiones anteriores (abortándolas en red) y se queda solo con la 5.ª.
     * **Código limpio y declarativo:** Reduce el componente o servicio a una única declaración reactiva con `.value()`, `.isLoading()`, `.error()` y `.reload()`.
 * **❌ Inconvenientes de `rxResource()`:**
-    * **Solo devuelve el primer valor por carga (pensado para petición/respuesta):** Aunque trabaja con Observables, está diseñado para flujos tipo HTTP (una respuesta por cada cambio de `request`), no para acumular páginas en un mismo array (como un scroll infinito) ni para operaciones de escritura (`POST`/`DELETE`) disparadas por un evento puntual.
+    * **Solo devuelve el primer valor por carga (pensado para petición/respuesta):** Aunque trabaja con Observables, está diseñado para flujos tipo HTTP (una respuesta por cada cambio de `params`), no para acumular páginas en un mismo array (como un scroll infinito) ni para operaciones de escritura (`POST`/`DELETE`) disparadas por un evento puntual.
     * **Debe crearse en un contexto de inyección:** Al igual que `toSignal()`, debe declararse como propiedad de clase o dentro del `constructor()` (o pasando un `injector` explícito).
 
 ---

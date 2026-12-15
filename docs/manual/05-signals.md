@@ -1009,7 +1009,7 @@ A partir de **Angular 22**, la API de **Reactividad Asíncrona** (`resource` y `
 
 ```mermaid
 flowchart TD
-    REQ["<b>1. Parámetro Reactivo (request)</b><br/><code>request: () => query()</code>"] --> RES["<b>2. Motor Asíncrono: resource()</b><br/>Gestiona promesas, cancelación automática y ciclo de vida"]
+    REQ["<b>1. Parámetro Reactivo (params)</b><br/><code>params: () => query()</code>"] --> RES["<b>2. Motor Asíncrono: resource()</b><br/>Gestiona promesas, cancelación automática y ciclo de vida"]
     
     subgraph Estado ["Signals Derivadas del Recurso"]
         V["<b>resource.value()</b><br/>Payload de datos resuelto"]
@@ -1025,8 +1025,8 @@ flowchart TD
 #### Anatomía de `resource()`
 `resource()` recibe un objeto de configuración con:
 
-1. **`request`**: Una función que lee las Signals de las que depende la petición (parámetros de búsqueda, IDs, filtros).
-2. **`loader`**: Una función asíncrona (`async/await`) que ejecuta la petición y devuelve el dato. Recibe el valor resuelto por `request` y un `AbortSignal` para cancelar peticiones desactualizadas automáticamente.
+1. **`params`**: Una función que lee las Signals de las que depende la petición (parámetros de búsqueda, IDs, filtros). *(Nota: en la versión experimental de Angular 19 se llamaba `request`).*
+2. **`loader`** (o **`stream`** en `rxResource()`): Una función asíncrona que ejecuta la petición y devuelve el dato. Recibe el valor resuelto por `params` y un `AbortSignal` para cancelar peticiones desactualizadas automáticamente.
 
 #### Ejemplo Práctico: Búsqueda Asíncrona con `resource()`
 
@@ -1052,8 +1052,8 @@ flowchart TD
 
       // resource() asíncrono que reacciona automáticamente al cambio de usuarioId()
       perfilResource = resource<Perfil, number>({
-        request: () => this.usuarioId(),
-        loader: async ({ request: id, abortSignal }) => {
+        params: () => this.usuarioId(),
+        loader: async ({ params: id, abortSignal }) => {
           const respuesta = await fetch(
             `https://jsonplaceholder.typicode.com/users/${id}`,
             { signal: abortSignal }

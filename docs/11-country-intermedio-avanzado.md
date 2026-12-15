@@ -71,7 +71,7 @@ Si cambiamos temporalmente `(keyup.enter)` por `(keyup)` en `search-input.html`,
   }
 ```
 
-*(Observa además cómo cuando borras todo el texto y `query` queda en `''`, `if (!request.query) return of([]);` en `rxResource` intercepta ese string vacío por ser falsy).*
+*(Observa además cómo cuando borras todo el texto y `query` queda en `''`, `if (!params.query) return of([]);` en `rxResource` intercepta ese string vacío por ser falsy).*
 
 ### Paso 2: Señal local `inputValue` y por qué `setTimeout` solo no basta
 
@@ -357,11 +357,11 @@ En la primera fase declaramos `selectedRegion = signal<Region | null>(null)` y e
       selectedRegion = signal<Region | null>(null);
 
       countryResource = rxResource({
-        request: () => ({ region: this.selectedRegion() }),
-        loader: ({ request }) => {
-          if (!request.region) return of([]);
+        params: () => ({ region: this.selectedRegion() }),
+        stream: ({ params }) => {
+          if (!params.region) return of([]);
 
-          return this.countryService.searchByRegion(request.region);
+          return this.countryService.searchByRegion(params.region);
         },
       });
     }
@@ -522,17 +522,17 @@ Para mantener la URL sincronizada, inyectamos **`Router`** y navegamos programá
       query = linkedSignal(() => this.queryParam);
 
       countryResource = rxResource({
-        request: () => ({ query: this.query() }),
-        loader: ({ request }) => {
-          if (!request.query) return of([]);
+        params: () => ({ query: this.query() }),
+        stream: ({ params }) => {
+          if (!params.query) return of([]);
 
           this.router.navigate(['/country/by-capital'], {
             queryParams: {
-              query: request.query,
+              query: params.query,
             },
           });
 
-          return this.countryService.searchByCapital(request.query);
+          return this.countryService.searchByCapital(params.query);
         },
       });
     }
@@ -611,17 +611,17 @@ Replica exactamente el mismo mecanismo de sincronización con la URL que acabas 
       query = linkedSignal(() => this.queryParam);
 
       countryResource = rxResource({
-        request: () => ({ query: this.query() }),
-        loader: ({ request }) => {
-          if (!request.query) return of([]);
+        params: () => ({ query: this.query() }),
+        stream: ({ params }) => {
+          if (!params.query) return of([]);
 
           this.router.navigate(['/country/by-country'], {
             queryParams: {
-              query: request.query,
+              query: params.query,
             },
           });
 
-          return this.countryService.searchByCountry(request.query);
+          return this.countryService.searchByCountry(params.query);
         },
       });
     }
@@ -703,17 +703,17 @@ export class ByRegionPage {
   );
 
   countryResource = rxResource({
-    request: () => ({ region: this.selectedRegion() }),
-    loader: ({ request }) => {
-      if (!request.region) return of([]);
+    params: () => ({ region: this.selectedRegion() }),
+    stream: ({ params }) => {
+      if (!params.region) return of([]);
 
       this.router.navigate(['/country/by-region'], {
         queryParams: {
-          region: request.region,
+          region: params.region,
         },
       });
 
-      return this.countryService.searchByRegion(request.region);
+      return this.countryService.searchByRegion(params.region);
     },
   });
 }

@@ -72,7 +72,7 @@ flowchart TD
     Esta guía está **completamente adaptada a REST Countries v5** (`https://api.restcountries.com/countries/v5`). Para que las peticiones funcionen desde Angular necesitas completar estos **2 pasos previos (2 minutos)**:
 
     1. **Obtener tu API Key gratuita:** regístrate en [restcountries.com/sign-up](https://restcountries.com/sign-up) (plan *Free*: 1.000 peticiones/mes, sin tarjeta de crédito) y crea una clave en la sección **API Keys**. *(Para pruebas rápidas en Postman o `curl` existe también la clave demo `rc_live_demo`, pero siempre devuelve un único objeto de muestra con el aviso `_demo`).*
-    2. **Permitir `localhost` en CORS (imprescindible):** por seguridad, REST Countries v5 **bloquea por defecto las llamadas desde navegador** (política **CORS**, mecanismo de seguridad del navegador que exige que el servidor autorice explícitamente el dominio desde el que se llama). En la configuración de tu clave en la página **API Keys**, añade **`localhost`** en el campo **Allowed Origins** (solo el *hostname*, **sin** `http://` ni puerto `:4200`). Si usas `127.0.0.1`, añádelo separado por coma: `localhost, 127.0.0.1`. *(¿Es la primera vez que escuchas hablar de CORS? Consulta la explicación completa con diagrama en **[Manual 10: Qué es CORS y por qué falla en navegador](manual/10-http.md#seccion-7-cors-cross-origin-resource-sharing-y-proxy-de-desarrollo)**).*
+    2. **Permitir `localhost` en CORS (imprescindible):** por seguridad, REST Countries v5 **bloquea por defecto las llamadas desde navegador** devolviendo el error `general.origin_not_allowed` (`"Origin localhost is not allowed for this API key"`). En la configuración de tu clave en [restcountries.com/api-keys](https://restcountries.com/api-keys), añade **`localhost`** en el campo **CORS Allowed Origins** (solo el *hostname*, **sin** `http://` ni puerto `:4200`). Si usas `127.0.0.1`, añádelo separado por coma: `localhost, 127.0.0.1`. *(¿Es la primera vez que escuchas hablar de CORS? Consulta la explicación completa con diagrama en **[Manual 10: Qué es CORS y por qué falla en navegador](manual/10-http.md#seccion-7-cors-cross-origin-resource-sharing-y-proxy-de-desarrollo)**).*
 
 !!! info "📖 Para saber más: Manual de Referencia"
     Para repasar la configuración del cliente HTTP, cabeceras, interceptores funcionales, gestión de errores y **CORS**, consulta el **[Manual de Referencia: 10. Cliente HTTP y Comunicación con APIs](manual/10-http.md)** (en concreto la **[Sección 7: CORS y Proxy de Desarrollo](manual/10-http.md#seccion-7-cors-cross-origin-resource-sharing-y-proxy-de-desarrollo)**).
@@ -106,6 +106,26 @@ export const environment = {
   restCountriesApiKey: 'TU_API_KEY_DE_REST_COUNTRIES',
 };
 ```
+
+!!! tip "🛠️ ¿Error `general.origin_not_allowed` al probar desde Angular? Dos formas de resolverlo"
+    Si al lanzar la primera búsqueda ves en consola o en la pestaña *Network* el error `"Origin localhost is not allowed for this API key"`, tienes **dos soluciones**:
+
+    1. **Opción 1 — Autorizar `localhost` en REST Countries (recomendada):**
+       * Entra en [restcountries.com/api-keys](https://restcountries.com/api-keys), edita tu clave y añade **`localhost`** (sin `http://` ni `:4200`) en **CORS Allowed Origins**. Guarda los cambios y recarga la app.
+    2. **Opción 2 — Evitar CORS en desarrollo con `proxy.conf.json` (alternativa útil en aula):**
+       * Si no puedes editar la clave o quieres que sea el servidor de desarrollo de Angular (`ng serve`) quien haga la petición sin enviar la cabecera `Origin` del navegador:
+         1. Crea `proxy.conf.json` en la raíz del proyecto:
+            ```json title="proxy.conf.json"
+            {
+              "/countries": {
+                "target": "https://api.restcountries.com",
+                "secure": true,
+                "changeOrigin": true
+              }
+            }
+            ```
+         2. En `angular.json`, dentro de `architect.serve.options`, añade `"proxyConfig": "proxy.conf.json"`.
+         3. En `src/environments/environment.development.ts`, cambia `restCountriesApiUrl` a `'/countries/v5'` y reinicia `ng serve`. *(En producción `environment.ts` seguirá usando la URL absoluta).*
 
 En **Angular 21 y consolidado en Angular 22**, **`HttpClient` viene provisto automáticamente en `root`** y utiliza la **API nativa `Fetch`** como transporte por defecto. Por lo tanto, para realizar peticiones HTTP estándar en una aplicación nueva de Angular 22 **no es necesario añadir `provideHttpClient(withFetch())`** salvo que quieras configurar opciones avanzadas (como `withInterceptors([...])`).
 
@@ -413,7 +433,7 @@ export class CountryService {
 
 ### 2.2. Fase 1 en `ByCapitalPage`: Suscripción manual con `.subscribe()`
 
-Antes de introducir `resource()` y `rxResource()`, resulta muy instructivo implementar la primera versión controlando manualmente el ciclo completo de la petición HTTP con tres señales (`isLoading`, `isError`, `countries`) y `.subscribe({ next, error })`:
+Antes de introducir la reactividad declarativa, implementaremos `ByCapitalPage` en **3 fases evolutivas** para ver cómo simplifica Angular la gestión de peticiones HTTP: esta **Fase 1** controla manualmente el ciclo completo con tres señales (`isLoading`, `isError`, `countries`) y `.subscribe({ next, error })`; en la **Sección 3** evolucionaremos este mismo componente a la **Fase 2** (`3.1` con `resource()`) y la **Fase 3** (`3.3` con `rxResource()`).
 
 ```typescript title="src/app/country/pages/by-capital-page/by-capital-page.ts (Fase 1: Manual)" hl_lines="13 15-17 21 23-35"
 import { Component, inject, signal } from '@angular/core';
@@ -548,46 +568,70 @@ Para resolverlo de raíz, **Angular 22** consolida como APIs **estables** la fam
 
 !!! info "📖 Para saber más: Manual de Referencia"
     Para una explicación completa del grafo reactivo de señales asíncronas y el ciclo de vida de `resource()`, `rxResource()` y `httpResource()`, consulta:
+
     * **[Manual de Referencia: 05. Signals y Reactividad](manual/05-signals.md#resource-y-rxresource-reactividad-asincrona-con-signals)**
-    * **[Manual de Referencia: 10. Cliente HTTP (`resource()`, `rxResource()`, `httpResource()`)](manual/10-http.md)**
+    * **[Manual de Referencia: 10. Cliente HTTP (`resource()`, `rxResource()`, `httpResource()`)](manual/10-http.md#seccion-5-resource-api-forma-clasica-vs-resource-vs-rxresource)**
 
 ### 3.1. Fase 2: Reactividad basada en Promesas con `resource()` y `firstValueFrom`
 
-En este primer salto evolutivo eliminamos las tres señales manuales (`isLoading`, `isError`, `countries`) y el método `onSearch`. En su lugar declaramos únicamente una señal disparadora (`query = signal('')`) y conectamos **`resource()`**:
+En este primer salto evolutivo eliminamos las tres señales manuales (`isLoading`, `isError`, `countries`) y el método `onSearch`. En su lugar declaramos únicamente una señal disparadora (`query = signal('')`), conectamos **`resource()`** y actualizamos `by-capital-page.html` para leer `countryResource.error()` y `countryResource.value()`:
 
-```typescript title="src/app/country/pages/by-capital-page/by-capital-page.ts (Fase 2: resource)" hl_lines="1-2 14 16-26"
-import { Component, inject, resource, signal } from '@angular/core';
-import { firstValueFrom } from 'rxjs';
-import { SearchInput } from '../../components/search-input/search-input';
-import { CountryList } from '../../components/country-list/country-list';
-import { CountryService } from '../../services/country.service';
+=== "by-capital-page.ts"
+    ```typescript title="src/app/country/pages/by-capital-page/by-capital-page.ts (Fase 2: resource)" hl_lines="1-2 14 16-26"
+    import { Component, inject, resource, signal } from '@angular/core';
+    import { firstValueFrom } from 'rxjs';
+    import { SearchInput } from '../../components/search-input/search-input';
+    import { CountryList } from '../../components/country-list/country-list';
+    import { CountryService } from '../../services/country.service';
 
-@Component({
-  selector: 'app-by-capital-page',
-  imports: [SearchInput, CountryList],
-  templateUrl: './by-capital-page.html',
-})
-export class ByCapitalPage {
-  countryService = inject(CountryService);
-  query = signal('');
+    @Component({
+      selector: 'app-by-capital-page',
+      imports: [SearchInput, CountryList],
+      templateUrl: './by-capital-page.html',
+    })
+    export class ByCapitalPage {
+      countryService = inject(CountryService);
+      query = signal('');
 
-  countryResource = resource({
-    request: () => ({ query: this.query() }),
-    loader: async ({ request }) => {
-      if (!request.query) return [];
+      countryResource = resource({
+        params: () => ({ query: this.query() }),
+        loader: async ({ params }) => {
+          if (!params.query) return [];
 
-      // resource() espera una Promesa: convertimos el Observable con firstValueFrom
-      return await firstValueFrom(
-        this.countryService.searchByCapital(request.query)
-      );
-    },
-  });
-}
-```
+          // resource() espera una Promesa: convertimos el Observable con firstValueFrom
+          return await firstValueFrom(
+            this.countryService.searchByCapital(params.query)
+          );
+        },
+      });
+    }
+    ```
 
-* **`request` (disparador reactivo):** cada vez que cambia alguna señal leída dentro de `request` (aquí `this.query()`), Angular ejecuta automáticamente el `loader` y cancela cualquier ejecución previa pendiente.
-* **`if (!request.query) return [];`:** al montar el componente `query()` vale `''`; devolvemos un array vacío sin disparar ninguna llamada HTTP innecesaria.
+=== "by-capital-page.html"
+    ```html title="src/app/country/pages/by-capital-page/by-capital-page.html (Fase 2)" hl_lines="3 6-7 9"
+    <country-search-input
+      placeholder="Buscar por capital"
+      (value)="query.set($event)"
+    />
+
+    @if (countryResource.error()) {
+      <h3>{{ countryResource.error() }}</h3>
+    } @else {
+      <country-list [countries]="countryResource.value() ?? []" />
+    }
+    ```
+
+* **¿Qué es `params: () => ({ query: this.query() })` y por qué se llama a `this.query()` dentro?**
+    * `params` es una **función reactiva** (funciona como un `computed()`) que actúa de **sensor** para el `resource()`.
+    * **Por qué llamamos a `this.query()` con paréntesis `()`:** porque `query` es una `Signal`. Al invocar `this.query()` dentro de `params`, Angular detecta automáticamente esa lectura y **suscribe el recurso** a cambios futuros de `query`. En cuanto el usuario busca otra capital y `by-capital-page.html` ejecuta `query.set($event)`, Angular recalcula `params`, cancela cualquier petición anterior en curso y vuelve a lanzar el `loader` pasándole el nuevo objeto `{ params }`.
+    * **Por qué lleva paréntesis alrededor de las llaves `({ ... })`:** en JavaScript/TypeScript, `() => { ... }` abriría el cuerpo de una función en lugar de devolver un objeto. Escribir `() => ({ query: this.query() })` indica retorno implícito del objeto `{ query: ... }`, que luego desestructuramos directamente en `loader: async ({ params }) => ...` para acceder a `params.query`. Además, usar un objeto facilita añadir más filtros en el futuro (p. ej. `{ query: this.query(), region: this.region() }`) sin romper la firma del `loader`.
+* **`if (!params.query) return [];`:** al montar el componente `query()` vale `''`; devolvemos un array vacío sin disparar ninguna llamada HTTP innecesaria.
+* **¿Qué hace `firstValueFrom(...)`?** `resource()` trabaja con **Promesas** (`async/await`), pero `this.countryService.searchByCapital(...)` devuelve un **`Observable`** de RxJS. La función `firstValueFrom()` (importada de `rxjs`) se suscribe al `Observable`, espera su **primera emisión**, resuelve la `Promise` con ese resultado y se desuscribe automáticamente (reemplazando al antiguo `.toPromise()`, eliminado en RxJS 7+). *(Consulta la explicación completa y comparativa con `lastValueFrom` en **[Manual de Referencia: 10. Conversión entre Observable y Promise (`firstValueFrom`)](manual/10-http.md#escenario-4-conversion-bidireccional-entre-observable-y-promise-firstvaluefrom-lastvaluefrom)**).*
 * **Señales expuestas automáticamente por `countryResource`:** `.value()`, `.isLoading()`, `.error()`, `.hasValue()`, `.status()` y `.reload()`.
+
+!!! info "📌 Nomenclatura actual (Angular 20–22) vs versiones anteriores (Angular 19)"
+    * **Forma actual (Angular 20+ y Angular 22):** la propiedad reactiva de entrada se llama **`params`** (en `resource()` se combina con `loader: async ({ params }) => ...`, y en `rxResource()` con `stream: ({ params }) => ...`).
+    * **Versiones anteriores (Angular 19 experimental / vídeos originales):** en las primeras versiones experimentales, la propiedad se llamaba **`request`** y el cargador siempre se llamaba `loader: ({ request }) => ...`. Si ves `request` en algún vídeo o repositorio antiguo, equivale exactamente a **`params`**.
 
 ### 3.2. 🎯 Tarea Práctica: Búsqueda por País (`searchByCountry`) y Navegación al Detalle
 
@@ -596,7 +640,7 @@ export class ByCapitalPage {
 Antes de dar el salto a `rxResource()`, replica lo que acabas de construir en *Por capital* para habilitar la búsqueda **Por país** y preparar el enlace hacia la ficha de detalle:
 
 1. **En `CountryService`:** añade el método `searchByCountry(query: string): Observable<Country[]>` con la misma estructura que `searchByCapital`, apuntando al endpoint **`/name`** de REST Countries v5 (cabecera `Authorization`, `params: { q: query }`, extracción de `resp.data.objects` con `CountryMapper` y gestión de errores con `catchError` + `throwError`). *(Si deseas buscar también por nombres en español como `"alemania"`, puedes apuntar a `/names.translations` con el mismo parámetro `q`).*
-2. **En `ByCountryPage`:** declara la señal `query = signal('')`, inyecta `CountryService` y conecta **`resource()`** (usando `firstValueFrom`) con `searchByCountry(request.query)`. Enlaza `<country-search-input />` y `<country-list />` en `by-country-page.html`.
+2. **En `ByCountryPage`:** declara la señal `query = signal('')`, inyecta `CountryService` y conecta **`resource()`** (usando `firstValueFrom`) con `searchByCountry(params.query)`. Enlaza `<country-search-input />` y `<country-list />` en `by-country-page.html`.
 3. **En `CountryList`:** importa `RouterLink` y enlaza el botón **Más información** a la ruta dinámica `/country/by/:code` pasando el código `country.cca2` de cada fila.
 
 #### ⏸️ Reto Práctico: ¡Inténtalo tú mismo!
@@ -661,12 +705,12 @@ Antes de dar el salto a `rxResource()`, replica lo que acabas de construir en *P
       query = signal('');
 
       countryResource = resource({
-        request: () => ({ query: this.query() }),
-        loader: async ({ request }) => {
-          if (!request.query) return [];
+        params: () => ({ query: this.query() }),
+        loader: async ({ params }) => {
+          if (!params.query) return [];
 
           return await firstValueFrom(
-            this.countryService.searchByCountry(request.query)
+            this.countryService.searchByCountry(params.query)
           );
         },
       });
@@ -717,7 +761,7 @@ Antes de dar el salto a `rxResource()`, replica lo que acabas de construir en *P
 
 Dado que `HttpClient` y nuestros métodos de `CountryService` ya trabajan con **Observables de RxJS**, tener que transformarlos a Promesas con `await firstValueFrom(...)` dentro de `resource()` añade fricción innecesaria.
 
-La función **`rxResource()`** (de `@angular/core/rxjs-interop`) funciona exactamente igual que `resource()`, pero permite que `loader` devuelva directamente un **`Observable`**:
+La función **`rxResource()`** (de `@angular/core/rxjs-interop`) funciona exactamente igual que `resource()`, pero en lugar de `loader` utiliza **`stream`**, permitiendo devolver directamente un **`Observable`**:
 
 ```typescript title="src/app/country/pages/by-capital-page/by-capital-page.ts (Fase 3: rxResource)" hl_lines="2-3 18-25"
 import { Component, inject, signal } from '@angular/core';
@@ -738,17 +782,17 @@ export class ByCapitalPage {
   query = signal('');
 
   countryResource = rxResource({
-    request: () => ({ query: this.query() }),
-    loader: ({ request }) => {
-      if (!request.query) return of([]);
+    params: () => ({ query: this.query() }),
+    stream: ({ params }) => {
+      if (!params.query) return of([]);
 
-      return this.countryService.searchByCapital(request.query);
+      return this.countryService.searchByCapital(params.query);
     },
   });
 }
 ```
 
-Y aplicamos exactamente el mismo patrón en `ByCountryPage` llamando a `this.countryService.searchByCountry(request.query)`:
+Y aplicamos exactamente el mismo patrón en `ByCountryPage` llamando a `this.countryService.searchByCountry(params.query)`:
 
 ```typescript title="src/app/country/pages/by-country-page/by-country-page.ts" hl_lines="18-25"
 import { Component, inject, signal } from '@angular/core';
@@ -769,20 +813,26 @@ export class ByCountryPage {
   query = signal('');
 
   countryResource = rxResource({
-    request: () => ({ query: this.query() }),
-    loader: ({ request }) => {
-      if (!request.query) return of([]);
+    params: () => ({ query: this.query() }),
+    stream: ({ params }) => {
+      if (!params.query) return of([]);
 
-      return this.countryService.searchByCountry(request.query);
+      return this.countryService.searchByCountry(params.query);
     },
   });
 }
 ```
 
-*Observa el detalle clave:* cuando `!request.query`, ya no podemos devolver `[]` a secas; como `rxResource` exige un `Observable`, envolvemos el array vacío con la función creacional **`of([])`** de RxJS.
+* **¿Qué hace `rxResource()` por debajo y qué cambia respecto a `resource()`?**
+    * **Puente Signals ↔ RxJS (`@angular/core/rxjs-interop`):** sustituye `loader` (Promesas + `firstValueFrom`) por **`stream`**, que recibe `{ params }` y espera directamente un **`Observable`**.
+    * **Gestión automática de suscripciones y cancelación:** `rxResource()` se suscribe automáticamente al `Observable` de `CountryService`, se desuscribe al destruir el componente y, si `query()` cambia mientras una petición sigue en curso, **aborta la petición anterior** (efecto `switchMap` automático).
+    * **Misma interfaz hacia la plantilla:** sigue exponiendo `.value()`, `.isLoading()`, `.error()`, `.hasValue()`, `.status()` y `.reload()`, por lo que **`by-capital-page.html` no necesita ningún cambio**. *(Consulta todos los detalles en **[Manual de Referencia: 10. `rxResource()` para integración con RxJS](manual/10-http.md#52-rxresource-para-integracion-con-rxjs)**).*
+* **¿Qué es `of([])` de RxJS y por qué lo necesitamos aquí?**
+    * `of(valor)` es una **función creacional de RxJS** (importada de `'rxjs'`) que envuelve cualquier dato síncrono en un **`Observable`** que emite ese valor al instante y se completa.
+    * En `resource()` bastaba con `return []` porque una función `async` lo envuelve automáticamente en una `Promise`. En cambio, `stream` exige devolver siempre un `Observable<Country[]>`: si devolvieras `[]` a secas, TypeScript daría error de tipos; por eso usamos **`return of([]);`** cuando la búsqueda está vacía.
 
 !!! tip "💡 Angular 22: Novedades de nomenclatura en Resource API y `httpResource()`"
-    * **API estable y alias unificados:** en Angular 19–20 nacieron las propiedades `request` y `loader` (presentes en el código del curso). En la estabilización hacia **Angular 22**, la firma moderna unificada permite usar **`params`** en lugar de `request` y, en el caso de `rxResource()`, **`stream`** en lugar de `loader` (`params: () => ({ query: this.query() }), stream: ({ params }) => ...`). Conocer ambas nomenclaturas te permitirá leer tanto el código del curso como cualquier proyecto nuevo en Angular 22.
+    * **Evolución de la API (`request`/`loader` → `params`/`stream`):** en los vídeos iniciales de Angular 19 experimental se usaba `request` y `loader` en ambos métodos. Desde **Angular 20 hasta Angular 22**, la firma estándar usa **`params`** en lugar de `request` (y **`stream`** en lugar de `loader` en `rxResource()`).
     * **Alternativa directa `httpResource()`:** cuando un componente solo necesita hacer un `GET` sencillo sin lógica de caché en el servicio, Angular 22 ofrece **`httpResource()`** (`@angular/common/http`), capaz de reactivar la petición automáticamente cuando cambia una señal en la URL:
       ```typescript
       import { httpResource } from '@angular/common/http';
@@ -939,11 +989,13 @@ Cuando el usuario hace clic en **"Más información"** sobre cualquier fila, nav
 
 ### 5.1. `searchCountryByAlphaCode` en `CountryService`
 
+Este método sirve para **cargar la ficha individual de un país concreto** a partir del código ISO (`ES`, `ESP`, `CRI`, etc.) que llega en la URL `/country/by/:code`. Lo creamos ahora en `CountryService` y lo consumiremos desde `CountryPage` en el **apartado 5.3** cuando el usuario pulse **"Más información"** en cualquier fila de `CountryList`.
+
 En **REST Countries v5**, las búsquedas por código ISO exacto utilizan `/codes.alpha_2/{code}` (2 letras, como `ES` o `CR`) o `/codes.alpha_3/{code}` (3 letras, como `ESP` o `CRI`), y siempre devuelven un array dentro de `resp.data.objects`.
 
 Además, como v5 puede responder con HTTP `200` y un array vacío `objects: []` cuando no existe ningún país con ese código, comprobamos explícitamente `if (!country)` y lanzamos un `Error` para que `countryResource.error()` active el componente `<app-not-found />`:
 
-```typescript title="src/app/country/services/country.service.ts (Método de detalle v5)" hl_lines="2-3 5 7-15"
+```typescript title="src/app/country/services/country.service.ts (Nuevo método searchCountryByAlphaCode)"
   searchCountryByAlphaCode(code: string) {
     const property = code.length === 3 ? 'codes.alpha_3' : 'codes.alpha_2';
     const url = `${environment.restCountriesApiUrl}/${property}/${code}`;
@@ -972,7 +1024,13 @@ Además, como v5 puede responder con HTTP `200` y un array vacío `objects: []` 
 
 ### 5.2. Componente reutilizable `NotFound` y servicio `Location`
 
-Creamos `src/app/shared/components/not-found/` para mostrar una vista amigable cuando el usuario introduce un código de país inexistente.  
+Generamos el componente en `src/app/shared/components/not-found/`:
+
+```bash
+ng g c shared/components/not-found --skip-tests --inline-style
+```
+
+Lo utilizamos para mostrar una vista amigable cuando el usuario introduce un código de país inexistente.  
 Para el enlace **"Volver"**, inyectamos el servicio **`Location`** de `@angular/common` y ejecutamos **`this.location.back()`** (historial nativo del navegador). Así el botón devuelve al usuario exactamente a la pantalla desde la que vino (sea *Por capital*, *Por país* o *Por región*), manteniendo `NotFound` 100% reutilizable:
 
 === "not-found.ts"
@@ -1024,64 +1082,21 @@ Para el enlace **"Volver"**, inyectamos el servicio **`Location`** de `@angular/
     </section>
     ```
 
-### 5.3. Página Orquestadora `CountryPage`
+### 5.3. Subcomponente Presentacional `CountryInformation`
 
-Captura el segmento dinámico `:code` de la URL mediante `inject(ActivatedRoute).snapshot.params['code']`, consulta el país con `rxResource` y decide qué subcomponente mostrar en función del estado del recurso (`error()`, `isLoading()`, `hasValue()`):
+Generamos el subcomponente dentro de `country-page` manteniendo el selector `country-information-page` (así ya lo tendremos listo antes de importarlo en `CountryPage`):
 
-=== "country-page.ts"
-    ```typescript title="src/app/country/pages/country-page/country-page.ts" hl_lines="14 17-22"
-    import { Component, inject } from '@angular/core';
-    import { rxResource } from '@angular/core/rxjs-interop';
-    import { ActivatedRoute } from '@angular/router';
-    import { CountryService } from '../../services/country.service';
-    import { NotFound } from '../../../shared/components/not-found/not-found';
-    import { CountryInformation } from './country-information/country-information';
+```bash
+ng g c country/pages/country-page/country-information --skip-tests --inline-style --selector=country-information-page
+```
 
-    @Component({
-      selector: 'app-country-page',
-      imports: [NotFound, CountryInformation],
-      templateUrl: './country-page.html',
-    })
-    export class CountryPage {
-      countryCode = inject(ActivatedRoute).snapshot.params['code'];
-      countryService = inject(CountryService);
-
-      countryResource = rxResource({
-        request: () => ({ code: this.countryCode }),
-        loader: ({ request }) => {
-          return this.countryService.searchCountryByAlphaCode(request.code);
-        },
-      });
-    }
-    ```
-
-=== "country-page.html"
-    ```html title="src/app/country/pages/country-page/country-page.html"
-    <!--  -->
-    @if (countryResource.error()) {
-    <app-not-found />
-    }
-
-    <!--  -->
-    @if (countryResource.isLoading()) {
-    <h1 class="text-3xl">Cargando...</h1>
-    }
-
-    <!--  -->
-    @if (countryResource.hasValue()) {
-    <country-information-page [country]="countryResource.value()!" />
-    }
-    ```
-
-### 5.4. Subcomponente Presentacional `CountryInformation`
-
-Recibe el país validado mediante `country = input.required<Country>()` y calcula `currentYear = computed(() => new Date().getFullYear())` (ya que las plantillas HTML de Angular no permiten instanciar clases con `new Date()` directamente).
+Recibe el país validado desde `CountryPage` mediante `country = input.required<Country>()` y muestra sus datos principales en la vista de detalle.
 
 Para la interfaz combinamos las tarjetas **`stats`** de DaisyUI (Población, Nombre, Sub Región y Bandera) con el componente interactivo **`diff aspect-[16/9]`**, que superpone la bandera nítida sobre una versión desenfocada (`blur brightness-75`) con un deslizador arrastrable (`diff-resizer`):
 
 === "country-information.ts"
-    ```typescript title="src/app/country/pages/country-page/country-information/country-information.ts" hl_lines="11 13-15"
-    import { Component, computed, input } from '@angular/core';
+    ```typescript title="src/app/country/pages/country-page/country-information/country-information.ts" hl_lines="10"
+    import { Component, input } from '@angular/core';
     import { Country } from '../../../interfaces/country.interface';
     import { DecimalPipe } from '@angular/common';
 
@@ -1092,15 +1107,11 @@ Para la interfaz combinamos las tarjetas **`stats`** de DaisyUI (Población, Nom
     })
     export class CountryInformation {
       country = input.required<Country>();
-
-      currentYear = computed(() => {
-        return new Date().getFullYear();
-      });
     }
     ```
 
 === "country-information.html"
-    ```html title="src/app/country/pages/country-page/country-information/country-information.html" hl_lines="8 35-46"
+    ```html title="src/app/country/pages/country-page/country-information/country-information.html" hl_lines="11 32-43"
     <section class="mx-10">
       <h1 class="text-3xl">{{ country().name }}</h1>
       <h2 class="text-xl font-thin">
@@ -1112,7 +1123,7 @@ Para la interfaz combinamos las tarjetas **`stats`** de DaisyUI (Población, Nom
       <div class="stat place-items-center">
         <div class="stat-title">Población</div>
         <div class="stat-value">{{ country().population | number }}</div>
-        <div class="stat-desc">Desde {{ currentYear() }}</div>
+        <div class="stat-desc">Capital: {{ country().capital }}</div>
       </div>
 
       <div class="stat place-items-center">
@@ -1149,6 +1160,55 @@ Para la interfaz combinamos las tarjetas **`stats`** de DaisyUI (Población, Nom
     </section>
     ```
 
+### 5.4. Página Orquestadora `CountryPage`
+
+Con `NotFound` (`5.2`) y `CountryInformation` (`5.3`) ya creados, implementamos `CountryPage`. Captura el segmento dinámico `:code` de la URL mediante `inject(ActivatedRoute).snapshot.params['code']`, consulta el país con `rxResource` y decide qué subcomponente mostrar en función del estado del recurso (`error()`, `isLoading()`, `hasValue()`). Este es el código completo de ambos archivos:
+
+=== "country-page.ts"
+    ```typescript title="src/app/country/pages/country-page/country-page.ts" hl_lines="14 17-22"
+    import { Component, inject } from '@angular/core';
+    import { rxResource } from '@angular/core/rxjs-interop';
+    import { ActivatedRoute } from '@angular/router';
+    import { CountryService } from '../../services/country.service';
+    import { NotFound } from '../../../shared/components/not-found/not-found';
+    import { CountryInformation } from './country-information/country-information';
+
+    @Component({
+      selector: 'app-country-page',
+      imports: [NotFound, CountryInformation],
+      templateUrl: './country-page.html',
+    })
+    export class CountryPage {
+      countryCode = inject(ActivatedRoute).snapshot.params['code'];
+      countryService = inject(CountryService);
+
+      countryResource = rxResource({
+        params: () => ({ code: this.countryCode }),
+        stream: ({ params }) => {
+          return this.countryService.searchCountryByAlphaCode(params.code);
+        },
+      });
+    }
+    ```
+
+=== "country-page.html"
+    ```html title="src/app/country/pages/country-page/country-page.html (Completo)"
+    <!-- Estado de error: código inexistente o fallo de red -->
+    @if (countryResource.error()) {
+      <app-not-found />
+    }
+
+    <!-- Estado de carga -->
+    @if (countryResource.isLoading()) {
+      <h1 class="text-3xl">Cargando...</h1>
+    }
+
+    <!-- Estado con datos válidos -->
+    @if (countryResource.hasValue()) {
+      <country-information-page [country]="countryResource.value()!" />
+    }
+    ```
+
 ---
 
 ## 💡 Evolución Angular 22: Resumen de Prácticas Modernas
@@ -1165,8 +1225,8 @@ Para la interfaz combinamos las tarjetas **`stats`** de DaisyUI (Población, Nom
       code = input.required<string>(); // Vinculado automáticamente desde /country/by/:code
 
       countryResource = rxResource({
-        request: () => ({ code: this.code() }),
-        loader: ({ request }) => this.countryService.searchCountryByAlphaCode(request.code),
+        params: () => ({ code: this.code() }),
+        stream: ({ params }) => this.countryService.searchCountryByAlphaCode(params.code),
       });
     }
     ```
