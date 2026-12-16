@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 590" role="img" aria-label="Flujo CRUD del Panel Administrativo de TesloShop con creación, edición y sincronización dual de caché">
+  <defs>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08" />
+    </filter>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb" />
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669" />
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed" />
+    </marker>
+  </defs>
+
+  <rect x="8" y="8" width="1124" height="574" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.8" />
+
+  <!-- Cabecera -->
+  <rect x="8" y="8" width="1124" height="52" rx="16" fill="#0f172a" />
+  <rect x="8" y="40" width="1124" height="20" fill="#0f172a" />
+  <text x="570" y="33" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="18" font-weight="800" fill="#f8fafc" text-anchor="middle">Panel Administrativo CRUD y Sincronización Dual de Caché en TesloShop</text>
+  <text x="570" y="51" font-family="Consolas, monospace" font-size="11.5" fill="#94a3b8" text-anchor="middle">ProductsAdminPage → ProductAdminPage (/new vs /:id) → ProductDetails (Reactive Form) → updateProductCache()</text>
+
+  <!-- 1. ProductsAdminPage -->
+  <rect x="30" y="82" width="290" height="176" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="30" y="82" width="290" height="28" rx="12" fill="#2563eb" />
+  <rect x="30" y="98" width="290" height="12" fill="#2563eb" />
+  <text x="175" y="101" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="800" fill="#ffffff" text-anchor="middle">1. ProductsAdminPage</text>
+  <text x="48" y="130" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#1e3a8a">• Selector de límite por página:</text>
+  <text x="58" y="148" font-family="Consolas, monospace" font-size="11" fill="#334155">productsPerPage = signal(10)</text>
+  <text x="58" y="166" font-family="Consolas, monospace" font-size="11" fill="#059669">offset: page * limit</text>
+  <text x="48" y="190" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#1e3a8a">• ProductTable (DaisyUI):</text>
+  <text x="58" y="208" font-family="Consolas, monospace" font-size="11" fill="#334155">Stock badge + CurrencyPipe</text>
+  <text x="48" y="234" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#7c3aed">Botón "+ Nuevo" → /admin/products/new</text>
+
+  <line x1="320" y1="170" x2="366" y2="170" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arrow-blue)" />
+
+  <!-- 2. ProductAdminPage (Bifurcación new vs :id) -->
+  <rect x="370" y="82" width="350" height="176" rx="12" fill="#ffffff" stroke="#7c3aed" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="370" y="82" width="350" height="28" rx="12" fill="#7c3aed" />
+  <rect x="370" y="98" width="350" height="12" fill="#7c3aed" />
+  <text x="545" y="101" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="800" fill="#ffffff" text-anchor="middle">2. ProductAdminPage (:id con toSignal)</text>
+  <text x="545" y="128" font-family="Consolas, monospace" font-size="11" fill="#0f172a" text-anchor="middle">productResource = rxResource(&#123; params, stream &#125;)</text>
+
+  <rect x="388" y="142" width="150" height="64" rx="8" fill="#ecfdf5" stroke="#10b981" />
+  <text x="463" y="162" font-family="Consolas, monospace" font-size="11.5" font-weight="800" fill="#065f46" text-anchor="middle">id === 'new'</text>
+  <text x="463" y="182" font-family="Consolas, monospace" font-size="10.5" fill="#047857" text-anchor="middle">of(emptyProduct)</text>
+  <text x="463" y="198" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10" fill="#065f46" text-anchor="middle">Sin llamada HTTP</text>
+
+  <rect x="552" y="142" width="150" height="64" rx="8" fill="#eff6ff" stroke="#3b82f6" />
+  <text x="627" y="162" font-family="Consolas, monospace" font-size="11.5" font-weight="800" fill="#1e3a8a" text-anchor="middle">id === UUID</text>
+  <text x="627" y="182" font-family="Consolas, monospace" font-size="10.5" fill="#1d4ed8" text-anchor="middle">GET /products/:id</text>
+  <text x="627" y="198" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10" fill="#1e3a8a" text-anchor="middle">Lee o llena productCache</text>
+
+  <text x="545" y="236" font-family="Consolas, monospace" font-size="10.5" fill="#b91c1c" text-anchor="middle">redirectEffect: si productResource.error() → router.navigate(['/admin/products'])</text>
+
+  <line x1="720" y1="170" x2="766" y2="170" stroke="#7c3aed" stroke-width="2.4" marker-end="url(#arrow-purple)" />
+
+  <!-- 3. ProductDetails (Reactive Form + FormErrorLabel) -->
+  <rect x="770" y="82" width="340" height="176" rx="12" fill="#ffffff" stroke="#dd0031" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="770" y="82" width="340" height="28" rx="12" fill="#dd0031" />
+  <rect x="770" y="98" width="340" height="12" fill="#dd0031" />
+  <text x="940" y="101" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="800" fill="#ffffff" text-anchor="middle">3. ProductDetails (Formulario Reactivo)</text>
+  <text x="788" y="130" font-family="Consolas, monospace" font-size="11" fill="#0f172a">• fb.group: title, slug, price, stock...</text>
+  <text x="788" y="150" font-family="Consolas, monospace" font-size="11" fill="#0f172a">• FormUtils.slugPattern + FormErrorLabel</text>
+  <text x="788" y="170" font-family="Consolas, monospace" font-size="11" fill="#0f172a">• setFormValue() convierte tags ↔ string</text>
+  <text x="788" y="190" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11" fill="#059669" font-weight="700">• onSizeClicked(): array inmutable</text>
+  <text x="788" y="210" font-family="Consolas, monospace" font-size="11" fill="#334155">• Botones género: patchValue(&#123; gender &#125;)</text>
+  <text x="788" y="236" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#be123c">onSubmit() → async firstValueFrom(...)</text>
+
+  <!-- Flecha hacia abajo: Paso 4 -->
+  <path d="M 940 258 L 940 296 L 570 296 L 570 318" stroke="#059669" stroke-width="2.4" fill="none" marker-end="url(#arrow-emerald)" />
+
+  <!-- 4. Persistencia CRUD + Sincronización Dual -->
+  <rect x="30" y="324" width="1080" height="236" rx="14" fill="#ffffff" stroke="#059669" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="30" y="324" width="1080" height="28" rx="14" fill="#059669" />
+  <rect x="30" y="340" width="1080" height="12" fill="#059669" />
+  <text x="570" y="343" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#ffffff" text-anchor="middle">4. Persistencia HTTP y Sincronización Inmediata de Caché (updateProductCache)</text>
+
+  <!-- POST vs PATCH -->
+  <rect x="54" y="370" width="490" height="72" rx="10" fill="#f0fdf4" stroke="#16a34a" />
+  <text x="299" y="392" font-family="Consolas, monospace" font-size="12" font-weight="800" fill="#166534" text-anchor="middle">Creación: id === 'new' → POST /api/products</text>
+  <text x="299" y="414" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#15803d" text-anchor="middle">createProduct() → recibe el UUID generado → updateProductCache(product)</text>
+  <text x="299" y="432" font-family="Consolas, monospace" font-size="11" fill="#166534" text-anchor="middle">router.navigate(['/admin/products', product.id]) + alerta wasSaved()</text>
+
+  <rect x="596" y="370" width="490" height="72" rx="10" fill="#eff6ff" stroke="#2563eb" />
+  <text x="841" y="392" font-family="Consolas, monospace" font-size="12" font-weight="800" fill="#1e40af" text-anchor="middle">Edición: id existente → PATCH /api/products/:id</text>
+  <text x="841" y="414" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#1d4ed8" text-anchor="middle">updateProduct() → tap(p =&gt; updateProductCache(p)) → alerta wasSaved() (3 s)</text>
+  <text x="841" y="432" font-family="Consolas, monospace" font-size="11" fill="#1e40af" text-anchor="middle">AuthInterceptor adjunta automáticamente Authorization: Bearer JWT</text>
+
+  <!-- Sincronización Dual -->
+  <rect x="54" y="458" width="1032" height="82" rx="10" fill="#0f172a" />
+  <text x="570" y="482" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#34d399" text-anchor="middle">Sincronización Dual en updateProductCache(product: Product)</text>
+  <text x="295" y="508" font-family="Consolas, monospace" font-size="11.5" fill="#f8fafc" text-anchor="middle">1) this.productCache.set(product.id, product);</text>
+  <text x="295" y="527" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11" fill="#94a3b8" text-anchor="middle">Actualiza el caché individual del detalle</text>
+  <text x="815" y="508" font-family="Consolas, monospace" font-size="11.5" fill="#f8fafc" text-anchor="middle">2) this.productsCache.forEach(resp =&gt; resp.products.map(...))</text>
+  <text x="815" y="527" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11" fill="#94a3b8" text-anchor="middle">Sustituye el producto en todas las páginas ya cacheadas sin volver a pedir HTTP</text>
+</svg>

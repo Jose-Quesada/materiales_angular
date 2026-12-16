@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 350" role="img" aria-label="Pipeline reactivo de los tres selectores anidados en CountryPage con RxJS y REST Countries v5">
+  <defs>
+    <marker id="arrow-pipe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2563eb" />
+    </marker>
+    <marker id="arrow-pink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#db2777" />
+    </marker>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.06" />
+    </filter>
+  </defs>
+
+  <rect x="2" y="2" width="916" height="346" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+
+  <!-- Paso 1: Selector Continente -->
+  <rect x="22" y="30" width="240" height="90" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="34" y="20" width="136" height="22" rx="11" fill="#1d4ed8" />
+  <text x="102" y="35" font-family="Segoe UI, system-ui, sans-serif" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">Selector 1: Continente</text>
+  <text x="142" y="64" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">region.valueChanges</text>
+  <text x="142" y="84" font-family="Segoe UI, system-ui, sans-serif" font-size="11" fill="#334155" text-anchor="middle">Ej.: el usuario elige "Europe"</text>
+  <text x="142" y="103" font-family="Consolas, monospace" font-size="10.5" fill="#1d4ed8" text-anchor="middle">tap() limpia país y fronteras</text>
+
+  <line x1="262" y1="75" x2="316" y2="75" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-pipe)" />
+
+  <!-- Operador switchMap región -->
+  <rect x="320" y="30" width="265" height="90" rx="10" fill="#fdf2f8" stroke="#db2777" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="332" y="20" width="150" height="22" rx="11" fill="#be185d" />
+  <text x="407" y="35" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">switchMap (v5 /region)</text>
+  <text x="452" y="64" font-family="Segoe UI, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#831843" text-anchor="middle">Cancela peticiones previas en vuelo</text>
+  <text x="452" y="84" font-family="Consolas, monospace" font-size="10.5" fill="#9d174d" text-anchor="middle">GET /region/Europe?limit=100</text>
+  <text x="452" y="103" font-family="Segoe UI, system-ui, sans-serif" font-size="10.5" fill="#475569" text-anchor="middle">Actualiza signal countriesByRegion()</text>
+
+  <line x1="585" y1="75" x2="638" y2="75" stroke="#db2777" stroke-width="2" marker-end="url(#arrow-pink)" />
+
+  <!-- Paso 2: Selector País -->
+  <rect x="642" y="30" width="254" height="90" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="654" y="20" width="120" height="22" rx="11" fill="#059669" />
+  <text x="714" y="35" font-family="Segoe UI, system-ui, sans-serif" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">Selector 2: País</text>
+  <text x="769" y="64" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#065f46" text-anchor="middle">country.valueChanges</text>
+  <text x="769" y="84" font-family="Segoe UI, system-ui, sans-serif" font-size="11" fill="#334155" text-anchor="middle">Ej.: elige España (cca3 = "ESP")</text>
+  <text x="769" y="103" font-family="Consolas, monospace" font-size="10.5" fill="#047857" text-anchor="middle">filter((v) =&gt; v!.length &gt; 0)</text>
+
+  <!-- Bajada al segundo flujo -->
+  <line x1="769" y1="120" x2="769" y2="178" stroke="#db2777" stroke-width="2" marker-end="url(#arrow-pink)" />
+
+  <!-- Paso 3: Fronteras + combineLatest -->
+  <rect x="22" y="182" width="240" height="96" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="34" y="172" width="142" height="22" rx="11" fill="#059669" />
+  <text x="105" y="187" font-family="Segoe UI, system-ui, sans-serif" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">Selector 3: Fronteras</text>
+  <text x="142" y="216" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#065f46" text-anchor="middle">borders() actualizado</text>
+  <text x="142" y="236" font-family="Segoe UI, system-ui, sans-serif" font-size="11" fill="#334155" text-anchor="middle">AND · FRA · GIB · PRT · MAR</text>
+  <text x="142" y="256" font-family="Segoe UI, system-ui, sans-serif" font-size="10.5" fill="#475569" text-anchor="middle">Lista lista para elegir sin esperas</text>
+
+  <line x1="320" y1="230" x2="266" y2="230" stroke="#db2777" stroke-width="2" marker-end="url(#arrow-pink)" />
+
+  <rect x="320" y="182" width="265" height="96" rx="10" fill="#fdf2f8" stroke="#db2777" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="332" y="172" width="168" height="22" rx="11" fill="#be185d" />
+  <text x="416" y="187" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">combineLatest([...])</text>
+  <text x="452" y="216" font-family="Segoe UI, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#831843" text-anchor="middle">Peticiones en paralelo por código</text>
+  <text x="452" y="236" font-family="Consolas, monospace" font-size="10.5" fill="#9d174d" text-anchor="middle">['AND','FRA','PRT'...] &rarr; Country[]</text>
+  <text x="452" y="256" font-family="Segoe UI, system-ui, sans-serif" font-size="10.5" fill="#475569" text-anchor="middle">Espera a que respondan todas a la vez</text>
+
+  <line x1="642" y1="230" x2="589" y2="230" stroke="#db2777" stroke-width="2" marker-end="url(#arrow-pink)" />
+
+  <rect x="642" y="182" width="254" height="96" rx="10" fill="#fdf2f8" stroke="#db2777" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="654" y="172" width="176" height="22" rx="11" fill="#be185d" />
+  <text x="742" y="187" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">switchMap (v5 /alpha_3)</text>
+  <text x="769" y="216" font-family="Consolas, monospace" font-size="10.5" font-weight="700" fill="#831843" text-anchor="middle">GET /codes.alpha_3/ESP</text>
+  <text x="769" y="236" font-family="Segoe UI, system-ui, sans-serif" font-size="11" fill="#334155" text-anchor="middle">Obtiene el array borders[]</text>
+  <text x="769" y="256" font-family="Segoe UI, system-ui, sans-serif" font-size="10.5" fill="#475569" text-anchor="middle">Encadena al siguiente switchMap</text>
+
+  <!-- Pie sobre limpieza de suscripciones -->
+  <rect x="22" y="294" width="874" height="36" rx="8" fill="#0f172a" />
+  <text x="459" y="317" font-family="Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#f8fafc" text-anchor="middle">Seguridad de memoria: todas las suscripciones se registran dentro de effect((onCleanup) =&gt; ...) y llaman a .unsubscribe() al salir de la ruta.</text>
+</svg>

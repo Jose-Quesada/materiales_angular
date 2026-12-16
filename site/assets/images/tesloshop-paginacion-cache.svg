@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 580" role="img" aria-label="Flujo reactivo de paginación por URL con PaginationService, rxResource, caché Map en ProductsService y linkedSignal">
+  <defs>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08" />
+    </filter>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669" />
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706" />
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+    </marker>
+  </defs>
+
+  <rect x="8" y="8" width="1124" height="564" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.8" />
+
+  <!-- Título -->
+  <rect x="8" y="8" width="1124" height="52" rx="16" fill="#0f172a" />
+  <rect x="8" y="40" width="1124" height="20" fill="#0f172a" />
+  <text x="570" y="33" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="18" font-weight="800" fill="#f8fafc" text-anchor="middle">Ciclo Reactivo de Paginación por Query Params y Caché en Memoria (Map)</text>
+  <text x="570" y="51" font-family="Consolas, monospace" font-size="11.5" fill="#94a3b8" text-anchor="middle">URL (?page=2) → toSignal(queryParamMap) → rxResource({ params, stream }) → Map.has(key) → linkedSignal</text>
+
+  <!-- Paso 1: URL Browser -->
+  <rect x="34" y="82" width="230" height="106" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="34" y="82" width="230" height="26" rx="12" fill="#2563eb" />
+  <rect x="34" y="96" width="230" height="12" fill="#2563eb" />
+  <text x="149" y="100" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="800" fill="#ffffff" text-anchor="middle">1. URL del Navegador</text>
+  <text x="149" y="128" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#1e40af" text-anchor="middle">/?page=2</text>
+  <text x="149" y="149" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11" fill="#475569" text-anchor="middle">RouterLink actualiza la query:</text>
+  <text x="149" y="167" font-family="Consolas, monospace" font-size="11" fill="#0f172a" text-anchor="middle">[queryParams]="&#123; page &#125;"</text>
+
+  <!-- Flecha 1 -> 2 -->
+  <line x1="264" y1="135" x2="310" y2="135" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arrow-blue)" />
+
+  <!-- Paso 2: PaginationService -->
+  <rect x="314" y="82" width="340" height="106" rx="12" fill="#ffffff" stroke="#0284c7" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="314" y="82" width="340" height="26" rx="12" fill="#0284c7" />
+  <rect x="314" y="96" width="340" height="12" fill="#0284c7" />
+  <text x="484" y="100" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="800" fill="#ffffff" text-anchor="middle">2. PaginationService (toSignal)</text>
+  <text x="484" y="128" font-family="Consolas, monospace" font-size="11" fill="#0f172a" text-anchor="middle">activatedRoute.queryParamMap</text>
+  <text x="484" y="148" font-family="Consolas, monospace" font-size="11" fill="#0369a1" text-anchor="middle">map(params =&gt; +params.get('page')! || 1)</text>
+  <text x="484" y="169" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11" fill="#475569" text-anchor="middle">Sanitiza NaN o ≤ 0 → currentPage() = 2</text>
+
+  <!-- Flecha 2 -> 3 -->
+  <line x1="654" y1="135" x2="700" y2="135" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arrow-blue)" />
+
+  <!-- Paso 3: rxResource en HomePage / GenderPage -->
+  <rect x="704" y="82" width="402" height="106" rx="12" fill="#ffffff" stroke="#dd0031" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="704" y="82" width="402" height="26" rx="12" fill="#dd0031" />
+  <rect x="704" y="96" width="402" height="12" fill="#dd0031" />
+  <text x="905" y="100" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="800" fill="#ffffff" text-anchor="middle">3. HomePage / GenderPage · rxResource</text>
+  <text x="905" y="128" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">params: () =&gt; (&#123; page: paginationService.currentPage() - 1 &#125;)</text>
+  <text x="905" y="148" font-family="Consolas, monospace" font-size="11" fill="#be123c" text-anchor="middle">stream: (&#123; params &#125;) =&gt; productsService.getProducts(&#123; offset: params.page * 9 &#125;)</text>
+  <text x="905" y="169" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11" fill="#475569" text-anchor="middle">Base 0 para la API NestJS: página 2 → offset = 9</text>
+
+  <!-- Flecha 3 -> ProductsService -->
+  <path d="M 905 188 L 905 224 L 570 224 L 570 246" stroke="#475569" stroke-width="2.2" fill="none" marker-end="url(#arrow-slate)" />
+
+  <!-- Bloque central: ProductsService Caché -->
+  <rect x="34" y="250" width="1072" height="196" rx="14" fill="#ffffff" stroke="#334155" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="34" y="250" width="1072" height="28" rx="14" fill="#1e293b" />
+  <rect x="34" y="266" width="1072" height="12" fill="#1e293b" />
+  <text x="570" y="269" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#f8fafc" text-anchor="middle">4. ProductsService · Caché de Doble Nivel (productsCache &amp; productCache)</text>
+
+  <!-- Clave compuesta -->
+  <rect x="350" y="290" width="440" height="34" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2" />
+  <text x="570" y="311" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">const key = `${limit}-${offset}-${gender}`;  // Ej: "9-9-men"</text>
+
+  <!-- Ramas HIT vs MISS -->
+  <path d="M 430 324 L 285 352" stroke="#059669" stroke-width="2.2" fill="none" marker-end="url(#arrow-green)" />
+  <path d="M 710 324 L 845 352" stroke="#d97706" stroke-width="2.2" fill="none" marker-end="url(#arrow-amber)" />
+
+  <!-- CACHE HIT -->
+  <rect x="64" y="354" width="460" height="76" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8" />
+  <text x="294" y="376" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#065f46" text-anchor="middle">CACHE HIT · productsCache.has(key) === true</text>
+  <text x="294" y="397" font-family="Consolas, monospace" font-size="11.5" fill="#047857" text-anchor="middle">return of(this.productsCache.get(key)!);</text>
+  <text x="294" y="417" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11" fill="#065f46" text-anchor="middle">0 peticiones de red · Renderizado instantáneo al volver atrás</text>
+
+  <!-- CACHE MISS -->
+  <rect x="616" y="354" width="460" height="76" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.8" />
+  <text x="846" y="376" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#92400e" text-anchor="middle">CACHE MISS · Primera visita a esa página</text>
+  <text x="846" y="397" font-family="Consolas, monospace" font-size="11.5" fill="#b45309" text-anchor="middle">http.get('/products', &#123; params &#125;).pipe(tap(r =&gt; productsCache.set(key, r)))</text>
+  <text x="846" y="417" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11" fill="#92400e" text-anchor="middle">Guarda la respuesta en el Map antes de entregarla a la vista</text>
+
+  <!-- Bloque inferior: Componente Pagination con linkedSignal -->
+  <rect x="34" y="472" width="1072" height="80" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8" filter="url(#shadow)" />
+  <text x="570" y="496" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="13" font-weight="800" fill="#5b21b6" text-anchor="middle">5. Componente &lt;app-pagination [pages]="productsResource.value()?.pages ?? 0" [currentPage]="paginationService.currentPage()" /&gt;</text>
+  <text x="570" y="518" font-family="Consolas, monospace" font-size="11.5" fill="#4c1d95" text-anchor="middle">activePage = linkedSignal(this.currentPage);   // Sincronizado con URL + modificable localmente al hacer clic</text>
+  <text x="570" y="538" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#6d28d9" text-anchor="middle">Si el usuario cambia ?page= en la barra o pulsa Atrás/Adelante, linkedSignal se resetea automáticamente al nuevo currentPage()</text>
+</svg>

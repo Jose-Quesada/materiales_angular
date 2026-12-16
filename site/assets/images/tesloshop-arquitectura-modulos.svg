@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 600" role="img" aria-label="Arquitectura modular de TesloShop con TypeScript Path Aliases y Backend NestJS en Docker">
+  <defs>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08" />
+    </filter>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb" />
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669" />
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed" />
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+    </marker>
+  </defs>
+
+  <!-- Lienzo principal -->
+  <rect x="8" y="8" width="1124" height="584" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.8" />
+
+  <!-- Cabecera superior -->
+  <rect x="8" y="8" width="1124" height="54" rx="16" fill="#0f172a" />
+  <rect x="8" y="42" width="1124" height="20" fill="#0f172a" />
+  <text x="570" y="34" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="18" font-weight="800" fill="#f8fafc" text-anchor="middle">TesloShop · Arquitectura Modular, Path Aliases y Backend NestJS</text>
+  <text x="570" y="53" font-family="Consolas, monospace" font-size="11.5" fill="#94a3b8" text-anchor="middle">Angular 22 Standalone + Zoneless · Tailwind CSS v4 + DaisyUI v5 · RxJS / rxResource</text>
+
+  <!-- Capa 1: App Shell + app.routes.ts -->
+  <rect x="290" y="82" width="560" height="84" rx="12" fill="#ffffff" stroke="#dd0031" stroke-width="2" filter="url(#shadow)" />
+  <rect x="290" y="82" width="560" height="28" rx="12" fill="#dd0031" />
+  <rect x="290" y="98" width="560" height="12" fill="#dd0031" />
+  <text x="570" y="101" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#ffffff" text-anchor="middle">APP SHELL &amp; ENRUTADOR PRINCIPAL (app.ts · app.routes.ts · app.config.ts)</text>
+  <text x="570" y="131" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">provideBrowserGlobalErrorListeners() · provideRouter(routes) · provideHttpClient(withFetch())</text>
+  <text x="570" y="152" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#475569" text-anchor="middle">Carga perezosa mediante loadChildren para aislar rutas públicas, autenticación y administración</text>
+
+  <!-- Conectores App Shell -> 3 ramas de rutas -->
+  <path d="M 380 166 L 195 212" stroke="#2563eb" stroke-width="2.2" fill="none" marker-end="url(#arrow-blue)" />
+  <path d="M 570 166 L 570 212" stroke="#7c3aed" stroke-width="2.2" fill="none" marker-end="url(#arrow-purple)" />
+  <path d="M 760 166 L 945 212" stroke="#059669" stroke-width="2.2" fill="none" marker-end="url(#arrow-emerald)" />
+
+  <!-- Tarjeta 1: @store-front/* -->
+  <rect x="34" y="216" width="322" height="176" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="34" y="216" width="322" height="30" rx="12" fill="#2563eb" />
+  <rect x="34" y="234" width="322" height="12" fill="#2563eb" />
+  <text x="195" y="236" font-family="Consolas, monospace" font-size="13" font-weight="800" fill="#ffffff" text-anchor="middle">@store-front/* · path: ''</text>
+  <text x="52" y="268" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="700" fill="#1e3a8a">Tienda Pública (StoreFrontLayout)</text>
+  <text x="52" y="290" font-family="Consolas, monospace" font-size="11.5" fill="#334155">• FrontNavbar (menú + auth + admin)</text>
+  <text x="52" y="310" font-family="Consolas, monospace" font-size="11.5" fill="#334155">• HomePage (/)</text>
+  <text x="52" y="330" font-family="Consolas, monospace" font-size="11.5" fill="#334155">• GenderPage (/gender/:gender)</text>
+  <text x="52" y="350" font-family="Consolas, monospace" font-size="11.5" fill="#334155">• ProductPage (/product/:idSlug)</text>
+  <text x="52" y="370" font-family="Consolas, monospace" font-size="11.5" fill="#334155">• NotFoundPage (**)</text>
+
+  <!-- Tarjeta 2: @auth/* -->
+  <rect x="409" y="216" width="322" height="176" rx="12" fill="#ffffff" stroke="#7c3aed" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="409" y="216" width="322" height="30" rx="12" fill="#7c3aed" />
+  <rect x="409" y="234" width="322" height="12" fill="#7c3aed" />
+  <text x="570" y="236" font-family="Consolas, monospace" font-size="13" font-weight="800" fill="#ffffff" text-anchor="middle">@auth/* · path: 'auth'</text>
+  <text x="427" y="268" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="700" fill="#5b21b6">Autenticación y Sesión (AuthLayout)</text>
+  <text x="427" y="290" font-family="Consolas, monospace" font-size="11.5" fill="#334155">• LoginPage (/auth/login)</text>
+  <text x="427" y="310" font-family="Consolas, monospace" font-size="11.5" fill="#334155">• RegisterPage (/auth/register)</text>
+  <text x="427" y="330" font-family="Consolas, monospace" font-size="11.5" fill="#334155">• AuthService (JWT + localStorage)</text>
+  <text x="427" y="350" font-family="Consolas, monospace" font-size="11.5" fill="#334155">• authInterceptor (Bearer Token)</text>
+  <text x="427" y="370" font-family="Consolas, monospace" font-size="11.5" fill="#334155">• NotAuthenticatedGuard (CanMatchFn)</text>
+
+  <!-- Tarjeta 3: @dashboard/* -->
+  <rect x="784" y="216" width="322" height="176" rx="12" fill="#ffffff" stroke="#059669" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="784" y="216" width="322" height="30" rx="12" fill="#059669" />
+  <rect x="784" y="234" width="322" height="12" fill="#059669" />
+  <text x="945" y="236" font-family="Consolas, monospace" font-size="13" font-weight="800" fill="#ffffff" text-anchor="middle">@dashboard/* · path: 'admin'</text>
+  <text x="802" y="268" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="700" fill="#065f46">Panel Administrativo (IsAdminGuard)</text>
+  <text x="802" y="290" font-family="Consolas, monospace" font-size="11.5" fill="#334155">• AdminDashboardLayout</text>
+  <text x="802" y="310" font-family="Consolas, monospace" font-size="11.5" fill="#334155">• ProductsAdminPage (/admin/products)</text>
+  <text x="802" y="330" font-family="Consolas, monospace" font-size="11.5" fill="#334155">• ProductAdminPage (/admin/products/:id)</text>
+  <text x="802" y="350" font-family="Consolas, monospace" font-size="11.5" fill="#334155">• ProductDetails (Reactive Form)</text>
+  <text x="802" y="370" font-family="Consolas, monospace" font-size="11.5" fill="#334155">• Subida múltiple de archivos</text>
+
+  <!-- Capa 2: Módulos transversales compartidos -->
+  <rect x="34" y="416" width="340" height="74" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.6" filter="url(#shadow)" />
+  <text x="204" y="438" font-family="Consolas, monospace" font-size="12.5" font-weight="800" fill="#92400e" text-anchor="middle">@products/*</text>
+  <text x="204" y="458" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#78350f" text-anchor="middle">ProductsService (caché Map) · ProductImagePipe</text>
+  <text x="204" y="476" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#78350f" text-anchor="middle">ProductCard · ProductCarousel (Swiper) · ProductTable</text>
+
+  <rect x="400" y="416" width="340" height="74" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6" filter="url(#shadow)" />
+  <text x="570" y="438" font-family="Consolas, monospace" font-size="12.5" font-weight="800" fill="#075985" text-anchor="middle">@shared/* &amp; @utils/*</text>
+  <text x="570" y="458" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#0c4a6e" text-anchor="middle">Pagination (linkedSignal) · PaginationService</text>
+  <text x="570" y="476" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#0c4a6e" text-anchor="middle">FormErrorLabel · FormUtils · authInterceptor</text>
+
+  <!-- Backend API -->
+  <rect x="766" y="416" width="340" height="74" rx="10" fill="#f1f5f9" stroke="#334155" stroke-width="1.8" filter="url(#shadow)" />
+  <text x="936" y="438" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#0f172a" text-anchor="middle">Backend NestJS + PostgreSQL (Docker)</text>
+  <text x="936" y="458" font-family="Consolas, monospace" font-size="11" fill="#334155" text-anchor="middle">http://localhost:3000/api</text>
+  <text x="936" y="476" font-family="Consolas, monospace" font-size="10.5" fill="#475569" text-anchor="middle">/products · /auth/* · /files/product · /seed</text>
+
+  <!-- Barra inferior explicativa Path Aliases -->
+  <rect x="34" y="510" width="1072" height="62" rx="10" fill="#0f172a" />
+  <text x="570" y="534" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="700" fill="#38bdf8" text-anchor="middle">tsconfig.json → "paths": evita rutas frágiles como ../../../../../products/services/products.service</text>
+  <text x="570" y="555" font-family="Consolas, monospace" font-size="11.5" fill="#e2e8f0" text-anchor="middle">import &#123; ProductsService &#125; from '@products/services/products.service';   |   import &#123; AuthService &#125; from '@auth/services/auth.service';</text>
+</svg>

@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 590" role="img" aria-label="Flujo de autenticación JWT, AuthService con Signals, authInterceptor y Guards CanMatchFn en TesloShop">
+  <defs>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08" />
+    </filter>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed" />
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669" />
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626" />
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb" />
+    </marker>
+  </defs>
+
+  <rect x="8" y="8" width="1124" height="574" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.8" />
+
+  <!-- Cabecera -->
+  <rect x="8" y="8" width="1124" height="52" rx="16" fill="#0f172a" />
+  <rect x="8" y="40" width="1124" height="20" fill="#0f172a" />
+  <text x="570" y="33" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="18" font-weight="800" fill="#f8fafc" text-anchor="middle">Seguridad Full-Stack en TesloShop: JWT + AuthService + Interceptores + Guards</text>
+  <text x="570" y="51" font-family="Consolas, monospace" font-size="11.5" fill="#94a3b8" text-anchor="middle">Signals de estado · localStorage · checkStatusResource · authInterceptor · CanMatchFn</text>
+
+  <!-- ZONA 1: Login / Register -> AuthService -->
+  <rect x="30" y="80" width="520" height="262" rx="12" fill="#ffffff" stroke="#7c3aed" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="30" y="80" width="520" height="28" rx="12" fill="#7c3aed" />
+  <rect x="30" y="96" width="520" height="12" fill="#7c3aed" />
+  <text x="290" y="99" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#ffffff" text-anchor="middle">1. AuthService · Máquina de Estados Reactiva y JWT</text>
+
+  <!-- Login / Register cajita -->
+  <rect x="48" y="122" width="210" height="72" rx="8" fill="#f5f3ff" stroke="#a78bfa" />
+  <text x="153" y="142" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="700" fill="#5b21b6" text-anchor="middle">LoginPage / RegisterPage</text>
+  <text x="153" y="162" font-family="Consolas, monospace" font-size="11" fill="#4c1d95" text-anchor="middle">POST /auth/login</text>
+  <text x="153" y="180" font-family="Consolas, monospace" font-size="11" fill="#4c1d95" text-anchor="middle">POST /auth/register</text>
+
+  <line x1="258" y1="158" x2="294" y2="158" stroke="#7c3aed" stroke-width="2" marker-end="url(#arrow-purple)" />
+
+  <!-- handleAuthSuccess -->
+  <rect x="298" y="122" width="234" height="72" rx="8" fill="#ecfdf5" stroke="#10b981" />
+  <text x="415" y="142" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#065f46" text-anchor="middle">handleAuthSuccess(&#123; user, token &#125;)</text>
+  <text x="415" y="162" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11" fill="#047857" text-anchor="middle">• _authStatus.set('authenticated')</text>
+  <text x="415" y="180" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11" fill="#047857" text-anchor="middle">• localStorage.setItem('token', token)</text>
+
+  <!-- 3 Estados -->
+  <text x="50" y="218" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#334155">Estados de AuthStatus (computed):</text>
+  <rect x="48" y="228" width="150" height="32" rx="6" fill="#fef3c7" stroke="#f59e0b" />
+  <text x="123" y="248" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#92400e" text-anchor="middle">'checking'</text>
+
+  <rect x="215" y="228" width="150" height="32" rx="6" fill="#d1fae5" stroke="#10b981" />
+  <text x="290" y="248" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#065f46" text-anchor="middle">'authenticated'</text>
+
+  <rect x="382" y="228" width="150" height="32" rx="6" fill="#fee2e2" stroke="#ef4444" />
+  <text x="457" y="248" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#991b1b" text-anchor="middle">'not-authenticated'</text>
+
+  <!-- checkStatusResource -->
+  <rect x="48" y="274" width="484" height="52" rx="8" fill="#f1f5f9" stroke="#cbd5e1" />
+  <text x="290" y="295" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">checkStatusResource = rxResource(&#123; stream: () =&gt; this.checkStatus() &#125;)</text>
+  <text x="290" y="314" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11" fill="#475569" text-anchor="middle">Al arrancar la app, valida el JWT guardado con GET /auth/check-status y renueva la sesión</text>
+
+  <!-- ZONA 2: authInterceptor -->
+  <rect x="590" y="80" width="520" height="262" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="590" y="80" width="520" height="28" rx="12" fill="#2563eb" />
+  <rect x="590" y="96" width="520" height="12" fill="#2563eb" />
+  <text x="850" y="99" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#ffffff" text-anchor="middle">2. authInterceptor (HttpInterceptorFn · Inmutabilidad)</text>
+
+  <rect x="610" y="126" width="150" height="68" rx="8" fill="#eff6ff" stroke="#60a5fa" />
+  <text x="685" y="150" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">Petición HTTP</text>
+  <text x="685" y="168" font-family="Consolas, monospace" font-size="10.5" fill="#1d4ed8" text-anchor="middle">HttpRequest (inmutable)</text>
+  <text x="685" y="184" font-family="Consolas, monospace" font-size="10.5" fill="#334155" text-anchor="middle">PATCH /products/...</text>
+
+  <line x1="760" y1="160" x2="796" y2="160" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)" />
+
+  <rect x="800" y="122" width="290" height="76" rx="8" fill="#0f172a" />
+  <text x="945" y="142" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#38bdf8" text-anchor="middle">const token = inject(AuthService).token();</text>
+  <text x="945" y="162" font-family="Consolas, monospace" font-size="10.5" fill="#e2e8f0" text-anchor="middle">req.clone(&#123; headers: req.headers.append(</text>
+  <text x="945" y="180" font-family="Consolas, monospace" font-size="10.5" fill="#a7f3d0" text-anchor="middle">'Authorization', `Bearer ${token}`) &#125;)</text>
+
+  <rect x="610" y="214" width="480" height="112" rx="8" fill="#f8fafc" stroke="#cbd5e1" />
+  <text x="850" y="236" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">Registro centralizado en app.config.ts</text>
+  <text x="850" y="258" font-family="Consolas, monospace" font-size="11.5" fill="#1e40af" text-anchor="middle">provideHttpClient(withFetch(), withInterceptors([authInterceptor]))</text>
+  <text x="850" y="282" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11" fill="#475569" text-anchor="middle">• Ningún servicio tiene que añadir cabeceras Bearer manualmente.</text>
+  <text x="850" y="302" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11" fill="#475569" text-anchor="middle">• Mejora Angular 22: solo clonar si token() existe (evita enviar "Bearer null").</text>
+
+  <!-- ZONA 3: Route Guards (CanMatchFn) -->
+  <rect x="30" y="366" width="1080" height="196" rx="12" fill="#ffffff" stroke="#059669" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="30" y="366" width="1080" height="28" rx="12" fill="#059669" />
+  <rect x="30" y="382" width="1080" height="12" fill="#059669" />
+  <text x="570" y="385" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#ffffff" text-anchor="middle">3. Protección de Rutas con Guards Funcionales (CanMatchFn) — Impiden incluso descargar el chunk lazy</text>
+
+  <!-- Guard 1: NotAuthenticatedGuard -->
+  <rect x="52" y="410" width="495" height="134" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.6" />
+  <text x="299" y="432" font-family="Consolas, monospace" font-size="12.5" font-weight="800" fill="#92400e" text-anchor="middle">NotAuthenticatedGuard · canMatch en path: 'auth'</text>
+  <text x="72" y="456" font-family="Consolas, monospace" font-size="11" fill="#334155">const isAuthenticated = await firstValueFrom(authService.checkStatus());</text>
+  <text x="72" y="478" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#065f46">• Si isAuthenticated === false → return true (permite ver Login/Register)</text>
+  <text x="72" y="500" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#b91c1c">• Si isAuthenticated === true  → router.navigateByUrl('/'); return false</text>
+  <text x="72" y="524" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11" fill="#78350f">Evita que un usuario ya logueado acceda de nuevo a /auth/login</text>
+
+  <!-- Guard 2: IsAdminGuard -->
+  <rect x="593" y="410" width="495" height="134" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.6" />
+  <text x="840" y="432" font-family="Consolas, monospace" font-size="12.5" font-weight="800" fill="#065f46" text-anchor="middle">IsAdminGuard · canMatch en path: 'admin'</text>
+  <text x="613" y="456" font-family="Consolas, monospace" font-size="11" fill="#334155">await firstValueFrom(authService.checkStatus());</text>
+  <text x="613" y="478" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#047857">return authService.isAdmin(); // roles.includes('admin')</text>
+  <text x="613" y="500" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#b91c1c">• Si NO es admin → CanMatch bloquea /admin (redirige a NotFound)</text>
+  <text x="613" y="524" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11" fill="#065f46">Espera la resolución real de checkStatus antes de decidir el acceso</text>
+</svg>

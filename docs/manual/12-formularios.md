@@ -1,7 +1,7 @@
 # Formularios en Angular
 
 <div class="badges">
-  <span class="badge badge-angular">Angular 19 - 22</span>
+  <span class="badge badge-angular">Angular 22</span>
   <span class="badge badge-signals">Stable Signal Forms</span>
   <span class="badge badge-pro">Reactive Forms</span>
 </div>
@@ -19,7 +19,7 @@ Al finalizar este capítulo, el alumnado será capaz de:
 
 ## Resultados de aprendizaje
 
-1. Construye formularios reactivos completos con validaciones y manejo de errores.
+1. Construye formularios reactivos completos con validaciones y gestión de errores.
 2. Crea validadores personalizados adaptados a necesidades específicas del negocio (DNI, IBAN, etc.).
 3. Implementa formularios dinámicos con `FormArray` para casos de uso reales.
 4. Aplica buenas prácticas de UX en formularios (estados de carga, deshabilitar botones, mensajes de error).
@@ -86,7 +86,7 @@ import { FormsModule } from '@angular/forms';
     </form>
   `
 })
-export class ContactoComponent {
+export class Contacto {
   datos = { nombre: '', email: '' };
 
   enviar(formulario: any): void {
@@ -260,7 +260,7 @@ import { ReactiveFormsModule } from '@angular/forms';
   imports: [ReactiveFormsModule],
   template: `...`
 })
-export class RegistroComponent { }
+export class Registro { }
 ```
 
 #### FormControl
@@ -436,7 +436,7 @@ Podemos añadir validadores que comparen múltiples campos del formulario:
 import { AbstractControl, ValidationErrors, ValidatorFn } from '@angular/forms';
 
 // Validador de grupo: verifica que dos contraseñas coincidan
-function contrasenasCoinciden: ValidatorFn = (group: AbstractControl): ValidationErrors | null => {
+const contrasenasCoinciden: ValidatorFn = (group: AbstractControl): ValidationErrors | null => {
   const password = group.get('password')?.value;
   const confirmar = group.get('confirmarPassword')?.value;
   return password === confirmar ? null : { coinciden: true };
@@ -482,7 +482,7 @@ telefonos.clear();               // Eliminar todos los controles (Angular 14+)
 ```typescript
 @Component({
   selector: 'app-pedido',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, CurrencyPipe],
   template: `
     <h1>Nuevo Pedido</h1>
     <form [formGroup]="formulario" (ngSubmit)="enviar()">
@@ -490,8 +490,8 @@ telefonos.clear();               // Eliminar todos los controles (Angular 14+)
 
       <h2>Líneas de pedido</h2>
 
-      <!-- Iteramos sobre el FormArray usando @for de Angular 17+ -->
-      @for (linea of lineas.controls; track i; let i = $index) {
+      <!-- Iteramos sobre el FormArray usando @for -->
+      @for (linea of lineas.controls; track $index; let i = $index) {
         <div [formGroupName]="i" class="linea-pedido">
           <input formControlName="producto" placeholder="Producto" />
           <input formControlName="cantidad" type="number" placeholder="Cantidad" min="1" />
@@ -500,14 +500,14 @@ telefonos.clear();               // Eliminar todos los controles (Angular 14+)
         </div>
       }
 
-      <button type="button" (click)="agregarLinea()">+ Añadir línea</button>
+      <button type="button" (click)="anadirLinea()">+ Añadir línea</button>
       <button type="submit" [disabled]="formulario.invalid">Enviar pedido</button>
 
       <h3>Total: {{ calcularTotal() | currency:'EUR' }}</h3>
     </form>
   `
 })
-export class PedidoComponent {
+export class Pedido {
   private fb = inject(FormBuilder);
 
   formulario = this.fb.group({
@@ -528,7 +528,7 @@ export class PedidoComponent {
     });
   }
 
-  agregarLinea(): void {
+  anadirLinea(): void {
     this.lineas.push(this.crearLinea());
   }
 
@@ -563,7 +563,7 @@ import { Component, inject } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
 
 @Component({...})
-export class RegistroComponent {
+export class Registro {
   private fb = inject(FormBuilder);
 
   // Con FormBuilder: más limpio y legible
@@ -594,7 +594,7 @@ export class RegistroComponent {
 **Uso de fb.control():**
 
 ```typescript
-// Formula corta con FormBuilder
+// Fórmula corta con FormBuilder
 this.fb.control('valor inicial', { validators: Validators.required });
 
 // Equivalente con new FormControl
@@ -756,8 +756,7 @@ Los validadores asíncronos se utilizan cuando la validación requiere una llama
 
 ```typescript
 import { AbstractControl, AsyncValidatorFn, ValidationErrors } from '@angular/forms';
-import { Observable, of } from 'rxjs';
-import { debounceTime, map, catchError, switchMap } from 'rxjs/operators';
+import { Observable, of, debounceTime, map, catchError, switchMap } from 'rxjs';
 
 export function emailUnico(usuarioService: UsuarioService): AsyncValidatorFn {
   return (control: AbstractControl): Observable<ValidationErrors | null> => {
@@ -820,7 +819,7 @@ export function obtenerMensajeError(errores: ValidationErrors | null): string {
 
 ```typescript
 // En el componente
-export class RegistroComponent {
+export class Registro {
   formulario = this.fb.group({
     email: ['', [Validators.required, Validators.email]]
   });
@@ -898,7 +897,7 @@ export function algunoRequerido(campo1: string, campo2: string): ValidatorFn {
       return null;
     }
 
-    return { algunoRequerido: `Debe rellenar al menos ${campo1} o ${campo2}.` };
+    return { algunoRequerido: `Debes rellenar al menos ${campo1} o ${campo2}.` };
   };
 }
 ```
@@ -934,7 +933,7 @@ El patrón recomendado para el envío de formularios es:
     }
   `,
 })
-export class RegistroComponent {
+export class Registro {
   private fb = inject(FormBuilder);
   private usuarioService = inject(UsuarioService);
 
@@ -1012,11 +1011,11 @@ En **Angular 22**, la API de **Signal Forms** se gradúa oficialmente a **ESTABL
 
 #### Arquitectura y Funcionamiento
 
-A diferencia de Reactive Forms (que requiere instanciar clases `FormGroup`, `FormControl` y coordinar flujos asíncronos), Signal Forms vincula directamente un modelo de estado basado en Signals con los controles del DOM mediante la directiva **`[field]`** y la función auxiliar **`form()`**:
+A diferencia de Reactive Forms (que requiere instanciar clases `FormGroup`, `FormControl` y coordinar flujos asíncronos), Signal Forms vincula directamente un modelo de estado basado en Signals con los controles del DOM mediante la directiva **`[formField]`** (`FormField`) y la función **`form(modelo, (schemaPath) => ...)`**:
 
 ```typescript
 import { Component, signal } from '@angular/core';
-import { form, Field } from '@angular/forms/signals';
+import { email, form, FormField, required } from '@angular/forms/signals';
 
 interface Credenciales {
   email: string;
@@ -1025,35 +1024,43 @@ interface Credenciales {
 
 @Component({
   selector: 'app-login-signal-form',
-  imports: [Field], // Directiva para conectar campos
+  imports: [FormField], // Directiva para conectar campos
   template: `
-    <form (submit)="iniciarSesion()">
+    <form (submit)="iniciarSesion($event)">
       <div>
         <label>Correo Electrónico:</label>
-        <input [field]="loginForm.email" placeholder="tu@email.com" />
+        <input [formField]="loginForm.email" placeholder="tu@email.com" />
       </div>
 
       <div>
         <label>Contraseña:</label>
-        <input type="password" [field]="loginForm.clave" />
+        <input type="password" [formField]="loginForm.clave" />
       </div>
 
       <button type="submit">Acceder</button>
     </form>
   `
 })
-export class LoginSignalFormComponent {
-  // 1. Modelo de datos como Signal
+export class LoginSignalForm {
+  // 1. Modelo de datos como Signal (sin null ni undefined)
   credenciales = signal<Credenciales>({ email: '', clave: '' });
 
-  // 2. Creación del formulario tipado
-  loginForm = form(this.credenciales);
+  // 2. Creación del formulario tipado + esquema de validaciones
+  loginForm = form(this.credenciales, (schemaPath) => {
+    required(schemaPath.email);
+    email(schemaPath.email);
+    required(schemaPath.clave);
+  });
 
-  iniciarSesion(): void {
-    console.log('Datos enviados:', this.loginForm.value());
+  iniciarSesion(event: Event): void {
+    event.preventDefault();
+    console.log('Datos enviados:', this.credenciales());
   }
 }
 ```
+
+!!! note "Evolución de nomenclatura (`[field]` → `[formField]`)"
+    En las primeras versiones preliminares (*developer preview*) de Angular 21, la directiva se llamaba `Field` (`[field]="..."`). En la versión estabilizada hacia Angular 21.1+ y Angular 22 pasó a denominarse **`FormField`** (`[formField]="..."`).
 
 #### Ventajas Clave de Signal Forms en Producción
 
@@ -1067,8 +1074,8 @@ export class LoginSignalFormComponent {
 | Dimensión | Reactive Forms (`ReactiveFormsModule`) | Signal Forms (`@angular/forms/signals`) |
 | :--- | :--- | :--- |
 | **Madurez** | Estándar consolidado de la industria | **Estable y recomendado en Angular 22** |
-| **Paradigma** | Reactividad asíncrona basada en RxJS (`Observable`) | **Reactividad fina y sincrónica (Signals)** |
-| **Enlace en Template** | `formControlName="nombre"` / `[formGroup]` | **`[field]="formulario.nombre"`** |
+| **Paradigma** | Reactividad asíncrona basada en RxJS (`Observable`) | **Reactividad fina y síncrona (Signals)** |
+| **Enlace en Template** | `formControlName="nombre"` / `[formGroup]` | **`[formField]="formulario.nombre"`** |
 | **Componentes Custom** | Requiere implementar `ControlValueAccessor` (muy verboso) | **Enlace directo mediante `model()` o Signals** |
 | **Validación** | Arrays de validadores imperativos (`Validators.required`) | **Validadores declarativos y esquemas reactivos** |
 | **Curva de Aprendizaje** | Media-alta (requiere dominar operadores de RxJS) | **Baja-media (muy intuitivo si conoces Signals)** |
@@ -1083,11 +1090,10 @@ export class LoginSignalFormComponent {
 
 ### Ejemplo 1: Formulario de registro completo con Reactive Forms
 
-=== "registro.component.ts"
-    ```typescript title="registro.component.ts"
+=== "registro.ts"
+    ```typescript title="registro.ts"
     import { Component, inject, signal } from '@angular/core';
     import { FormBuilder, Validators, ReactiveFormsModule, AbstractControl, ValidationErrors, ValidatorFn } from '@angular/forms';
-    import { CommonModule } from '@angular/common';
 
     // Validador de contraseña segura
     function passwordSegura(): ValidatorFn {
@@ -1116,11 +1122,11 @@ export class LoginSignalFormComponent {
 
     @Component({
       selector: 'app-registro',
-      imports: [ReactiveFormsModule, CommonModule],
-      templateUrl: './registro.component.html',
-      styleUrl: './registro.component.css'
+      imports: [ReactiveFormsModule],
+      templateUrl: './registro.html',
+      styleUrl: './registro.css'
     })
-    export class RegistroComponent {
+    export class Registro {
       private fb = inject(FormBuilder);
 
       formulario = this.fb.group({
@@ -1162,8 +1168,8 @@ export class LoginSignalFormComponent {
     }
     ```
 
-=== "registro.component.html"
-    ```html title="registro.component.html"
+=== "registro.html"
+    ```html title="registro.html"
     <form [formGroup]="formulario" (ngSubmit)="enviar()" class="formulario-registro">
       <!-- Nombre -->
       <div class="campo">
@@ -1236,8 +1242,8 @@ export class LoginSignalFormComponent {
     </form>
     ```
 
-=== "registro.component.css"
-    ```css title="registro.component.css"
+=== "registro.css"
+    ```css title="registro.css"
     .formulario-registro {
       max-width: 480px;
       margin: 1.5rem auto;
@@ -1320,18 +1326,17 @@ export class LoginSignalFormComponent {
 ### Ejemplo 2: Formulario dinámico con FormArray (añadir/eliminar direcciones)
 
 ```typescript
-// direcciones.component.ts
+// direcciones.ts
 import { Component, inject } from '@angular/core';
 import { FormBuilder, Validators, ReactiveFormsModule, FormArray, FormGroup } from '@angular/forms';
-import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-direcciones',
-  imports: [ReactiveFormsModule, CommonModule],
+  imports: [ReactiveFormsModule],
   template: `
     <h1>Mis Direcciones</h1>
     <form [formGroup]="formulario" (ngSubmit)="guardar()">
-      @for (direccion of direcciones.controls; track i; let i = $index) {
+      @for (direccion of direcciones.controls; track $index; let i = $index) {
         <fieldset [formGroupName]="i" class="direccion">
           <legend>Dirección {{ i + 1 }}</legend>
 
@@ -1350,12 +1355,12 @@ import { CommonModule } from '@angular/common';
         </fieldset>
       }
 
-      <button type="button" (click)="agregarDireccion()">+ Añadir dirección</button>
+      <button type="button" (click)="anadirDireccion()">+ Añadir dirección</button>
       <button type="submit" [disabled]="formulario.invalid">Guardar direcciones</button>
     </form>
   `
 })
-export class DireccionesComponent {
+export class Direcciones {
   private fb = inject(FormBuilder);
 
   formulario = this.fb.group({
@@ -1375,7 +1380,7 @@ export class DireccionesComponent {
     });
   }
 
-  agregarDireccion(): void {
+  anadirDireccion(): void {
     this.direcciones.push(this.crearDireccion());
   }
 
@@ -1446,8 +1451,8 @@ this.fb.group({
 
 ```typescript
 // Implementación moderna de formulario reactivo con Signal Forms
-import { Component, signal, computed } from '@angular/core';
-import { form, Field } from '@angular/forms/signals';
+import { Component, signal } from '@angular/core';
+import { email, form, FormField, minLength, required, submit } from '@angular/forms/signals';
 
 interface ContactoModel {
   nombre: string;
@@ -1457,39 +1462,39 @@ interface ContactoModel {
 
 @Component({
   selector: 'app-contacto-signal',
-  imports: [Field],
+  imports: [FormField],
   template: `
     <h1>Contacto (Signal Forms · Angular 22)</h1>
     
     <form (submit)="enviar($event)">
       <div>
         <label>Nombre:</label>
-        <input [field]="contactoForm.nombre" placeholder="Tu nombre" />
-        @if (contactoForm.nombre.touched() && !contactoForm.nombre.valid()) {
+        <input [formField]="contactoForm.nombre" placeholder="Tu nombre" />
+        @if (contactoForm.nombre().touched() && contactoForm.nombre().invalid()) {
           <small class="error">El nombre es obligatorio (mínimo 3 caracteres).</small>
         }
       </div>
 
       <div>
-        <label>Email:</label>
-        <input [field]="contactoForm.email" placeholder="tu@email.com" />
-        @if (contactoForm.email.touched() && !contactoForm.email.valid()) {
-          <small class="error">Introduce un email corporativo válido.</small>
+        <label>Correo electrónico:</label>
+        <input [formField]="contactoForm.email" placeholder="tu@email.com" />
+        @if (contactoForm.email().touched() && contactoForm.email().invalid()) {
+          <small class="error">Introduce un correo electrónico válido.</small>
         }
       </div>
 
       <div>
         <label>Mensaje:</label>
-        <textarea [field]="contactoForm.mensaje" placeholder="Describe tu consulta..."></textarea>
+        <textarea [formField]="contactoForm.mensaje" placeholder="Describe tu consulta..."></textarea>
       </div>
 
-      <button type="submit" [disabled]="!contactoForm.valid() || enviando()">
-        @if (enviando()) { Enviando... } @else { Enviar Mensaje }
+      <button type="submit" [disabled]="contactoForm().invalid() || contactoForm().submitting()">
+        @if (contactoForm().submitting()) { Enviando... } @else { Enviar Mensaje }
       </button>
     </form>
   `
 })
-export class ContactoSignalComponent {
+export class ContactoSignal {
   // 1. Estado reactivo del modelo
   datosContacto = signal<ContactoModel>({
     nombre: '',
@@ -1497,23 +1502,23 @@ export class ContactoSignalComponent {
     mensaje: ''
   });
 
-  // 2. Formulario reactivo creado con form()
-  contactoForm = form(this.datosContacto);
+  // 2. Formulario reactivo creado con form() y reglas declarativas
+  contactoForm = form(this.datosContacto, (schemaPath) => {
+    required(schemaPath.nombre);
+    minLength(schemaPath.nombre, 3);
+    required(schemaPath.email);
+    email(schemaPath.email);
+  });
 
-  enviando = signal(false);
-
-  enviar(event: Event): void {
+  async enviar(event: Event): Promise<void> {
     event.preventDefault();
-    if (!this.contactoForm.valid()) return;
+    await submit(this.contactoForm, async () => {
+      console.log('Valores del formulario:', this.datosContacto());
 
-    this.enviando.set(true);
-    console.log('Valores del formulario:', this.contactoForm.value());
-    
-    // Simulación de envío
-    setTimeout(() => {
-      this.enviando.set(false);
-      this.contactoForm.reset();
-    }, 1000);
+      // Simulación de envío asíncrono (submitting() permanece a true mientras se resuelve)
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+      this.datosContacto.set({ nombre: '', email: '', mensaje: '' });
+    });
   }
 }
 ```
@@ -1526,7 +1531,7 @@ export class ContactoSignalComponent {
 
 **Enunciado:** Construye un formulario de pedido que permita añadir múltiples líneas de producto con cantidad y precio. Cada línea debe tener validaciones: producto obligatorio, cantidad mínima 1, precio mínimo 0. El formulario debe calcular el total automáticamente.
 
-=== "pedido.component.ts"
+=== "pedido.ts"
     ```typescript
     import { Component, inject } from '@angular/core';
     import { FormBuilder, Validators, ReactiveFormsModule, FormArray, FormGroup } from '@angular/forms';
@@ -1535,10 +1540,10 @@ export class ContactoSignalComponent {
     @Component({
       selector: 'app-pedido',
       imports: [ReactiveFormsModule, CurrencyPipe],
-      templateUrl: './pedido.component.html',
-      styleUrl: './pedido.component.css'
+      templateUrl: './pedido.html',
+      styleUrl: './pedido.css'
     })
-    export class PedidoComponent {
+    export class Pedido {
       private fb = inject(FormBuilder);
 
       formulario = this.fb.group({
@@ -1558,7 +1563,7 @@ export class ContactoSignalComponent {
         });
       }
 
-      agregarLinea(): void {
+      anadirLinea(): void {
         this.lineas.push(this.crearLinea());
       }
 
@@ -1587,7 +1592,7 @@ export class ContactoSignalComponent {
     }
     ```
 
-=== "pedido.component.html"
+=== "pedido.html"
     ```html
     <h1>Nuevo Pedido</h1>
     <form [formGroup]="formulario" (ngSubmit)="enviarPedido()">
@@ -1613,7 +1618,7 @@ export class ContactoSignalComponent {
       }
 
       <div class="acciones">
-        <button type="button" (click)="agregarLinea()">+ Añadir línea</button>
+        <button type="button" (click)="anadirLinea()">+ Añadir línea</button>
       </div>
 
       <div class="total">
@@ -1624,7 +1629,7 @@ export class ContactoSignalComponent {
     </form>
     ```
 
-=== "pedido.component.css"
+=== "pedido.css"
     ```css
     .campo {
       margin-bottom: 1rem;
@@ -1676,7 +1681,7 @@ export class ContactoSignalComponent {
 **Enunciado:** Implementa un formulario de registro que incluya validación de contraseñas coincidentes, fecha de nacimiento que demuestre mayoría de edad (18 años), y que al menos uno de los campos "teléfono" o "email" esté relleno.
 
 ```typescript
-// registro-avanzado.component.ts
+// registro-avanzado.ts
 import { Component, inject } from '@angular/core';
 import { FormBuilder, Validators, ReactiveFormsModule, AbstractControl, ValidationErrors, ValidatorFn } from '@angular/forms';
 
@@ -1757,7 +1762,7 @@ function alMenosUnContacto(): ValidatorFn {
     </form>
   `
 })
-export class RegistroAvanzadoComponent {
+export class RegistroAvanzado {
   private fb = inject(FormBuilder);
 
   formulario = this.fb.group({
@@ -1801,7 +1806,7 @@ export class RegistroAvanzadoComponent {
 
 3. **Validador asíncrono de nombre de usuario disponible:** Crea un formulario de registro con un campo de nombre de usuario que valide de forma asíncrona (simulada con un `setTimeout` de 1 segundo) si el nombre está disponible. Muestra un indicador de carga mientras se verifica. Implementa `debounceTime` para no realizar peticiones en cada pulsación.
 
-4. **Formulario multi-paso con Reactive Forms:** Implementa un formulario de checkout en 3 pasos (datos personales, dirección de envío, datos de pago) usando un único `FormGroup` con `FormGroup` anidados para cada paso. Muestra una barra de progreso e implementa botones "Anterior" y "Siguiente" con validación del paso actual antes de avanzar.
+4. **Formulario multi-paso con Reactive Forms:** Implementa un formulario de pago (*checkout*) en 3 pasos (datos personales, dirección de envío, datos de pago) usando un único `FormGroup` con `FormGroup` anidados para cada paso. Muestra una barra de progreso e implementa botones "Anterior" y "Siguiente" con validación del paso actual antes de avanzar.
 
 5. **Comparativa de enfoques:** Implementa el mismo formulario de "solicitud de presupuesto" usando Template Driven Forms, Reactive Forms y Signal Forms. Compara la cantidad de código, legibilidad y funcionalidades de cada enfoque en un breve informe.
 
@@ -1841,7 +1846,7 @@ export class RegistroAvanzadoComponent {
 
 4. **Confundir `setValue()` con `patchValue()` en FormGroup:** `setValue()` requiere un objeto con todos los controles del grupo. Si falta alguno, lanza un error. `patchValue()` acepta objetos parciales. En formularios de edición donde los datos vienen de una API, prefiere `patchValue()`.
 
-5. **Olvidar la suscripción a `valueChanges` causa memory leaks:** Las suscripciones a `form.valueChanges` o `control.valueChanges` sin cancelar pueden provocar memory leaks. Usa `takeUntilDestroyed()` o el operador `takeUntil()` con un `Subject` que emita en `ngOnDestroy`.
+5. **Olvidar la suscripción a `valueChanges` causa fugas de memoria (*memory leaks*):** Las suscripciones a `form.valueChanges` o `control.valueChanges` sin cancelar pueden provocar fugas de memoria. En Angular 22 utiliza `takeUntilDestroyed()` (o `effect((onCleanup) => ...)`) para cancelarlas automáticamente al destruir el componente.
 
 6. **Validar controles deshabilitados:** Los controles `disabled` no se incluyen en `formGroup.value` y sus validadores no se ejecutan. Si necesitas validar un campo que ocasionalmente está deshabilitado, usa `control.getRawValue()` para obtener su valor.
 
@@ -1857,7 +1862,7 @@ En este extenso capítulo hemos cubierto los tres enfoques de formularios dispon
 
 - **Reactive Forms:** El enfoque principal para aplicaciones empresariales. La lógica del formulario se define en TypeScript mediante `FormControl`, `FormGroup`, `FormArray` y `FormBuilder`. Ofrece mayor control, testabilidad y soporte para validaciones complejas. Los validadores integrados (`Validators.required`, `.email`, `.min`, `.max`, `.pattern`, etc.) cubren la mayoría de necesidades, y podemos extenderlos con validadores personalizados síncronos y asíncronos.
 
-- **Signal Forms:** API experimental que integra el sistema reactivo de señales con formularios. Promete simplificar la reactividad eliminando la dependencia de RxJS, pero aún está en fase de desarrollo.
+- **Signal Forms:** API estable en **Angular 22** (`@angular/forms/signals`) que integra el sistema reactivo de señales directamente en los formularios mediante `form()` y `[formField]`, ofreciendo tipado de extremo a extremo, cero suscripciones RxJS y compatibilidad nativa con aplicaciones *Zoneless*.
 
 Los formularios dinámicos con `FormArray` permiten crear interfaces donde el usuario puede añadir y eliminar campos. La validación cross-field permite comprobar relaciones entre campos (contraseñas coincidentes, fechas coherentes). Y una correcta gestión del estado del formulario (cargando, error, éxito) es fundamental para una buena experiencia de usuario.
 
@@ -1868,4 +1873,4 @@ Los formularios dinámicos con `FormArray` permiten crear interfaces donde el us
 - [Angular Validators API](https://angular.dev/api/forms/Validators)
 - [Custom Form Validators en Angular](https://angular.dev/guide/forms/form-validation)
 - [Typed Forms en Angular 14+](https://angular.dev/guide/forms/typed-forms)
-- [Signal Forms RFC en GitHub de Angular](https://github.com/angular/angular/discussions/49681)
+- [Documentación oficial de Signal Forms en Angular](https://angular.dev/guide/forms/signals/overview)

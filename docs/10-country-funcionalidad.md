@@ -165,10 +165,15 @@ En **Angular 21 y consolidado en Angular 22**, **`HttpClient` viene provisto aut
 
 1. Copia el JSON devuelto por Postman al consultar `https://api.restcountries.com/countries/v5/capitals?q=madrid` (con tu cabecera `Authorization: Bearer ...`).
 2. Crea `src/app/country/interfaces/rest-countries.interface.ts`.
-3. Abre la paleta de comandos (++ctrl+shift+p++ / ++cmd+shift+p++), ejecuta **Paste JSON as Code** y escribe el nombre **`RESTCountriesV5Response`** (o define directamente el extracto tipado con los campos que usará el mapper):
+3. Abre [app.quicktype.io](https://app.quicktype.io/) (o la paleta de comandos de VS Code con ++ctrl+shift+p++ / ++cmd+shift+p++ → **Paste JSON as Code**), pega el JSON y escribe el nombre **`RESTCountriesV5Response`** (o define directamente el extracto tipado de abajo con los campos que usará el *mapper*):
 
-!!! tip "Renombra `interface Object` → `interface RESTCountry` al usar QuickType"
-    Como la propiedad del JSON se llama `"objects"`, QuickType la singularizará automáticamente como `export interface Object` (con `objects: Object[]` dentro de `Data`). Pon el cursor sobre `Object`, pulsa ++f2++ en VS Code y renómbralo a **`RESTCountry`**. Así evitas colisionar con el tipo global `Object` de JavaScript y coincidirá directamente con las importaciones de `CountryMapper`. *(Que QuickType genere campos adicionales o nombres distintos para sub-interfaces como `Names`, `Codes` o `Flag` no supone ningún problema).*
+!!! tip "¿Por qué en QuickType te sale una interfaz distinta (`Data`, `Object`, `Meta`, `Capital`...)?"
+    Es **totalmente normal** que el código generado por QuickType no sea idéntico al extracto de estos apuntes por dos motivos:
+
+    1. **Nombres automáticos:** como la API v5 envuelve los resultados en `"data": { "objects": [...], "meta": {...} }`, QuickType nombra cada interfaz según la clave del JSON en singular (`Data`, `Meta`, `Object`, `Names`, `Codes`, `Capital`, `Flag`...), mientras que en los apuntes las hemos renombrado (`RESTCountry`, `CountryNames`, `CountryCapital`...) para que resulten más descriptivas.
+    2. **Extracto resumido:** QuickType genera las más de 90 propiedades completas de la respuesta; aquí mostramos únicamente las que necesita nuestro *mapper*.
+
+    **Qué debes hacer:** puedes dejar sin problema todo el código generado por QuickType. Únicamente coloca el cursor sobre `export interface Object`, pulsa ++f2++ en VS Code y **renómbralo a `RESTCountry`** para evitar colisiones con el tipo nativo `Object` de JavaScript y que coincida con las importaciones de `CountryMapper`.
 
 ```typescript title="src/app/country/interfaces/rest-countries.interface.ts (Extracto principal v5)"
 export interface RESTCountriesV5Response {
@@ -240,42 +245,52 @@ export interface Country {
 }
 ```
 
-Ahora implementamos `CountryMapper` en `src/app/country/mappers/country.mapper.ts` traduciendo el formato de **REST Countries v5** a nuestra entidad interna `Country`:
+!!! tip "🧩 Tarea 1: Implementar `CountryMapper`"
+    Igual que hiciste en **GifsApp** con `GifMapper`, crea `src/app/country/mappers/country.mapper.ts` con la clase `CountryMapper` para traducir el formato externo de **REST Countries v5** (`RESTCountry`) a nuestra entidad interna `Country`:
 
-```typescript title="src/app/country/mappers/country.mapper.ts"
-import type { Country } from '../interfaces/country.interface';
-import type { RESTCountry } from '../interfaces/rest-countries.interface';
+    1. **`static mapRestCountryToCountry(restCountry: RESTCountry): Country`:**
+        - `cca2`: desde `restCountry.codes.alpha_2`
+        - `flag` y `flagSvg`: desde `restCountry.flag.emoji` y `restCountry.flag.url_svg`
+        - `name`: traducción al español (`restCountry.names.translations?.['spa']?.common`) con respaldo a `restCountry.names.common`
+        - `capital`: extrae `.name` de `restCountry.capitals` (puede ser un array vacío o tener varias capitales), únelos con `', '` y usa `'Sin capital'` como respaldo
+        - `population`, `region` y `subRegion`: desde `restCountry.population`, `restCountry.region` y `restCountry.subregion`
+    2. **`static mapRestCountryArrayToCountryArray(restCountries: RESTCountry[]): Country[]`:** transforma el array completo llamando al método anterior.
 
-export class CountryMapper {
-  // Transforma un único objeto RESTCountry (v5) => Country
-  static mapRestCountryToCountry(restCountry: RESTCountry): Country {
-    return {
-      cca2: restCountry.codes.alpha_2,
-      flag: restCountry.flag.emoji,
-      flagSvg: restCountry.flag.url_svg,
-      name:
-        restCountry.names.translations?.['spa']?.common ??
-        restCountry.names.common,
-      capital:
-        restCountry.capitals?.map((capital) => capital.name).join(', ') ||
-        'Sin capital',
-      population: restCountry.population,
+??? success "Ver solución propuesta (`CountryMapper`)"
+    ```typescript title="src/app/country/mappers/country.mapper.ts"
+    import type { Country } from '../interfaces/country.interface';
+    import type { RESTCountry } from '../interfaces/rest-countries.interface';
 
-      region: restCountry.region,
-      subRegion: restCountry.subregion,
-    };
-  }
+    export class CountryMapper {
+      // Transforma un único objeto RESTCountry (v5) => Country
+      static mapRestCountryToCountry(restCountry: RESTCountry): Country {
+        return {
+          cca2: restCountry.codes.alpha_2,
+          flag: restCountry.flag.emoji,
+          flagSvg: restCountry.flag.url_svg,
+          name:
+            restCountry.names.translations?.['spa']?.common ??
+            restCountry.names.common,
+          capital:
+            restCountry.capitals?.map((capital) => capital.name).join(', ') ||
+            'Sin capital',
+          population: restCountry.population,
 
-  // Transforma un array completo RESTCountry[] => Country[]
-  static mapRestCountryArrayToCountryArray(
-    restCountries: RESTCountry[]
-  ): Country[] {
-    return restCountries.map((restCountry) =>
-      CountryMapper.mapRestCountryToCountry(restCountry)
-    );
-  }
-}
-```
+          region: restCountry.region,
+          subRegion: restCountry.subregion,
+        };
+      }
+
+      // Transforma un array completo RESTCountry[] => Country[]
+      static mapRestCountryArrayToCountryArray(
+        restCountries: RESTCountry[]
+      ): Country[] {
+        return restCountries.map((restCountry) =>
+          CountryMapper.mapRestCountryToCountry(restCountry)
+        );
+      }
+    }
+    ```
 
 !!! warning "Cuatro detalles fundamentales del Mapper explicados en clase"
     1. **Demostración real del Patrón Mapper (*Anti-Corruption Layer*):** cuando REST Countries cambió de v3.1 a v5, cambiaron casi todos los nombres de campo (`cca2` → `codes.alpha_2`, `flags.svg` → `flag.url_svg`, `capital: string[]` → `capitals: { name }[]`, `translations` → `names.translations`). Gracias a `CountryMapper`, **ningún componente visual (`CountryList`, `CountryInformation`, páginas) tiene que modificarse**.
@@ -303,77 +318,90 @@ Antes de escribir el método, entendamos los dos elementos nuevos de `@angular/c
 * **`HttpHeaders` (cabeceras HTTP):** es el equivalente en Angular a la pestaña **Headers** de Postman. Como REST Countries v5 requiere autenticación, creamos un objeto inmutable `new HttpHeaders({ Authorization: ... })` que adjunta la cabecera `Authorization: Bearer <API_KEY>` en cada petición. *(Consulta más detalles en [Manual 10: Cabeceras HTTP (`HttpHeaders`)](manual/10-http.md#18-cabeceras-http-httpheaders)).*
 * **`params: { q: query }` (parámetros de consulta):** construye automáticamente la cadena `?q=...` al final de la URL (por ejemplo `/capitals?q=madrid`) y **codifica de forma segura espacios y tildes** (`bogotá`, `new delhi`) sin tener que concatenar texto a mano. *(Ver [Manual 10: Parámetros de consulta](manual/10-http.md#17-parametros-de-consulta-httpparams)).*
 
-Creamos `country.service.ts` devolviendo inicialmente la respuesta tipada cruda de v5 (`RESTCountriesV5Response`):
+!!! tip "🧩 Tarea 2 (Fase A): Primera petición `http.get` con `HttpHeaders`"
+    Ya has trabajado con `HttpClient.get` y `params` en **GifsApp**; la única novedad aquí es incluir las cabeceras de autenticación (`headers`).
 
-```typescript title="src/app/country/services/country.service.ts (Fase A: petición con cabeceras y params)"
-import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { inject, Service } from '@angular/core';
-import { Observable } from 'rxjs';
+    1. Crea el archivo `src/app/country/services/country.service.ts` decorado con `@Service()`.
+    2. Inyecta `HttpClient` y define la propiedad `private headers = new HttpHeaders({ Authorization: ... })` usando `environment.restCountriesApiKey`.
+    3. Implementa el método `searchByCapital(query: string): Observable<RESTCountriesV5Response>` que limpie la búsqueda (`toLowerCase().trim()`) y llame a `${environment.restCountriesApiUrl}/capitals` pasando `{ headers: this.headers, params: { q: query } }`.
 
-import { environment } from '../../../environments/environment';
-import type { RESTCountriesV5Response } from '../interfaces/rest-countries.interface';
+??? success "Ver solución propuesta (Fase A)"
+    ```typescript title="src/app/country/services/country.service.ts (Fase A: petición con cabeceras y params)"
+    import { HttpClient, HttpHeaders } from '@angular/common/http';
+    import { inject, Service } from '@angular/core';
+    import { Observable } from 'rxjs';
 
-@Service()
-export class CountryService {
-  private http = inject(HttpClient);
-  private headers = new HttpHeaders({
-    Authorization: `Bearer ${environment.restCountriesApiKey}`,
-  });
+    import { environment } from '../../../environments/environment';
+    import type { RESTCountriesV5Response } from '../interfaces/rest-countries.interface';
 
-  searchByCapital(query: string): Observable<RESTCountriesV5Response> {
-    query = query.toLowerCase().trim();
+    @Service()
+    export class CountryService {
+      private http = inject(HttpClient);
+      private headers = new HttpHeaders({
+        Authorization: `Bearer ${environment.restCountriesApiKey}`,
+      });
 
-    return this.http.get<RESTCountriesV5Response>(
-      `${environment.restCountriesApiUrl}/capitals`,
-      {
-        headers: this.headers,
-        params: { q: query },
+      searchByCapital(query: string): Observable<RESTCountriesV5Response> {
+        query = query.toLowerCase().trim();
+
+        return this.http.get<RESTCountriesV5Response>(
+          `${environment.restCountriesApiUrl}/capitals`,
+          {
+            headers: this.headers,
+            params: { q: query },
+          }
+        );
       }
-    );
-  }
-}
-```
+    }
+    ```
 
 #### Fase B: Transformar la respuesta con `map` y `CountryMapper`
 
-Los componentes de la interfaz no deben conocer la estructura interna `{ data: { objects: [...] } }` de REST Countries v5, sino trabajar únicamente con nuestro modelo limpio `Country[]`. Encadenamos `.pipe(map(...))` para extraer `resp.data.objects` y pasarlo por `CountryMapper`:
+Los componentes de la interfaz no deben conocer la estructura interna `{ data: { objects: [...] } }` de REST Countries v5, sino trabajar únicamente con nuestro modelo limpio `Country[]`.
 
-```typescript title="src/app/country/services/country.service.ts (Fase B: añadiendo CountryMapper)" hl_lines="3 7-8 17 28-32"
-import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { inject, Service } from '@angular/core';
-import { map, Observable } from 'rxjs';
+!!! tip "🧩 Tarea 3 (Fase B): Aplicar `map` y `CountryMapper` al Observable"
+    Modifica el método `searchByCapital` del apartado anterior para que devuelva `Observable<Country[]>` en lugar de `Observable<RESTCountriesV5Response>`:
 
-import { environment } from '../../../environments/environment';
-import type { RESTCountriesV5Response } from '../interfaces/rest-countries.interface';
-import type { Country } from '../interfaces/country.interface';
-import { CountryMapper } from '../mappers/country.mapper';
+    1. Encadena `.pipe(map(...))` sobre el resultado de `this.http.get<RESTCountriesV5Response>(...)`.
+    2. Dentro del `map`, transforma `resp.data.objects` utilizando `CountryMapper.mapRestCountryArrayToCountryArray(...)`.
 
-@Service()
-export class CountryService {
-  private http = inject(HttpClient);
-  private headers = new HttpHeaders({
-    Authorization: `Bearer ${environment.restCountriesApiKey}`,
-  });
+??? success "Ver solución propuesta (Fase B)"
+    ```typescript title="src/app/country/services/country.service.ts (Fase B: añadiendo CountryMapper)" hl_lines="3 7-8 17 28-32"
+    import { HttpClient, HttpHeaders } from '@angular/common/http';
+    import { inject, Service } from '@angular/core';
+    import { map, Observable } from 'rxjs';
 
-  searchByCapital(query: string): Observable<Country[]> {
-    query = query.toLowerCase().trim();
+    import { environment } from '../../../environments/environment';
+    import type { RESTCountriesV5Response } from '../interfaces/rest-countries.interface';
+    import type { Country } from '../interfaces/country.interface';
+    import { CountryMapper } from '../mappers/country.mapper';
 
-    return this.http
-      .get<RESTCountriesV5Response>(
-        `${environment.restCountriesApiUrl}/capitals`,
-        {
-          headers: this.headers,
-          params: { q: query },
-        }
-      )
-      .pipe(
-        map((resp) =>
-          CountryMapper.mapRestCountryArrayToCountryArray(resp.data.objects)
-        )
-      );
-  }
-}
-```
+    @Service()
+    export class CountryService {
+      private http = inject(HttpClient);
+      private headers = new HttpHeaders({
+        Authorization: `Bearer ${environment.restCountriesApiKey}`,
+      });
+
+      searchByCapital(query: string): Observable<Country[]> {
+        query = query.toLowerCase().trim();
+
+        return this.http
+          .get<RESTCountriesV5Response>(
+            `${environment.restCountriesApiUrl}/capitals`,
+            {
+              headers: this.headers,
+              params: { q: query },
+            }
+          )
+          .pipe(
+            map((resp) =>
+              CountryMapper.mapRestCountryArrayToCountryArray(resp.data.objects)
+            )
+          );
+      }
+    }
+    ```
 
 #### Fase C: Gestión de errores con `catchError` y `throwError`
 
@@ -433,7 +461,124 @@ export class CountryService {
 
 ### 2.2. Fase 1 en `ByCapitalPage`: Suscripción manual con `.subscribe()`
 
-Antes de introducir la reactividad declarativa, implementaremos `ByCapitalPage` en **3 fases evolutivas** para ver cómo simplifica Angular la gestión de peticiones HTTP: esta **Fase 1** controla manualmente el ciclo completo con tres señales (`isLoading`, `isError`, `countries`) y `.subscribe({ next, error })`; en la **Sección 3** evolucionaremos este mismo componente a la **Fase 2** (`3.1` con `resource()`) y la **Fase 3** (`3.3` con `rxResource()`).
+Antes de introducir la reactividad declarativa, implementaremos `ByCapitalPage` en **3 fases evolutivas** para ver cómo simplifica Angular la gestión de peticiones HTTP: esta **Fase 1** controla manualmente el ciclo completo con `.subscribe()`; en la **Sección 3** evolucionaremos este mismo componente a la **Fase 2** (`3.1` con `resource()`) y la **Fase 3** (`3.3` con `rxResource()`).
+
+!!! tip "🧩 Tarea 4: Primera suscripción directa en `ByCapitalPage` (estilo GifsApp)"
+    Antes de gestionar estados de carga y error, conecta `ByCapitalPage` con `CountryService` usando la forma básica de `.subscribe()` que ya practicaste en **GifsApp** (pasando una función directa):
+
+    1. Inyecta `CountryService` en `src/app/country/pages/by-capital-page/by-capital-page.ts` y declara `countries = signal<Country[]>([])`.
+    2. En `onSearch(query: string)`, llama a `this.countryService.searchByCapital(query).subscribe((countries) => ...)` para guardar el resultado en la señal `countries`.
+    3. En `by-capital-page.html`, pasa `[countries]="countries()"` al componente `<country-list>`.
+
+??? success "Ver solución propuesta (suscripción simple)"
+    === "by-capital-page.ts"
+        ```typescript title="src/app/country/pages/by-capital-page/by-capital-page.ts (Versión inicial)"
+        import { Component, inject, signal } from '@angular/core';
+        import { SearchInput } from '../../components/search-input/search-input';
+        import { CountryList } from '../../components/country-list/country-list';
+        import { CountryService } from '../../services/country.service';
+        import type { Country } from '../../interfaces/country.interface';
+
+        @Component({
+          selector: 'app-by-capital-page',
+          imports: [SearchInput, CountryList],
+          templateUrl: './by-capital-page.html',
+        })
+        export class ByCapitalPage {
+          countryService = inject(CountryService);
+          countries = signal<Country[]>([]);
+
+          onSearch(query: string) {
+            this.countryService.searchByCapital(query).subscribe((countries) => {
+              this.countries.set(countries);
+            });
+          }
+        }
+        ```
+
+    === "by-capital-page.html"
+        ```html title="src/app/country/pages/by-capital-page/by-capital-page.html (Versión inicial)"
+        <country-search-input
+          placeholder="Buscar por capital"
+          (value)="onSearch($event)"
+        />
+
+        <country-list [countries]="countries()" />
+        ```
+
+### 2.3. Renderizado en `CountryList` con `DecimalPipe` (Tarea 5)
+
+Ahora que `ByCapitalPage` ya recibe el array `Country[]` y lo envía hacia `<country-list [countries]="countries()" />`, vamos a pintar la tabla de resultados para ver la aplicación funcionando de extremo a extremo en el navegador.
+
+Como la población viene en un número entero largo (por ejemplo `48373336`), importaremos **`DecimalPipe`** desde `@angular/common` para formatearla automáticamente con separadores de miles mediante `{{ country.population | number }}`.
+
+!!! tip "🧩 Tarea 5: Renderizar la tabla de países en `CountryList` con `DecimalPipe`"
+    Actualiza `src/app/country/components/country-list/` para mostrar los datos reales que llegan desde `ByCapitalPage`:
+
+    1. En `country-list.ts`, añade `DecimalPipe` en `imports` y declara `countries = input.required<Country[]>()`.
+    2. En `country-list.html`, recorre `countries()` con `@for (country of countries(); track country.cca2; let index = $index)` mostrando el índice (`index + 1`), el emoji de bandera (`country.flag`), la imagen SVG (`country.flagSvg`), el nombre (`country.name`), la capital (`country.capital`) y la población formateada con `| number` dentro de una etiqueta `<span class="badge badge-secondary">`.
+    3. Comprueba en el navegador una búsqueda real (por ejemplo `madrid`) para verificar que la tabla se muestra correctamente.
+
+??? success "Ver solución propuesta (`CountryList`)"
+    === "country-list.ts"
+        ```typescript title="src/app/country/components/country-list/country-list.ts" hl_lines="2-3 7 11"
+        import { Component, input } from '@angular/core';
+        import { Country } from '../../interfaces/country.interface';
+        import { DecimalPipe } from '@angular/common';
+
+        @Component({
+          selector: 'country-list',
+          imports: [DecimalPipe],
+          templateUrl: './country-list.html',
+        })
+        export class CountryList {
+          countries = input.required<Country[]>();
+        }
+        ```
+
+    === "country-list.html"
+        ```html title="src/app/country/components/country-list/country-list.html" hl_lines="14-27"
+        <section class="mt-5">
+          <table class="table table-md mt-2 w-full">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Icono</th>
+                <th>Bandera</th>
+                <th>Nombre</th>
+                <th>Capital</th>
+                <th>Población</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (country of countries(); track country.cca2; let index = $index) {
+              <tr>
+                <td>{{ index + 1 }}</td>
+                <td>{{ country.flag }}</td>
+                <td>
+                  <img [src]="country.flagSvg" [alt]="country.name" class="w-10" />
+                </td>
+                <td>{{ country.name }}</td>
+                <td>{{ country.capital }}</td>
+                <td>
+                  <span class="badge badge-secondary">
+                    {{ country.population | number }}
+                  </span>
+                </td>
+                <td>
+                  <a class="link-primary cursor-pointer">Más información</a>
+                </td>
+              </tr>
+              }
+            </tbody>
+          </table>
+        </section>
+        ```
+
+### 2.4. Del atajo directo al objeto *Observer* (`{ next, error }`) en `ByCapitalPage`
+
+Con el camino feliz ya funcionando en pantalla, observa qué ocurre si buscas una capital inexistente o si falla la conexión: la función directa `.subscribe((countries) => ...)` **no evita peticiones duplicadas** mientras se está cargando y **no captura los errores** lanzados por `throwError` en `CountryService`. Para resolverlo añadimos las señales `isLoading` e `isError` y pasamos un **objeto Observador (*Observer*)** completo:
 
 ```typescript title="src/app/country/pages/by-capital-page/by-capital-page.ts (Fase 1: Manual)" hl_lines="13 15-17 21 23-35"
 import { Component, inject, signal } from '@angular/core';
@@ -497,66 +642,6 @@ export class ByCapitalPage {
   <country-list [countries]="countries()" />
 }
 ```
-
-### 2.3. Renderizado en `CountryList` con `DecimalPipe`
-
-Actualizamos `CountryList` para recibir `countries = input.required<Country[]>()` y formatear la población con separadores de miles usando `DecimalPipe` (`| number`):
-
-=== "country-list.ts"
-    ```typescript title="src/app/country/components/country-list/country-list.ts" hl_lines="2-3 7 11"
-    import { Component, input } from '@angular/core';
-    import { Country } from '../../interfaces/country.interface';
-    import { DecimalPipe } from '@angular/common';
-
-    @Component({
-      selector: 'country-list',
-      imports: [DecimalPipe],
-      templateUrl: './country-list.html',
-    })
-    export class CountryList {
-      countries = input.required<Country[]>();
-    }
-    ```
-
-=== "country-list.html"
-    ```html title="src/app/country/components/country-list/country-list.html" hl_lines="14-27"
-    <section class="mt-5">
-      <table class="table table-md mt-2 w-full">
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>Icono</th>
-            <th>Bandera</th>
-            <th>Nombre</th>
-            <th>Capital</th>
-            <th>Población</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (country of countries(); track country.cca2; let index = $index) {
-          <tr>
-            <td>{{ index + 1 }}</td>
-            <td>{{ country.flag }}</td>
-            <td>
-              <img [src]="country.flagSvg" [alt]="country.name" class="w-10" />
-            </td>
-            <td>{{ country.name }}</td>
-            <td>{{ country.capital }}</td>
-            <td>
-              <span class="badge badge-secondary">
-                {{ country.population | number }}
-              </span>
-            </td>
-            <td>
-              <a class="link-primary cursor-pointer">Más información</a>
-            </td>
-          </tr>
-          }
-        </tbody>
-      </table>
-    </section>
-    ```
 
 ---
 
