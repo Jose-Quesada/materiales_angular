@@ -3055,17 +3055,17 @@
 </span></code></pre></div>
 <div class="admonition tip">
 <p class="admonition-title">🧩 Tarea 1: Implementar <code>CountryMapper</code></p>
-<p>Igual que hiciste en <strong>GifsApp</strong> con <code>GifMapper</code>, crea <code>src/app/country/mappers/country.mapper.ts</code> con la clase <code>CountryMapper</code> para traducir el formato externo de <strong>REST Countries v5</strong> (<code>RESTCountry</code>) a nuestra entidad interna <code>Country</code>:</p>
+<p>Igual que hiciste en <strong>GifsApp</strong> con <code>GifMapper</code>, crea <code>src/app/country/mappers/country.mapper.ts</code> con la clase <code>CountryMapper</code> para transformar el DTO externo de <strong>REST Countries v5</strong> (<code>RESTCountry</code>) en nuestra entidad limpia <code>Country</code>. Consulta las propiedades disponibles en tu interfaz <code>RESTCountry</code> para resolver los siguientes requisitos:</p>
 <ol>
-<li><strong><code>static mapRestCountryToCountry(restCountry: RESTCountry): Country</code>:</strong><ul>
-<li><code>cca2</code>: desde <code>restCountry.codes.alpha_2</code></li>
-<li><code>flag</code> y <code>flagSvg</code>: desde <code>restCountry.flag.emoji</code> y <code>restCountry.flag.url_svg</code></li>
-<li><code>name</code>: traducción al español (<code>restCountry.names.translations?.['spa']?.common</code>) con respaldo a <code>restCountry.names.common</code></li>
-<li><code>capital</code>: extrae <code>.name</code> de <code>restCountry.capitals</code> (puede ser un array vacío o tener varias capitales), únelos con <code>', '</code> y usa <code>'Sin capital'</code> como respaldo</li>
-<li><code>population</code>, <code>region</code> y <code>subRegion</code>: desde <code>restCountry.population</code>, <code>restCountry.region</code> y <code>restCountry.subregion</code></li>
+<li><strong>Método estático <code>mapRestCountryToCountry</code>:</strong> recibe un <code>RESTCountry</code> y devuelve un <code>Country</code> cumpliendo estas reglas:<ul>
+<li><strong><code>cca2</code>:</strong> código ISO de 2 letras del país.</li>
+<li><strong><code>flag</code> y <code>flagSvg</code>:</strong> icono emoji y URL en formato SVG de la bandera.</li>
+<li><strong><code>name</code>:</strong> nombre común traducido al español (<code>spa</code>), usando el nombre común por defecto como respaldo si no existe traducción.</li>
+<li><strong><code>capital</code>:</strong> cadena con el nombre de todas las capitales oficiales separadas por coma y espacio; si el país o territorio no tiene capital registrada, debe mostrar <code>'Sin capital'</code>.</li>
+<li><strong><code>population</code>, <code>region</code> y <code>subRegion</code>:</strong> población total, continente y subregión correspondientes.</li>
 </ul>
 </li>
-<li><strong><code>static mapRestCountryArrayToCountryArray(restCountries: RESTCountry[]): Country[]</code>:</strong> transforma el array completo llamando al método anterior.</li>
+<li><strong>Método estático <code>mapRestCountryArrayToCountryArray</code>:</strong> recibe un array de <code>RESTCountry</code> y devuelve un array de <code>Country</code> reutilizando el método anterior.</li>
 </ol>
 </div>
 <details class="success">

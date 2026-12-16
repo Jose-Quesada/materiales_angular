@@ -246,15 +246,15 @@ export interface Country {
 ```
 
 !!! tip "🧩 Tarea 1: Implementar `CountryMapper`"
-    Igual que hiciste en **GifsApp** con `GifMapper`, crea `src/app/country/mappers/country.mapper.ts` con la clase `CountryMapper` para traducir el formato externo de **REST Countries v5** (`RESTCountry`) a nuestra entidad interna `Country`:
+    Igual que hiciste en **GifsApp** con `GifMapper`, crea `src/app/country/mappers/country.mapper.ts` con la clase `CountryMapper` para transformar el DTO externo de **REST Countries v5** (`RESTCountry`) en nuestra entidad limpia `Country`. Consulta las propiedades disponibles en tu interfaz `RESTCountry` para resolver los siguientes requisitos:
 
-    1. **`static mapRestCountryToCountry(restCountry: RESTCountry): Country`:**
-        - `cca2`: desde `restCountry.codes.alpha_2`
-        - `flag` y `flagSvg`: desde `restCountry.flag.emoji` y `restCountry.flag.url_svg`
-        - `name`: traducción al español (`restCountry.names.translations?.['spa']?.common`) con respaldo a `restCountry.names.common`
-        - `capital`: extrae `.name` de `restCountry.capitals` (puede ser un array vacío o tener varias capitales), únelos con `', '` y usa `'Sin capital'` como respaldo
-        - `population`, `region` y `subRegion`: desde `restCountry.population`, `restCountry.region` y `restCountry.subregion`
-    2. **`static mapRestCountryArrayToCountryArray(restCountries: RESTCountry[]): Country[]`:** transforma el array completo llamando al método anterior.
+    1. **Método estático `mapRestCountryToCountry`:** recibe un `RESTCountry` y devuelve un `Country` cumpliendo estas reglas:
+        - **`cca2`:** código ISO de 2 letras del país.
+        - **`flag` y `flagSvg`:** icono emoji y URL en formato SVG de la bandera.
+        - **`name`:** nombre común traducido al español (`spa`), usando el nombre común por defecto como respaldo si no existe traducción.
+        - **`capital`:** cadena con el nombre de todas las capitales oficiales separadas por coma y espacio; si el país o territorio no tiene capital registrada, debe mostrar `'Sin capital'`.
+        - **`population`, `region` y `subRegion`:** población total, continente y subregión correspondientes.
+    2. **Método estático `mapRestCountryArrayToCountryArray`:** recibe un array de `RESTCountry` y devuelve un array de `Country` reutilizando el método anterior.
 
 ??? success "Ver solución propuesta (`CountryMapper`)"
     ```typescript title="src/app/country/mappers/country.mapper.ts"
