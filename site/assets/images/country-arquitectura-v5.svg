@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" role="img" aria-label="Arquitectura completa de CountryApp con REST Countries v5, CountryService, CountryMapper, rxResource y Vistas">
+  <defs>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08" />
+    </filter>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706" />
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb" />
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669" />
+    </marker>
+  </defs>
+
+  <!-- Lienzo principal -->
+  <rect x="8" y="8" width="1104" height="544" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.8" />
+
+  <!-- Cabecera superior -->
+  <rect x="8" y="8" width="1104" height="50" rx="16" fill="#0f172a" />
+  <rect x="8" y="38" width="1104" height="20" fill="#0f172a" />
+  <text x="560" y="32" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="18" font-weight="800" fill="#f8fafc" text-anchor="middle">CountryApp · Flujo de Datos desde REST Countries v5 hasta las Vistas</text>
+  <text x="560" y="49" font-family="Consolas, monospace" font-size="11.5" fill="#94a3b8" text-anchor="middle">REST Countries v5 (Bearer) → CountryService + CountryMapper → rxResource() → CountryList / CountryPage</text>
+
+  <!-- CAPA 1: API Externa -->
+  <rect x="30" y="76" width="1060" height="96" rx="12" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.8" filter="url(#shadow)" />
+  <text x="560" y="98" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="13" font-weight="800" fill="#92400e" text-anchor="middle">1. API Externa · REST Countries v5 (Authorization: Bearer API_KEY)</text>
+
+  <rect x="54" y="110" width="315" height="48" rx="8" fill="#ffffff" stroke="#fbbf24" />
+  <text x="211" y="130" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">Por Capital</text>
+  <text x="211" y="148" font-family="Consolas, monospace" font-size="11.5" fill="#b45309" text-anchor="middle">/countries/v5/capitals?q=...</text>
+
+  <rect x="402" y="110" width="315" height="48" rx="8" fill="#ffffff" stroke="#fbbf24" />
+  <text x="559" y="130" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">Por Nombre</text>
+  <text x="559" y="148" font-family="Consolas, monospace" font-size="11.5" fill="#b45309" text-anchor="middle">/countries/v5/name?q=...</text>
+
+  <rect x="750" y="110" width="315" height="48" rx="8" fill="#ffffff" stroke="#fbbf24" />
+  <text x="907" y="130" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">Por Código Alpha</text>
+  <text x="907" y="148" font-family="Consolas, monospace" font-size="11.5" fill="#b45309" text-anchor="middle">/countries/v5/codes.alpha_2/&#123;code&#125;</text>
+
+  <!-- Flecha 1 -> 2 -->
+  <line x1="560" y1="172" x2="560" y2="196" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arrow-blue)" />
+
+  <!-- CAPA 2: Servicio y Mapper -->
+  <rect x="30" y="200" width="1060" height="106" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" filter="url(#shadow)" />
+  <text x="560" y="222" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="13" font-weight="800" fill="#1e3a8a" text-anchor="middle">2. Servicio @Service() y Capa Anticorrupción (Data Mapper)</text>
+
+  <rect x="54" y="234" width="300" height="58" rx="8" fill="#ffffff" stroke="#60a5fa" />
+  <text x="204" y="253" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">HttpClient + HttpHeaders</text>
+  <text x="204" y="270" font-family="Consolas, monospace" font-size="11" fill="#1d4ed8" text-anchor="middle">Authorization: Bearer</text>
+  <text x="204" y="285" font-family="Consolas, monospace" font-size="11" fill="#475569" text-anchor="middle">resp.data.objects</text>
+
+  <line x1="354" y1="263" x2="394" y2="263" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)" />
+
+  <rect x="400" y="234" width="320" height="58" rx="8" fill="#ffffff" stroke="#60a5fa" />
+  <text x="560" y="253" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">CountryService (@Service())</text>
+  <text x="560" y="270" font-family="Consolas, monospace" font-size="11" fill="#1d4ed8" text-anchor="middle">.pipe(map(...), catchError(...))</text>
+  <text x="560" y="285" font-family="Consolas, monospace" font-size="11" fill="#dc2626" text-anchor="middle">throwError(() =&gt; new Error(...))</text>
+
+  <line x1="720" y1="263" x2="760" y2="263" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)" />
+
+  <rect x="766" y="234" width="300" height="58" rx="8" fill="#ffffff" stroke="#60a5fa" />
+  <text x="916" y="253" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">CountryMapper</text>
+  <text x="916" y="270" font-family="Consolas, monospace" font-size="11" fill="#059669" text-anchor="middle">RESTCountry → Country</text>
+  <text x="916" y="285" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11" fill="#475569" font-style="italic" text-anchor="middle">Traducción al español ('spa')</text>
+
+  <!-- Flecha 2 -> 3 -->
+  <line x1="560" y1="306" x2="560" y2="330" stroke="#7c3aed" stroke-width="2.4" marker-end="url(#arrow-purple)" />
+
+  <!-- CAPA 3: Reactividad Asíncrona Declarativa -->
+  <rect x="140" y="334" width="840" height="74" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8" filter="url(#shadow)" />
+  <text x="560" y="357" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="13" font-weight="800" fill="#5b21b6" text-anchor="middle">3. Reactividad Asíncrona Declarativa · rxResource(&#123; params, stream &#125;)</text>
+  <text x="560" y="381" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#4c1d95" text-anchor="middle">.value()   ·   .isLoading()   ·   .error()   ·   .hasValue()</text>
+  <text x="560" y="399" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11" fill="#6d28d9" text-anchor="middle">Cancela peticiones previas automáticamente cuando cambia la señal de búsqueda</text>
+
+  <!-- Flechas 3 -> 4 -->
+  <path d="M 410 408 L 300 432" stroke="#059669" stroke-width="2.2" fill="none" marker-end="url(#arrow-green)" />
+  <path d="M 710 408 L 820 432" stroke="#059669" stroke-width="2.2" fill="none" marker-end="url(#arrow-green)" />
+
+  <!-- CAPA 4: Vistas y Detalle -->
+  <rect x="30" y="436" width="510" height="96" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8" filter="url(#shadow)" />
+  <text x="285" y="460" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="13" font-weight="800" fill="#065f46" text-anchor="middle">4A. Tabla de Resultados · CountryList</text>
+  <text x="285" y="482" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#047857" text-anchor="middle">Inputs presentacionales: errorMessage, isLoading, isEmpty</text>
+  <text x="285" y="502" font-family="Consolas, monospace" font-size="11.5" fill="#065f46" text-anchor="middle">DecimalPipe (| number) + enlace a /country/by/:cca2</text>
+
+  <rect x="580" y="436" width="510" height="96" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8" filter="url(#shadow)" />
+  <text x="835" y="460" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="13" font-weight="800" fill="#065f46" text-anchor="middle">4B. Vista de Detalle · CountryPage</text>
+  <text x="835" y="482" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#047857" text-anchor="middle">CountryInformation (stats + diff de bandera) o NotFound</text>
+  <text x="835" y="502" font-family="Consolas, monospace" font-size="11.5" fill="#065f46" text-anchor="middle">ActivatedRoute.snapshot.params['code'] + Location.back()</text>
+</svg>

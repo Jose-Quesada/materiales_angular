@@ -19,30 +19,7 @@ En esta sección llevamos **CountryApp** a un estándar de producción profesion
     * **URL as Single Source of Truth + Input Validation:** Hidratación desde `ActivatedRoute.snapshot.queryParamMap` mediante `linkedSignal()`, actualización dinámica con `Router.navigate()` y saneamiento estricto con `validateQueryParam()`.
 * **Código Fuente de Referencia:** [GitHub - DevTalles CountryApp (fin-seccion-11)](https://github.com/DevTalles-corp/angular-country-app/tree/fin-seccion-11)
 
-``` mermaid
-flowchart TD
-    subgraph EntradaUsuario ["1. Debounce Reactivo con Signals (SearchInput)"]
-        Typing["<b>Tecleo en &lt;input&gt;</b><br/><code>(keyup)='inputValue.set(txtSearch.value)'</code>"] --> Effect["<b>effect((onCleanup) => ...)</b><br/>Cancela timer previo con <code>clearTimeout</code> y emite tras <code>debounceTime()</code>"]
-    end
-
-    subgraph SincronizacionURL ["2. Persistencia y Validación en URL"]
-        Init["<b>Hidratación Inicial</b><br/><code>ActivatedRoute.snapshot</code> &rarr; <code>linkedSignal()</code>"] --> Effect
-        Effect --> Nav["<b>Router.navigate(..., { queryParams })</b><br/>Actualiza URL: <code>?query=madrid</code> o <code>?region=Americas</code>"]
-    end
-
-    subgraph CapaServicio ["3. CountryService (@Service()) con Caché Map"]
-        Nav --> CheckCache{"<b>¿Existe la clave en el Map?</b>"}
-        CheckCache -- "Sí (Cache Hit)" --> ReturnMemory["<b>Devolución inmediata: of(cache.get(key))</b><br/>0ms latencia, 0 peticiones HTTP"]
-        CheckCache -- "No (Cache Miss)" --> FetchHTTP["<b>HTTP GET a REST Countries</b><br/>Guarda con <code>tap(countries => cache.set(...))</code>"]
-    end
-
-    subgraph Renderizado ["4. Renderizado en CountryList"]
-        ReturnMemory --> Table["<b>&lt;country-list /&gt;</b>"]
-        FetchHTTP --> Table
-    end
-
-    EntradaUsuario ==> SincronizacionURL ==> CapaServicio ==> Renderizado
-```
+![Flujo completo de CountryApp: Debounce con Signals, Persistencia en URL, Caché Map y Renderizado](assets/images/country-debounce-cache-url.svg)
 
 ---
 
@@ -50,10 +27,7 @@ flowchart TD
 
 Hasta ahora, el usuario debía pulsar ++enter++ o hacer clic en **Buscar**. Queremos que la consulta se dispare **automáticamente mientras escribe**, pero esperando unos milisegundos tras la última tecla (*Debounce*) para no bombardear la API de REST Countries con una petición HTTP por cada carácter.
 
-```text
-Teclas:    t ──(60ms)── e ──(70ms)── g ──(espera debounceTime sin teclear)──> ¡Emite value: "teg"!
-Timers:    └── cancelado   └── cancelado  └─────────── completa ─────────────> 1 sola petición HTTP
-```
+![Línea temporal del patrón Debounce con effect y onCleanup al escribir teg](assets/images/country-debounce-timeline.svg)
 
 !!! note "¿Por qué colocar el Debounce en `SearchInput` y no en `CountryService`?"
     Por **Separación de Responsabilidades (SoC)**: el servicio (`CountryService`) tiene como única responsabilidad ejecutar peticiones HTTP y gestionar la caché, sin preocuparse de la velocidad a la que teclea el usuario. Es el componente visual de entrada (`SearchInput`) quien controla cuándo emitir el valor estabilizado hacia cualquier página que lo utilice.
@@ -71,17 +45,52 @@ Si cambiamos temporalmente `(keyup.enter)` por `(keyup)` en `search-input.html`,
   }
 ```
 
-*(Observa además cómo cuando borras todo el texto y `query` queda en `''`, `if (!params.query) return of([]);` en `rxResource` intercepta ese string vacío por ser falsy).*
+*(Observa además cómo, cuando borras todo el texto y `query` queda vacío (`''`), la condición `if (!params.query) return of([]);` en `rxResource` intercepta esa cadena vacía y devuelve un array vacío sin lanzar ninguna petición HTTP).*
 
-### Paso 2: Señal local `inputValue` y por qué `setTimeout` solo no basta
+### Paso 2: Primer intento con `effect()` + `setTimeout` (sin limpieza)
 
 En `src/app/country/components/search-input/search-input.ts` introducimos una señal reactiva local `inputValue` conectada al `<input>` mediante `(keyup)="inputValue.set(txtSearch.value)"`.
 
-Si dentro de `debounceEffect = effect(() => { ... })` solo pusiéramos un `setTimeout`, **no tendríamos debounce**: todas las pulsaciones seguirían emitiéndose, simplemente retrasadas N milisegundos.
+Para ver claramente por qué hace falta cancelar los temporizadores previos, probemos primero un `effect(() => ...)` **sin función de limpieza**, usando únicamente `setTimeout(..., 500)`:
 
-### Paso 3: El parámetro `onCleanup`, cuándo se ejecuta y parametrización
+```typescript title="src/app/country/components/search-input/search-input.ts (Paso 2: SIN onCleanup)" hl_lines="15-21"
+import { Component, effect, input, output, signal } from '@angular/core';
 
-El secreto está en utilizar el callback **`onCleanup`** que Angular inyecta automáticamente como primer argumento de `effect((onCleanup) => { ... })`:
+@Component({
+  selector: 'country-search-input',
+  imports: [],
+  templateUrl: './search-input.html',
+})
+export class SearchInput {
+  placeholder = input('Buscar');
+  value = output<string>();
+
+  inputValue = signal<string>('');
+
+  debounceEffect = effect(() => {
+    const value = this.inputValue();
+
+    const timeout = setTimeout(() => {
+      this.value.emit(value);
+    }, 500);
+  });
+}
+```
+
+**¿Qué ocurre si pruebas esto en el navegador y escribes `"teg"` rápido?**
+En la consola seguirán apareciendo **las 3 emisiones** (`"t"`, `"te"` y `"teg"`), simplemente retrasadas 500 ms cada una. No hemos conseguido *debounce*: como nadie apaga los relojes anteriores, todos terminan cumpliéndose y disparando `this.value.emit(...)`.
+
+### Paso 3: La función de limpieza `onCleanup` (`EffectCleanupRegisterFn`) y parametrización
+
+Si pasas el ratón sobre `effect(...)` en VS Code, verás su firma real en TypeScript:
+
+```typescript
+effectFn: (onCleanup: EffectCleanupRegisterFn) => void
+```
+
+Fíjate en el tipo **`EffectCleanupRegisterFn`** (*función para registrar una limpieza*): Angular nos entrega automáticamente como primer parámetro una herramienta llamada `onCleanup` para que **registremos** qué código debe ejecutarse **antes** de que el efecto vuelva a dispararse (o cuando el componente se destruya).
+
+Añadimos `onCleanup(() => clearTimeout(timeout))` y convertimos el tiempo en un `input` configurable (`debounceTime = input(1000)`):
 
 === "search-input.ts (Con Debounce)"
     ```typescript title="src/app/country/components/search-input/search-input.ts" hl_lines="10 14 16-26"
@@ -142,12 +151,46 @@ El secreto está en utilizar el callback **`onCleanup`** que Angular inyecta aut
     />
     ```
 
-!!! tip "¿Cómo funciona exactamente `effect((onCleanup) => ...)`?"
-    1. **Lectura síncrona obligatoria:** `const value = this.inputValue();` debe ejecutarse fuera del `setTimeout` porque Angular solo registra como dependencias del `effect` las señales leídas de forma síncrona durante su cuerpo principal.
-    2. **Los dos momentos en los que se dispara `onCleanup`:**
-       * **Antes de reejecutar el efecto (2.ª, 3.ª, 4.ª vez...):** en cuanto el usuario teclea otra letra, `inputValue()` cambia; Angular ejecuta primero `clearTimeout(timeout)` cancelando la emisión anterior pendiente y arranca un nuevo temporizador desde cero.
-       * **Al destruir el componente:** si el usuario cambia de ruta antes de que venza el temporizador, `onCleanup` lo limpia evitando emisiones huérfanas o fugas de memoria.
-    3. **Retirar el `return of([]);` temporal:** una vez verificado en consola que solo se emite al dejar de teclear, elimina el `return of([]);` de prueba en `CountryService`.
+!!! tip "¿Cómo funciona paso a paso `effect((onCleanup) => ...)`?"
+    1. **Qué hacen `setTimeout` y `clearTimeout` (JavaScript nativo):**
+        - **`setTimeout(funcion, milisegundos)`:** programa una «alarma» en el navegador para ejecutar `funcion` cuando pasen `milisegundos` (por ejemplo, `this.debounceTime()`). Además, devuelve un **identificador numérico** que guardamos en `const timeout`.
+        - **`clearTimeout(timeout)`:** apaga esa alarma usando su identificador antes de que suene. Si se llama a tiempo, `this.value.emit(value)` **nunca llega a ejecutarse**.
+
+    2. **¿Por qué `onCleanup` aparece arriba en `effect((onCleanup) => ...)` y otra vez abajo?**
+        Puede parecer que arriba se pasa y abajo se «declara», pero en realidad **abajo NO se declara nada: se llama a una función que te dio Angular**.
+
+        Piensa que el nombre `onCleanup` lo eliges tú (Angular no lo mira). Si lo llamaras `registrarLimpieza` y separases las dos funciones flecha, verías exactamente qué ocurre:
+
+        ```typescript
+        effect((registrarLimpieza) => {            // 1. Angular te entrega esta función arriba
+          const value = this.inputValue();
+          const timeout = setTimeout(() => this.value.emit(value), this.debounceTime());
+
+          const miLimpieza = () => {               // 2. Creas la función que cancela ESTE timeout
+            clearTimeout(timeout);
+          };
+
+          registrarLimpieza(miLimpieza);           // 3. LLAMAS a la función de Angular y se la entregas
+        });
+        ```
+
+        Angular guarda `miLimpieza` en una lista interna (sin ejecutarla todavía) y la ejecutará cuando toque reiniciar o destruir este `effect`.
+
+    3. **Por qué `const value = this.inputValue()` va fuera del `setTimeout`:**
+        Angular solo sabe qué señales debe vigilar si se leen **directamente en el cuerpo del `effect`** (en el momento en que arranca). Si pusieras `this.inputValue()` dentro del `setTimeout`, como ese bloque se ejecuta más tarde, Angular no detectaría la señal y el `effect` **no volvería a dispararse** al escribir.
+
+    4. **Qué ocurre paso a paso cuando el usuario escribe `"m"` → `"ma"`:**
+        - **Paso 1 (tecleas `"m"`):** `inputValue()` pasa a `"m"`. Se ejecuta el `effect`, programa un temporizador (#1) de `300 ms` y entrega a `onCleanup` la función para cancelarlo *(ojo: en este momento `clearTimeout` todavía **no** se ejecuta)*.
+        - **Paso 2 (100 ms después tecleas `"a"`):** `inputValue()` cambia a `"ma"`. **Antes** de volver a ejecutar el `effect`, Angular ejecuta la limpieza guardada en el Paso 1 (`clearTimeout(timeout)` **cancela el temporizador #1**) y a continuación arranca un temporizador nuevo (#2) de `300 ms` para `"ma"`.
+        - **Paso 3 (dejas de escribir):** pasan los `300 ms` sin nuevas pulsaciones, nadie cancela el temporizador #2 y finalmente se ejecuta `this.value.emit("ma")`.
+
+        ![Secuencia interna de teclas, effect, onCleanup y setTimeout al escribir m y a](assets/images/country-effect-oncleanup-pasos.svg)
+
+    5. **Qué pasa si el usuario cambia de página antes de los `300 ms`:**
+        Al destruirse el componente, Angular también ejecuta la última función entregada a `onCleanup` para cancelar el temporizador pendiente y evitar que dispare una búsqueda en una pantalla que ya se ha cerrado.
+
+    6. **Paso final — Retirar el `return of([]);` temporal:**
+        Una vez comprobado en consola que solo se emite cuando dejas de teclear, borra el `return of([]);` de prueba en `CountryService` para que vuelvan a ejecutarse las peticiones reales a la API.
 
 ---
 
@@ -176,18 +219,29 @@ Al buscar automáticamente con el debounce, términos cortos como `"te"` o `"an"
     };
 ```
 
-### 2.2. ¿Por qué `Map` frente a `Set` o un Objeto `{}`?
+### 2.2. ¿Por qué `Map` frente a `Record` (GifsApp), `Set` o un Objeto `{}`?
 
-!!! info "📖 Concepto Clave: Map vs Set vs Object"
+En **GifsApp** usamos **`Record<string, Gif[]>`** dentro de una `signal()`, mientras que aquí en **CountryApp** utilizamos **`Map<string, Country[]>`**. ¿Por qué cambiamos?
+
+!!! info "📖 Concepto Clave: `Map` vs `Record` vs `Set`"
+    * **`Record<K, V>` (Objeto literal `{}` de JS):** `Record` es un tipo de utilidad de TypeScript, pero en tiempo de ejecución sigue siendo un **objeto plano `{}`**. Es ideal cuando necesitas **serializar a JSON** (por ejemplo, para guardar en `localStorage` como en GifsApp) o trabajar con objetos inmutables (`{ ...cache, [key]: value }`). Sin embargo, hereda propiedades de `Object.prototype` (buscar la clave `"toString"` o `"constructor"` devolvería una función nativa en lugar de `undefined`) y no tiene `.size` ni `.clear()`.
     * **`Set<T>`:** almacena únicamente valores únicos (como un array sin duplicados), pero **no** permite asociar una clave de búsqueda (`"madrid"`) con un resultado (`Country[]`).
-    * **Objeto literal `{}`:** sus claves se convierten siempre en `string` y hereda propiedades de `Object.prototype` (`toString`, `constructor`).
-    * **`Map<K, V>`:** colección clave-valor nativa optimizada para búsquedas, inserciones y comprobaciones frecuentes con una API expresiva (`.has(key)`, `.get(key)`, `.set(key, value)`), donde la clave puede ser un `string` o un tipo unión como `Region`.
+    * **`Map<K, V>` (elegido aquí):** colección clave-valor nativa optimizada para cachés dinámicas en memoria. Ofrece una API limpia (`.has(key)`, `.get(key)`, `.set(key, value)`, `.clear()`, `.size`), **evita colisiones** con propiedades heredadas (`toString`, `constructor`) y acepta claves tipadas como `string` o el tipo unión `Region`.
+
+| Criterio | `Record<K, V>` (GifsApp) | `Map<K, V>` (CountryApp) | `Set<T>` |
+| :--- | :--- | :--- | :--- |
+| **Naturaleza en JS** | Objeto plano `{}` | Colección diccionario nativa (clave → valor) | Colección nativa de valores únicos (sin clave) |
+| **Operaciones** | `obj[key]`, `Object.keys(obj).length` | `.has(k)`, `.get(k)`, `.set(k, v)`, `.size`, `.clear()` | `.add(v)`, `.has(v)`, `.delete(v)`, `.size`, `.clear()` |
+| **Riesgo de colisión** | Sí (`toString`, `constructor`...) | Ninguno (espacio de claves limpio) | Ninguno (solo almacena valores únicos) |
+| **Guardar en `localStorage`** | Directo con `JSON.stringify()` | Requiere `Array.from(map.entries())` | Requiere `Array.from(set)` o `[...set]` |
+| **Cuándo elegirlo** | Caché en `signal()` o persistencia JSON | Caché pura en memoria dentro de un servicio | Listas sin duplicados (ej. etiquetas, IDs ya visitados) |
+| **Documentación oficial** | [MDN `Object`](https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/Object) · [TS `Record`](https://www.typescriptlang.org/docs/handbook/utility-types.html#recordkeys-type) | [MDN `Map`](https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/Map) | [MDN `Set`](https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/Set) |
 
 ### 2.3. Flujo *Cache Hit* (`of(...)`) vs *Cache Miss* (`tap(...)`) en `CountryService`
 
 Declaramos almacenes privados independientes por endpoint (`queryCacheCapital` y `queryCacheCountry`, más `queryCacheRegion` que añadiremos en el punto 3) dentro de `CountryService` decorado con **`@Service()`** en Angular 22:
 
-```typescript title="src/app/country/services/country.service.ts (REST Countries v5 con Caché en Capital y País)" hl_lines="1 5-7 11 13-14 16-17 23-25 35 49-51 60"
+```typescript title="src/app/country/services/country.service.ts (REST Countries v5 con Caché en Capital y País)" hl_lines="3 17-18 23-26 38 51-53 64"
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
 import { map, Observable, catchError, throwError, delay, of, tap } from 'rxjs';
@@ -287,112 +341,119 @@ export type Region =
   | 'Antarctic';
 ```
 
-### Paso 2: Añadir `queryCacheRegion` y `searchByRegion(region: Region)` en `CountryService`
+### Paso 2: Implementar `searchByRegion` y `ByRegionPage`
 
-Añadimos el mapa privado `private queryCacheRegion = new Map<Region, Country[]>();` y el método correspondiente en `CountryService`:
+Con el tipo `Region` definido, ya tienes todo lo necesario para construir la pantalla completa reutilizando lo aprendido sobre caché `Map`, `rxResource` y `CountryList`:
 
-```typescript title="src/app/country/services/country.service.ts (Método searchByRegion en v5)" hl_lines="1 6-8 10-14 16-19"
-  private queryCacheRegion = new Map<Region, Country[]>();
+!!! tip "🧩 Tarea Práctica: Búsqueda por Región Geográfica (`CountryService` + `ByRegionPage`)"
+    1. **En `CountryService`:**
+        - Declara una nueva caché privada `queryCacheRegion` de tipo `Map<Region, Country[]>`.
+        - Implementa `searchByRegion(region: Region): Observable<Country[]>` consultando el endpoint `${environment.restCountriesApiUrl}/region/${region}` con tus cabeceras `headers`, `params: { limit: 100 }` *(REST Countries v5 pagina por defecto a 25; 100 es el máximo del plan gratuito)*, transformación con `CountryMapper`, guardado en `queryCacheRegion` y gestión de errores con `catchError`.
+    2. **En `ByRegionPage` (`by-region-page.ts` y `by-region-page.html`):**
+        - Define el array `regions: Region[]` con las 6 regiones y una señal `selectedRegion = signal<Region | null>(null)`.
+        - Dibuja los 6 botones con `@for` aplicando la clase activa `btn-primary` únicamente al botón de la región seleccionada (`selectedRegion() === region`).
+        - Conecta `rxResource` (`params` + `stream`) a `countryService.searchByRegion(...)` (devolviendo `of([])` si no hay región seleccionada) y pasa los resultados y estados a `<country-list />`.
 
-  searchByRegion(region: Region): Observable<Country[]> {
-    const url = `${environment.restCountriesApiUrl}/region/${region}`;
+??? success "Ver solución propuesta (`searchByRegion` y `ByRegionPage`)"
+    === "country.service.ts (searchByRegion)"
+        ```typescript title="src/app/country/services/country.service.ts (Método searchByRegion en v5)" hl_lines="1 6-8 10-14 16-19"
+          private queryCacheRegion = new Map<Region, Country[]>();
 
-    if (this.queryCacheRegion.has(region)) {
-      return of(this.queryCacheRegion.get(region) ?? []);
-    }
+          searchByRegion(region: Region): Observable<Country[]> {
+            const url = `${environment.restCountriesApiUrl}/region/${region}`;
 
-    return this.http
-      .get<RESTCountriesV5Response>(url, {
-        headers: this.headers,
-        params: { limit: 100 }, // v5 pagina por defecto a 25 resultados; 100 es el máximo del plan gratuito
-      })
-      .pipe(
-        map((resp) =>
-          CountryMapper.mapRestCountryArrayToCountryArray(resp.data.objects)
-        ),
-        tap((countries) => this.queryCacheRegion.set(region, countries)),
-        catchError((error) => {
-          console.log('Error fetching ', error);
-          return throwError(
-            () => new Error(`No se pudieron obtener países de la región «${region}»`)
-          );
+            if (this.queryCacheRegion.has(region)) {
+              return of(this.queryCacheRegion.get(region) ?? []);
+            }
+
+            return this.http
+              .get<RESTCountriesV5Response>(url, {
+                headers: this.headers,
+                params: { limit: 100 }, // v5 pagina por defecto a 25 resultados; 100 es el máximo del plan gratuito
+              })
+              .pipe(
+                map((resp) =>
+                  CountryMapper.mapRestCountryArrayToCountryArray(resp.data.objects)
+                ),
+                tap((countries) => this.queryCacheRegion.set(region, countries)),
+                catchError((error) => {
+                  console.log('Error fetching ', error);
+                  return throwError(
+                    () => new Error(`No se pudieron obtener países de la región «${region}»`)
+                  );
+                })
+              );
+          }
+        ```
+
+    === "by-region-page.ts (Fase 1)"
+        ```typescript title="src/app/country/pages/by-region-page/by-region-page.ts (Fase inicial)" hl_lines="26 28-35"
+        import { Component, inject, signal } from '@angular/core';
+        import { rxResource } from '@angular/core/rxjs-interop';
+        import { of } from 'rxjs';
+
+        import { CountryList } from '../../components/country-list/country-list';
+        import { Region } from '../../interfaces/region.type';
+        import { CountryService } from '../../services/country.service';
+
+        @Component({
+          selector: 'app-by-region-page',
+          imports: [CountryList],
+          templateUrl: './by-region-page.html',
         })
-      );
-  }
-```
+        export class ByRegionPage {
+          countryService = inject(CountryService);
 
-*(Nota sobre el repositorio del curso: en la rama original `fin-seccion-11` hubo un pequeño error tipográfico al comprobar `this.queryCacheCountry.has(region)` en lugar de `this.queryCacheRegion.has(region)`. Aquí lo corregimos usando `this.queryCacheRegion` para que la caché de regiones funcione correctamente).*
+          public regions: Region[] = [
+            'Africa',
+            'Americas',
+            'Asia',
+            'Europe',
+            'Oceania',
+            'Antarctic',
+          ];
 
-### Paso 3: Implementar `ByRegionPage` (Fase inicial con `signal()`)
+          selectedRegion = signal<Region | null>(null);
 
-En la primera fase declaramos `selectedRegion = signal<Region | null>(null)` y enlazamos `rxResource` (en la Sección 4 evolucionará a `linkedSignal` + validación de URL):
+          countryResource = rxResource({
+            params: () => ({ region: this.selectedRegion() }),
+            stream: ({ params }) => {
+              if (!params.region) return of([]);
 
-=== "by-region-page.ts (Fase 1)"
-    ```typescript title="src/app/country/pages/by-region-page/by-region-page.ts (Fase inicial)" hl_lines="26 28-35"
-    import { Component, inject, signal } from '@angular/core';
-    import { rxResource } from '@angular/core/rxjs-interop';
-    import { of } from 'rxjs';
-
-    import { CountryList } from '../../components/country-list/country-list';
-    import { Region } from '../../interfaces/region.type';
-    import { CountryService } from '../../services/country.service';
-
-    @Component({
-      selector: 'app-by-region-page',
-      imports: [CountryList],
-      templateUrl: './by-region-page.html',
-    })
-    export class ByRegionPage {
-      countryService = inject(CountryService);
-
-      public regions: Region[] = [
-        'Africa',
-        'Americas',
-        'Asia',
-        'Europe',
-        'Oceania',
-        'Antarctic',
-      ];
-
-      selectedRegion = signal<Region | null>(null);
-
-      countryResource = rxResource({
-        params: () => ({ region: this.selectedRegion() }),
-        stream: ({ params }) => {
-          if (!params.region) return of([]);
-
-          return this.countryService.searchByRegion(params.region);
-        },
-      });
-    }
-    ```
-
-=== "by-region-page.html"
-    ```html title="src/app/country/pages/by-region-page/by-region-page.html" hl_lines="6-13"
-    <h1 class="text-2xl">Por región</h1>
-    <h3 class="text-lg">Seleccione una región</h3>
-
-    <section class="row mt-2">
-      <div class="flex-col">
-        @for (region of regions; track region) {
-        <button
-          class="btn mr-2 btn-outline w-[100px]"
-          (click)="selectedRegion.set(region)"
-          [class.btn-primary]="selectedRegion() === region"
-        >
-          {{ region }}
-        </button>
+              return this.countryService.searchByRegion(params.region);
+            },
+          });
         }
-      </div>
-    </section>
+        ```
 
-    <country-list
-      [countries]="countryResource.value() ?? []"
-      [errorMessage]="countryResource.error()"
-      [isEmpty]="countryResource.value()?.length === 0"
-      [isLoading]="countryResource.isLoading()"
-    />
-    ```
+    === "by-region-page.html"
+        ```html title="src/app/country/pages/by-region-page/by-region-page.html" hl_lines="6-13"
+        <h1 class="text-2xl">Por región</h1>
+        <h3 class="text-lg">Seleccione una región</h3>
+
+        <section class="row mt-2">
+          <div class="flex-col">
+            @for (region of regions; track region) {
+            <button
+              class="btn mr-2 btn-outline w-[100px]"
+              (click)="selectedRegion.set(region)"
+              [class.btn-primary]="selectedRegion() === region"
+            >
+              {{ region }}
+            </button>
+            }
+          </div>
+        </section>
+
+        <country-list
+          [countries]="countryResource.value() ?? []"
+          [errorMessage]="countryResource.error()"
+          [isEmpty]="countryResource.value()?.length === 0"
+          [isLoading]="countryResource.isLoading()"
+        />
+        ```
+
+*(Nota sobre el repositorio del curso: en la rama original `fin-seccion-11` hubo un pequeño error tipográfico al comprobar `this.queryCacheCountry.has(region)` en lugar de `this.queryCacheRegion.has(region)`. En la solución anterior lo corregimos usando `this.queryCacheRegion` para que la caché de regiones funcione correctamente).*
 
 ---
 
@@ -404,18 +465,23 @@ Podríamos pensar en guardar un `lastQuery` en `CountryService`, pero esa soluci
 
 !!! info "📖 Para saber más: Manual de Referencia"
     Para profundizar en `linkedSignal()`, `ActivatedRoute` y navegación con `queryParams`, consulta:
+
     * **[Manual de Referencia: 05. Signals y Reactividad (`linkedSignal`)](manual/05-signals.md#linkedsignal)**
     * **[Manual de Referencia: 11. Angular Router y Navegación](manual/11-router.md)**
 
 ### Fase 1: Lectura del `queryParam` inicial e hidratación con `linkedSignal()`
 
+!!! note "📖 ¿Qué significa «hidratar» un componente?"
+    En desarrollo web, **hidratar** el estado consiste en **precargar las señales y los campos de un componente nada más arrancar con un dato externo** (en este caso, el parámetro `?query=madrid` de la URL), en lugar de dejarlos vacíos por defecto. Sirve para que, al recargar la página o volver atrás, la pantalla «recupere la memoria» y muestre inmediatamente la búsqueda anterior. *(Nota: en aplicaciones SSR también se llama hidratación al proceso por el que Angular activa en el navegador el HTML generado en el servidor; aquí lo usamos en su sentido de precarga de estado desde la URL).*
+
 Cuando entramos a `/country/by-capital?query=madrid`, necesitamos que ocurran dos cosas a la vez:
+
 1. Que `ByCapitalPage` lea `?query=madrid` al montarse.
 2. Que `<country-search-input>` rellene la caja de texto con `"madrid"`.
 
 #### ¿Por qué necesitamos `linkedSignal()` y no solo `signal()` o `computed()`?
 
-* Si usamos `inputValue = signal<string>('')`, ignorará el `[initialValue]` que le pasa el padre y tras `debounceTime` milisegundos emitirá `""`, **borrando `"madrid"` de los resultados**.
+* Si usamos `inputValue = signal<string>('')`, ignora el `[initialValue]` (`"madrid"`) que le pasa el padre. Como `debounceEffect` **se ejecuta siempre una primera vez al crearse el componente** (aunque nadie haya tecleado nada), leerá `""` y tras `debounceTime` milisegundos ejecutará `this.value.emit("")`; el padre recibirá `(value)="query.set($event)"` y ejecutará `query.set("")`, **sobrescribiendo `"madrid"` y borrando los resultados de la pantalla**.
 * Si usáramos `computed(() => this.initialValue() ?? '')`, sería **de solo lectura** y no podríamos hacer `(keyup)="inputValue.set(txtSearch.value)"`.
 * **`linkedSignal()`** nos da exactamente lo mejor de ambos mundos: crea una **señal escribible** (`WritableSignal`) cuyo valor inicial se calcula automáticamente a partir de una función origen (`() => this.initialValue() ?? ''`) y que aun así podemos mutar con `.set()` al teclear.
 
@@ -490,11 +556,19 @@ Ahora leemos la fotografía inicial (`snapshot`) de la ruta en `ByCapitalPage` y
   query = linkedSignal(() => this.queryParam);
 ```
 
+!!! info "📖 ¿Por qué usamos `.snapshot` aquí en lugar de suscribirnos a `queryParamMap`?"
+    `ActivatedRoute` ofrece dos formas de leer los parámetros de consulta (`?query=...`):
+
+    * **Suscripción reactiva (`activatedRoute.queryParamMap.subscribe(...)` o `toSignal`):** mantiene un canal abierto que vuelve a emitir cada vez que cambia la URL **mientras sigues en la misma pantalla**. Es ideal cuando elementos externos (como un paginador `?page=2` o enlaces en una barra lateral) cambian los *query params* sin recrear el componente.
+    * **Lectura puntual (`.snapshot.queryParamMap.get('query')`):** toma una única **«foto fija»** en el instante en que se crea el componente, sin abrir ninguna suscripción. **Aquí es la opción adecuada** porque, una vez abierta `ByCapitalPage`, quien manda sobre la búsqueda es el propio usuario escribiendo en el buscador (y será el componente quien actualice la URL en la Fase 2, evitando así suscripciones innecesarias o posibles bucles).
+
+    *(Consulta más detalles en [Manual 11: Query Params (`queryParams`, `queryParamMap`)](manual/11-router.md#query-params-queryparams-queryparammap)).*
+
 ### Fase 2: Escritura dinámica de `queryParams` en la URL con `Router.navigate()`
 
 Con la Fase 1 ya podemos abrir directamente `/country/by-capital?query=madrid` y ver los resultados. Sin embargo, si el usuario borra `"madrid"` y busca `"tegu"`, la barra de direcciones sigue mostrando `?query=madrid`.
 
-Para mantener la URL sincronizada, inyectamos **`Router`** y navegamos programáticamente dentro del `loader` de `rxResource` justo después de comprobar `if (!request.query) return of([]);`:
+Para mantener la URL sincronizada, inyectamos **`Router`** y navegamos programáticamente dentro del `stream` de `rxResource` justo después de comprobar `if (!params.query) return of([]);`:
 
 === "ByCapitalPage (Completo)"
     ```typescript title="src/app/country/pages/by-capital-page/by-capital-page.ts" hl_lines="3 17-18 20 22 29-33"

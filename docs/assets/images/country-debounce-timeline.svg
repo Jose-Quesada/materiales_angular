@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 350" role="img" aria-label="Línea temporal del patrón Debounce con effect y onCleanup al escribir teg">
+  <defs>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08" />
+    </filter>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669" />
+    </marker>
+  </defs>
+
+  <!-- Lienzo -->
+  <rect x="8" y="8" width="1064" height="334" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.8" />
+
+  <!-- Cabecera -->
+  <rect x="8" y="8" width="1064" height="46" rx="16" fill="#0f172a" />
+  <rect x="8" y="34" width="1064" height="20" fill="#0f172a" />
+  <text x="540" y="36" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="16" font-weight="800" fill="#f8fafc" text-anchor="middle">Cómo funciona el Debounce con effect((onCleanup) =&gt; ...) al escribir "teg"</text>
+
+  <!-- Etiqueta fila 1: Pulsaciones -->
+  <text x="32" y="102" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#1e3a8a">1. Tecleo</text>
+  <text x="32" y="118" font-family="Consolas, monospace" font-size="11" fill="#64748b">(keyup)</text>
+
+  <!-- Línea de tiempo principal -->
+  <line x1="125" y1="106" x2="1030" y2="106" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow-slate)" />
+
+  <!-- Tecla T -->
+  <rect x="135" y="80" width="96" height="50" rx="10" fill="#2563eb" filter="url(#shadow)" />
+  <text x="183" y="103" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="800" fill="#ffffff" text-anchor="middle">Tecla "t"</text>
+  <text x="183" y="121" font-family="Consolas, monospace" font-size="11" fill="#dbeafe" text-anchor="middle">t = 0 ms</text>
+
+  <text x="276" y="96" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#475569" text-anchor="middle">+60 ms</text>
+
+  <!-- Tecla E -->
+  <rect x="322" y="80" width="96" height="50" rx="10" fill="#2563eb" filter="url(#shadow)" />
+  <text x="370" y="103" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="800" fill="#ffffff" text-anchor="middle">Tecla "e"</text>
+  <text x="370" y="121" font-family="Consolas, monospace" font-size="11" fill="#dbeafe" text-anchor="middle">"te"</text>
+
+  <text x="463" y="96" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#475569" text-anchor="middle">+70 ms</text>
+
+  <!-- Tecla G -->
+  <rect x="509" y="80" width="96" height="50" rx="10" fill="#2563eb" filter="url(#shadow)" />
+  <text x="557" y="103" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="800" fill="#ffffff" text-anchor="middle">Tecla "g"</text>
+  <text x="557" y="121" font-family="Consolas, monospace" font-size="11" fill="#dbeafe" text-anchor="middle">"teg"</text>
+
+  <!-- Ventana de espera debounceTime -->
+  <rect x="625" y="88" width="160" height="34" rx="17" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5" stroke-dasharray="5,3" />
+  <text x="705" y="109" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#065f46" text-anchor="middle">Espera debounceTime</text>
+
+  <!-- Resultado final -->
+  <rect x="808" y="76" width="236" height="58" rx="12" fill="#059669" filter="url(#shadow)" />
+  <text x="926" y="101" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff" text-anchor="middle">¡Emite value: "teg"!</text>
+  <text x="926" y="121" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#d1fae5" text-anchor="middle">1 sola petición HTTP</text>
+
+  <!-- Conectores verticales hacia Timers -->
+  <line x1="183" y1="130" x2="183" y2="174" stroke="#ef4444" stroke-width="2" stroke-dasharray="4,3" />
+  <line x1="370" y1="130" x2="370" y2="174" stroke="#ef4444" stroke-width="2" stroke-dasharray="4,3" />
+  <line x1="557" y1="130" x2="557" y2="174" stroke="#059669" stroke-width="2.2" />
+
+  <!-- Etiqueta fila 2: Temporizadores -->
+  <text x="32" y="200" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#0f172a">2. Timers</text>
+  <text x="32" y="216" font-family="Consolas, monospace" font-size="11" fill="#64748b">onCleanup</text>
+
+  <!-- Timer 1 Cancelado -->
+  <rect x="135" y="176" width="168" height="62" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="1.6" />
+  <text x="219" y="198" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="800" fill="#b91c1c" text-anchor="middle">Timer #1 CANCELADO</text>
+  <text x="219" y="216" font-family="Consolas, monospace" font-size="11" fill="#991b1b" text-anchor="middle">clearTimeout(t1)</text>
+  <text x="219" y="231" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10.5" fill="#7f1d1d" text-anchor="middle">No llegó a debounceTime</text>
+
+  <!-- Timer 2 Cancelado -->
+  <rect x="322" y="176" width="168" height="62" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="1.6" />
+  <text x="406" y="198" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="800" fill="#b91c1c" text-anchor="middle">Timer #2 CANCELADO</text>
+  <text x="406" y="216" font-family="Consolas, monospace" font-size="11" fill="#991b1b" text-anchor="middle">clearTimeout(t2)</text>
+  <text x="406" y="231" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10.5" fill="#7f1d1d" text-anchor="middle">Interrumpido por "g"</text>
+
+  <!-- Timer 3 Completado -->
+  <rect x="509" y="176" width="535" height="62" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8" />
+  <text x="776" y="198" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#065f46" text-anchor="middle">Timer #3 COMPLETADO · Sin nuevas pulsaciones</text>
+  <text x="776" y="218" font-family="Consolas, monospace" font-size="11.5" fill="#047857" text-anchor="middle">this.value.emit("teg")  →  rxResource dispara GET /capitals?q=teg</text>
+
+  <!-- Resumen inferior -->
+  <rect x="30" y="264" width="1014" height="58" rx="10" fill="#ffffff" stroke="#cbd5e1" />
+  <text x="537" y="288" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">Regla clave: cada vez que cambia inputValue(), Angular ejecuta onCleanup() ANTES de volver a lanzar el effect().</text>
+  <text x="537" y="308" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#475569" text-anchor="middle">Así se ahorran peticiones innecesarias ("t", "te") y la API solo recibe la búsqueda final estabilizada ("teg").</text>
+</svg>

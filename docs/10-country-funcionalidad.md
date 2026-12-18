@@ -20,47 +20,7 @@ En esta sección conectamos **CountryApp** con datos reales procedentes de la **
     * **Presentational State Inputs:** `CountryList` renderiza estados de error, carga y vacío recibidos desde cualquier página contenedor.
 * **Código Fuente de Referencia (original v3.1):** [GitHub - DevTalles CountryApp (fin-seccion-10)](https://github.com/DevTalles-corp/angular-country-app/tree/fin-seccion-10) *(adaptado en esta guía a REST Countries v5)*.
 
-``` mermaid
-flowchart TD
-    subgraph CapaAPI ["1. API Externa · REST Countries v5 (Bearer API Key)"]
-        direction LR
-        E1["<b>Por Capital</b><br/><code>/capitals?q=</code>"]
-        E2["<b>Por Nombre</b><br/><code>/name?q=</code>"]
-        E3["<b>Por Código Alpha</b><br/><code>/codes.alpha_2/{code}</code>"]
-    end
-
-    subgraph CapaServicio ["2. Servicio @Service() y Capa Anticorrupción"]
-        direction LR
-        HTTP["<b>HttpClient + Headers</b><br/><code>Authorization: Bearer</code><br/><code>resp.data.objects</code>"] --> Service["<b>CountryService</b><br/><code>@Service()</code><br/><code>catchError</code> / <code>throwError</code>"] --> Mapper["<b>CountryMapper</b><br/><code>RESTCountry</code> → <code>Country</code><br/><i>Traducción al español</i>"]
-    end
-
-    subgraph CapaReactiva ["3. Reactividad Asíncrona Declarativa"]
-        direction LR
-        RxRes["<b>rxResource()</b><br/><code>.value()</code> · <code>.isLoading()</code> · <code>.error()</code> · <code>.hasValue()</code>"]
-    end
-
-    subgraph CapaPresentacion ["4. Vistas y Detalle"]
-        direction LR
-        List["<b>CountryList</b><br/>Estados de carga, error, vacío<br/>y <code>DecimalPipe</code>"]
-        Detail["<b>CountryPage</b><br/><code>CountryInformation</code> + <code>NotFound</code><br/>+ navegación con <code>Location</code>"]
-    end
-
-    CapaAPI ==> CapaServicio ==> CapaReactiva ==> CapaPresentacion
-
-    style CapaAPI fill:#fff8e1,stroke:#f57c00,stroke-width:1.5px
-    style CapaServicio fill:#e3f2fd,stroke:#1976d2,stroke-width:1.5px
-    style CapaReactiva fill:#f3e5f5,stroke:#7b1fa2,stroke-width:1.5px
-    style CapaPresentacion fill:#e8f5e9,stroke:#388e3c,stroke-width:1.5px
-    style E1 fill:#ffffff,stroke:#fb8c00
-    style E2 fill:#ffffff,stroke:#fb8c00
-    style E3 fill:#ffffff,stroke:#fb8c00
-    style HTTP fill:#ffffff,stroke:#1976d2
-    style Service fill:#ffffff,stroke:#1976d2
-    style Mapper fill:#ffffff,stroke:#1976d2
-    style RxRes fill:#ffffff,stroke:#7b1fa2
-    style List fill:#ffffff,stroke:#388e3c
-    style Detail fill:#ffffff,stroke:#388e3c
-```
+![Arquitectura completa de CountryApp con REST Countries v5, CountryService, rxResource y Vistas](assets/images/country-arquitectura-v5.svg)
 
 ---
 
@@ -578,7 +538,7 @@ Como la población viene en un número entero largo (por ejemplo `48373336`), im
 
 ### 2.4. Del atajo directo al objeto *Observer* (`{ next, error }`) en `ByCapitalPage`
 
-Con el camino feliz ya funcionando en pantalla, observa qué ocurre si buscas una capital inexistente o si falla la conexión: la función directa `.subscribe((countries) => ...)` **no evita peticiones duplicadas** mientras se está cargando y **no captura los errores** lanzados por `throwError` en `CountryService`. Para resolverlo añadimos las señales `isLoading` e `isError` y pasamos un **objeto Observador (*Observer*)** completo:
+Con la búsqueda básica ya funcionando en pantalla, observa qué ocurre si buscas una capital inexistente o si falla la conexión: la función directa `.subscribe((countries) => ...)` **no evita peticiones duplicadas** mientras se está cargando y **no captura los errores** lanzados por `throwError` en `CountryService`. Para resolverlo añadimos las señales `isLoading` e `isError` y pasamos un **objeto Observador (*Observer*)** completo:
 
 ```typescript title="src/app/country/pages/by-capital-page/by-capital-page.ts (Fase 1: Manual)" hl_lines="13 15-17 21 23-35"
 import { Component, inject, signal } from '@angular/core';
@@ -1247,7 +1207,16 @@ Para la interfaz combinamos las tarjetas **`stats`** de DaisyUI (Población, Nom
 
 ### 5.4. Página Orquestadora `CountryPage`
 
-Con `NotFound` (`5.2`) y `CountryInformation` (`5.3`) ya creados, implementamos `CountryPage`. Captura el segmento dinámico `:code` de la URL mediante `inject(ActivatedRoute).snapshot.params['code']`, consulta el país con `rxResource` y decide qué subcomponente mostrar en función del estado del recurso (`error()`, `isLoading()`, `hasValue()`). Este es el código completo de ambos archivos:
+Con `NotFound` (`5.2`) y `CountryInformation` (`5.3`) ya creados, implementamos `CountryPage`. Captura el segmento dinámico `:code` de la URL mediante `inject(ActivatedRoute).snapshot.params['code']`, consulta el país con `rxResource` y decide qué subcomponente mostrar en función del estado del recurso (`error()`, `isLoading()`, `hasValue()`).
+
+!!! info "📖 Primera vez en el curso: `ActivatedRoute` y `.snapshot`"
+    * **`ActivatedRoute`:** es el servicio de `@angular/router` que representa la **ruta activa** en pantalla y nos da acceso a sus parámetros dinámicos (`:code`), *query params*, etc.
+    * **`.snapshot` («foto fija»):** captura el valor de `params['code']` una única vez, en el instante en que Angular crea el componente `CountryPage`. Aquí funciona perfectamente porque siempre llegamos desde una página de búsqueda (`/country/by-capital` → `/country/by/ESP`).
+    * **Limitación importante:** si en una aplicación navegases directamente de `/country/by/ESP` a `/country/by/FRA` reutilizando la misma instancia de `CountryPage`, `.snapshot` **no se actualizaría** y seguiría mostrando `ESP`. En ese caso habría que suscribirse al Observable `params` (por ejemplo con `toSignal`) o activar `withComponentInputBinding()`.
+
+    Consulta la comparativa completa en **[Manual de Referencia: 11. ActivatedRoute (`snapshot` vs observable)](manual/11-router.md#activatedroute-parammap-snapshot-vs-observable)**.
+
+Este es el código completo de ambos archivos:
 
 === "country-page.ts"
     ```typescript title="src/app/country/pages/country-page/country-page.ts" hl_lines="14 17-22"

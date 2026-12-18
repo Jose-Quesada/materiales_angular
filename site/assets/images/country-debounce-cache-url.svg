@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 580" role="img" aria-label="Flujo completo de CountryApp: Debounce con Signals, Persistencia en URL, Caché Map en CountryService y Renderizado en CountryList">
+  <defs>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08" />
+    </filter>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb" />
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669" />
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706" />
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+    </marker>
+  </defs>
+
+  <!-- Lienzo principal -->
+  <rect x="8" y="8" width="1104" height="564" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.8" />
+
+  <!-- Cabecera superior -->
+  <rect x="8" y="8" width="1104" height="52" rx="16" fill="#0f172a" />
+  <rect x="8" y="40" width="1104" height="20" fill="#0f172a" />
+  <text x="560" y="33" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="18" font-weight="800" fill="#f8fafc" text-anchor="middle">CountryApp Avanzado: Debounce con Signals, URL Query Params y Caché Map</text>
+  <text x="560" y="51" font-family="Consolas, monospace" font-size="11.5" fill="#94a3b8" text-anchor="middle">SearchInput (onCleanup) → Router / linkedSignal → CountryService (Map Hit/Miss) → &lt;country-list /&gt;</text>
+
+  <!-- BLOQUE 1: Debounce Reactivo (Izquierda superior) -->
+  <rect x="30" y="80" width="500" height="162" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="30" y="80" width="500" height="28" rx="12" fill="#2563eb" />
+  <rect x="30" y="96" width="500" height="12" fill="#2563eb" />
+  <text x="280" y="99" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#ffffff" text-anchor="middle">1. Debounce Reactivo con Signals (SearchInput)</text>
+
+  <rect x="48" y="122" width="464" height="46" rx="8" fill="#eff6ff" stroke="#93c5fd" />
+  <text x="280" y="141" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="700" fill="#1e3a8a" text-anchor="middle">Tecleo en &lt;input&gt;</text>
+  <text x="280" y="159" font-family="Consolas, monospace" font-size="11.5" fill="#1d4ed8" text-anchor="middle">(keyup)="inputValue.set(txtSearch.value)"</text>
+
+  <rect x="48" y="180" width="464" height="48" rx="8" fill="#f8fafc" stroke="#cbd5e1" />
+  <text x="280" y="200" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">effect((onCleanup) =&gt; ...)</text>
+  <text x="280" y="218" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#475569" text-anchor="middle">Cancela el timer previo con clearTimeout y emite tras debounceTime()</text>
+
+  <!-- Flecha 1 -> 2 -->
+  <line x1="530" y1="161" x2="584" y2="161" stroke="#7c3aed" stroke-width="2.4" marker-end="url(#arrow-purple)" />
+
+  <!-- BLOQUE 2: Persistencia y Validación en URL (Derecha superior) -->
+  <rect x="590" y="80" width="500" height="162" rx="12" fill="#ffffff" stroke="#7c3aed" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="590" y="80" width="500" height="28" rx="12" fill="#7c3aed" />
+  <rect x="590" y="96" width="500" height="12" fill="#7c3aed" />
+  <text x="840" y="99" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#ffffff" text-anchor="middle">2. Persistencia y Validación en URL (Query Params)</text>
+
+  <rect x="608" y="122" width="464" height="46" rx="8" fill="#f5f3ff" stroke="#c4b5fd" />
+  <text x="840" y="141" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="700" fill="#5b21b6" text-anchor="middle">Hidratación Inicial al recargar o compartir enlace</text>
+  <text x="840" y="159" font-family="Consolas, monospace" font-size="11.5" fill="#6d28d9" text-anchor="middle">ActivatedRoute.snapshot.queryParamMap → linkedSignal()</text>
+
+  <rect x="608" y="180" width="464" height="48" rx="8" fill="#f8fafc" stroke="#cbd5e1" />
+  <text x="840" y="200" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">router.navigate([], &#123; queryParams &#125;)</text>
+  <text x="840" y="218" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#475569" text-anchor="middle">Actualiza la barra: ?query=madrid o ?region=Americas</text>
+
+  <!-- Conector 2 -> 3 -->
+  <path d="M 840 242 L 840 264 L 560 264 L 560 282" stroke="#475569" stroke-width="2.2" fill="none" marker-end="url(#arrow-slate)" />
+
+  <!-- BLOQUE 3: CountryService Caché Map -->
+  <rect x="30" y="286" width="1060" height="176" rx="14" fill="#ffffff" stroke="#334155" stroke-width="1.8" filter="url(#shadow)" />
+  <rect x="30" y="286" width="1060" height="28" rx="14" fill="#1e293b" />
+  <rect x="30" y="302" width="1060" height="12" fill="#1e293b" />
+  <text x="560" y="305" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#f8fafc" text-anchor="middle">3. CountryService (@Service()) · Caché en Memoria con Map</text>
+
+  <!-- Pregunta clave -->
+  <rect x="340" y="324" width="440" height="32" rx="8" fill="#f1f5f9" stroke="#94a3b8" />
+  <text x="560" y="345" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="middle">¿Existe la clave (query / region) en el Map?</text>
+
+  <path d="M 430 356 L 285 378" stroke="#059669" stroke-width="2.2" fill="none" marker-end="url(#arrow-green)" />
+  <path d="M 690 356 L 835 378" stroke="#d97706" stroke-width="2.2" fill="none" marker-end="url(#arrow-amber)" />
+
+  <!-- Cache HIT -->
+  <rect x="54" y="382" width="465" height="66" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8" />
+  <text x="286" y="403" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#065f46" text-anchor="middle">SÍ · CACHE HIT (Respuesta inmediata)</text>
+  <text x="286" y="423" font-family="Consolas, monospace" font-size="12" fill="#047857" text-anchor="middle">return of(this.queryCache.get(query)!);</text>
+  <text x="286" y="440" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11" fill="#065f46" text-anchor="middle">0 ms de latencia · 0 peticiones HTTP</text>
+
+  <!-- Cache MISS -->
+  <rect x="601" y="382" width="465" height="66" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.8" />
+  <text x="833" y="403" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#92400e" text-anchor="middle">NO · CACHE MISS (Primera búsqueda)</text>
+  <text x="833" y="423" font-family="Consolas, monospace" font-size="12" fill="#b45309" text-anchor="middle">http.get(...) → tap(countries =&gt; cache.set(query, countries))</text>
+  <text x="833" y="440" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11" fill="#92400e" text-anchor="middle">Consulta REST Countries v5 y guarda el resultado en el Map</text>
+
+  <!-- Flechas hacia Renderizado -->
+  <path d="M 286 448 L 286 474 L 500 474 L 500 488" stroke="#059669" stroke-width="2" fill="none" marker-end="url(#arrow-green)" />
+  <path d="M 833 448 L 833 474 L 620 474 L 620 488" stroke="#d97706" stroke-width="2" fill="none" marker-end="url(#arrow-amber)" />
+
+  <!-- BLOQUE 4: Renderizado -->
+  <rect x="260" y="492" width="600" height="64" rx="12" fill="#0f172a" filter="url(#shadow)" />
+  <text x="560" y="517" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="13" font-weight="800" fill="#38bdf8" text-anchor="middle">4. Renderizado Reactivo en la Vista</text>
+  <text x="560" y="540" font-family="Consolas, monospace" font-size="12.5" fill="#f8fafc" text-anchor="middle">&lt;country-list [countries]="countryResource.value() ?? []" /&gt;</text>
+</svg>

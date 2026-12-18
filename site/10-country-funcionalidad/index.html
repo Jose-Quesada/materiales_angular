@@ -2839,45 +2839,7 @@
 </li>
 <li><strong>Código Fuente de Referencia (original v3.1):</strong> <a href="https://github.com/DevTalles-corp/angular-country-app/tree/fin-seccion-10">GitHub - DevTalles CountryApp (fin-seccion-10)</a> <em>(adaptado en esta guía a REST Countries v5)</em>.</li>
 </ul>
-<pre class="mermaid"><code>flowchart TD
-    subgraph CapaAPI ["1. API Externa · REST Countries v5 (Bearer API Key)"]
-        direction LR
-        E1["&lt;b&gt;Por Capital&lt;/b&gt;&lt;br/&gt;&lt;code&gt;/capitals?q=&lt;/code&gt;"]
-        E2["&lt;b&gt;Por Nombre&lt;/b&gt;&lt;br/&gt;&lt;code&gt;/name?q=&lt;/code&gt;"]
-        E3["&lt;b&gt;Por Código Alpha&lt;/b&gt;&lt;br/&gt;&lt;code&gt;/codes.alpha_2/{code}&lt;/code&gt;"]
-    end
-
-    subgraph CapaServicio ["2. Servicio @Service() y Capa Anticorrupción"]
-        direction LR
-        HTTP["&lt;b&gt;HttpClient + Headers&lt;/b&gt;&lt;br/&gt;&lt;code&gt;Authorization: Bearer&lt;/code&gt;&lt;br/&gt;&lt;code&gt;resp.data.objects&lt;/code&gt;"] --&gt; Service["&lt;b&gt;CountryService&lt;/b&gt;&lt;br/&gt;&lt;code&gt;@Service()&lt;/code&gt;&lt;br/&gt;&lt;code&gt;catchError&lt;/code&gt; / &lt;code&gt;throwError&lt;/code&gt;"] --&gt; Mapper["&lt;b&gt;CountryMapper&lt;/b&gt;&lt;br/&gt;&lt;code&gt;RESTCountry&lt;/code&gt; → &lt;code&gt;Country&lt;/code&gt;&lt;br/&gt;&lt;i&gt;Traducción al español&lt;/i&gt;"]
-    end
-
-    subgraph CapaReactiva ["3. Reactividad Asíncrona Declarativa"]
-        direction LR
-        RxRes["&lt;b&gt;rxResource()&lt;/b&gt;&lt;br/&gt;&lt;code&gt;.value()&lt;/code&gt; · &lt;code&gt;.isLoading()&lt;/code&gt; · &lt;code&gt;.error()&lt;/code&gt; · &lt;code&gt;.hasValue()&lt;/code&gt;"]
-    end
-
-    subgraph CapaPresentacion ["4. Vistas y Detalle"]
-        direction LR
-        List["&lt;b&gt;CountryList&lt;/b&gt;&lt;br/&gt;Estados de carga, error, vacío&lt;br/&gt;y &lt;code&gt;DecimalPipe&lt;/code&gt;"]
-        Detail["&lt;b&gt;CountryPage&lt;/b&gt;&lt;br/&gt;&lt;code&gt;CountryInformation&lt;/code&gt; + &lt;code&gt;NotFound&lt;/code&gt;&lt;br/&gt;+ navegación con &lt;code&gt;Location&lt;/code&gt;"]
-    end
-
-    CapaAPI ==&gt; CapaServicio ==&gt; CapaReactiva ==&gt; CapaPresentacion
-
-    style CapaAPI fill:#fff8e1,stroke:#f57c00,stroke-width:1.5px
-    style CapaServicio fill:#e3f2fd,stroke:#1976d2,stroke-width:1.5px
-    style CapaReactiva fill:#f3e5f5,stroke:#7b1fa2,stroke-width:1.5px
-    style CapaPresentacion fill:#e8f5e9,stroke:#388e3c,stroke-width:1.5px
-    style E1 fill:#ffffff,stroke:#fb8c00
-    style E2 fill:#ffffff,stroke:#fb8c00
-    style E3 fill:#ffffff,stroke:#fb8c00
-    style HTTP fill:#ffffff,stroke:#1976d2
-    style Service fill:#ffffff,stroke:#1976d2
-    style Mapper fill:#ffffff,stroke:#1976d2
-    style RxRes fill:#ffffff,stroke:#7b1fa2
-    style List fill:#ffffff,stroke:#388e3c
-    style Detail fill:#ffffff,stroke:#388e3c</code></pre>
+<p><img alt="Arquitectura completa de CountryApp con REST Countries v5, CountryService, rxResource y Vistas" src="../assets/images/country-arquitectura-v5.svg" /></p>
 <hr />
 <h2 id="1-rest-countries-api-v5-httpclient-en-angular-22-e-interfaces">1. REST Countries API v5, <code>HttpClient</code> en Angular 22 e Interfaces<a class="headerlink" href="#1-rest-countries-api-v5-httpclient-en-angular-22-e-interfaces" title="Permanent link">&para;</a></h2>
 <div class="admonition warning">
@@ -3394,7 +3356,7 @@
 </div>
 </details>
 <h3 id="24-del-atajo-directo-al-objeto-observer-next-error-en-bycapitalpage">2.4. Del atajo directo al objeto <em>Observer</em> (<code>{ next, error }</code>) en <code>ByCapitalPage</code><a class="headerlink" href="#24-del-atajo-directo-al-objeto-observer-next-error-en-bycapitalpage" title="Permanent link">&para;</a></h3>
-<p>Con el camino feliz ya funcionando en pantalla, observa qué ocurre si buscas una capital inexistente o si falla la conexión: la función directa <code>.subscribe((countries) =&gt; ...)</code> <strong>no evita peticiones duplicadas</strong> mientras se está cargando y <strong>no captura los errores</strong> lanzados por <code>throwError</code> en <code>CountryService</code>. Para resolverlo añadimos las señales <code>isLoading</code> e <code>isError</code> y pasamos un <strong>objeto Observador (<em>Observer</em>)</strong> completo:</p>
+<p>Con la búsqueda básica ya funcionando en pantalla, observa qué ocurre si buscas una capital inexistente o si falla la conexión: la función directa <code>.subscribe((countries) =&gt; ...)</code> <strong>no evita peticiones duplicadas</strong> mientras se está cargando y <strong>no captura los errores</strong> lanzados por <code>throwError</code> en <code>CountryService</code>. Para resolverlo añadimos las señales <code>isLoading</code> e <code>isError</code> y pasamos un <strong>objeto Observador (<em>Observer</em>)</strong> completo:</p>
 <div class="language-typescript highlight"><span class="filename">src/app/country/pages/by-capital-page/by-capital-page.ts (Fase 1: Manual)</span><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">Component</span><span class="p">,</span><span class="w"> </span><span class="nx">inject</span><span class="p">,</span><span class="w"> </span><span class="nx">signal</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'@angular/core'</span><span class="p">;</span>
 </span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">SearchInput</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'../../components/search-input/search-input'</span><span class="p">;</span>
 </span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">CountryList</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'../../components/country-list/country-list'</span><span class="p">;</span>
@@ -4033,7 +3995,17 @@ Para el enlace <strong>"Volver"</strong>, inyectamos el servicio <strong><code>L
 </div>
 </div>
 <h3 id="54-pagina-orquestadora-countrypage">5.4. Página Orquestadora <code>CountryPage</code><a class="headerlink" href="#54-pagina-orquestadora-countrypage" title="Permanent link">&para;</a></h3>
-<p>Con <code>NotFound</code> (<code>5.2</code>) y <code>CountryInformation</code> (<code>5.3</code>) ya creados, implementamos <code>CountryPage</code>. Captura el segmento dinámico <code>:code</code> de la URL mediante <code>inject(ActivatedRoute).snapshot.params['code']</code>, consulta el país con <code>rxResource</code> y decide qué subcomponente mostrar en función del estado del recurso (<code>error()</code>, <code>isLoading()</code>, <code>hasValue()</code>). Este es el código completo de ambos archivos:</p>
+<p>Con <code>NotFound</code> (<code>5.2</code>) y <code>CountryInformation</code> (<code>5.3</code>) ya creados, implementamos <code>CountryPage</code>. Captura el segmento dinámico <code>:code</code> de la URL mediante <code>inject(ActivatedRoute).snapshot.params['code']</code>, consulta el país con <code>rxResource</code> y decide qué subcomponente mostrar en función del estado del recurso (<code>error()</code>, <code>isLoading()</code>, <code>hasValue()</code>).</p>
+<div class="admonition info">
+<p class="admonition-title">📖 Primera vez en el curso: <code>ActivatedRoute</code> y <code>.snapshot</code></p>
+<ul>
+<li><strong><code>ActivatedRoute</code>:</strong> es el servicio de <code>@angular/router</code> que representa la <strong>ruta activa</strong> en pantalla y nos da acceso a sus parámetros dinámicos (<code>:code</code>), <em>query params</em>, etc.</li>
+<li><strong><code>.snapshot</code> («foto fija»):</strong> captura el valor de <code>params['code']</code> una única vez, en el instante en que Angular crea el componente <code>CountryPage</code>. Aquí funciona perfectamente porque siempre llegamos desde una página de búsqueda (<code>/country/by-capital</code> → <code>/country/by/ESP</code>).</li>
+<li><strong>Limitación importante:</strong> si en una aplicación navegases directamente de <code>/country/by/ESP</code> a <code>/country/by/FRA</code> reutilizando la misma instancia de <code>CountryPage</code>, <code>.snapshot</code> <strong>no se actualizaría</strong> y seguiría mostrando <code>ESP</code>. En ese caso habría que suscribirse al Observable <code>params</code> (por ejemplo con <code>toSignal</code>) o activar <code>withComponentInputBinding()</code>.</li>
+</ul>
+<p>Consulta la comparativa completa en <strong><a href="../manual/11-router/#activatedroute-parammap-snapshot-vs-observable">Manual de Referencia: 11. ActivatedRoute (<code>snapshot</code> vs observable)</a></strong>.</p>
+</div>
+<p>Este es el código completo de ambos archivos:</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="9:2"><input checked="checked" id="__tabbed_9_1" name="__tabbed_9" type="radio" /><input id="__tabbed_9_2" name="__tabbed_9" type="radio" /><div class="tabbed-labels"><label for="__tabbed_9_1">country-page.ts</label><label for="__tabbed_9_2">country-page.html</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
